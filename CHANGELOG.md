@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.1](https://github.com/tembo/sdk/compare/v0.30.0...v0.30.1) (2026-11-30)
+
+
+### Chores
+
+* **openapi:** refresh schema for v0.2.907 ([037b3ed](https://github.com/tembo/sdk/commit/037b3edd2fb327132b30d1f0db6921727bb81c00))
+
 ## [0.30.0](https://github.com/tembo/sdk/compare/v0.29.0...v0.30.0) (2026-11-30)
 
 
