@@ -1046,6 +1046,51 @@
           },
           "snapshotCreatedAt": {
             "type": "string"
+          },
+          "inputTokens": {
+            "description": "Tokens in the model context for this call: uncached input, cache writes, and cache reads.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "contextWindow": {
+            "description": "The model's context window. Absent for auxiliary calls and models whose window Tembo doesn't know.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "model": {
+            "description": "Tembo model name.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "auxiliary": {
+            "description": "True for helper calls outside the conversation, such as title generation.",
+            "type": "boolean"
+          },
+          "observedAt": {
+            "description": "Unix time in milliseconds when Tembo observed the usage.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "providerCallId": {
+            "description": "The provider's ID for the model call, such as an Anthropic message ID or OpenAI response ID. A streamed call can be reported more than once; the event with the latest observedAt has its final usage.",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "providerModel": {
+            "description": "Model ID returned by the provider.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "usage": {
+            "description": "The provider's usage object as its API returned it.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
           }
         },
         "required": [
@@ -4514,6 +4559,16 @@
               "minLength": 1,
               "maxLength": 2000
             }
+          },
+          {
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "description": "Filter activity by current members of these teams."
           },
           {
             "in": "query",
@@ -28322,6 +28377,75 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "defaultSessionAudienceByWorkspace": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "user",
+                                  "description": "One active member."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "User ID of an active member."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "team",
+                                  "description": "Every member of a team."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "Team ID in this organization."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "organization",
+                                  "description": "Everyone in the organization."
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "description": "Who to share with. Each member then acts only as far as their role allows."
+                        }
+                      }
+                    },
                     "autoRestartVm": {
                       "type": "boolean"
                     },
@@ -28843,6 +28967,75 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "defaultSessionAudienceByWorkspace": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "user",
+                                  "description": "One active member."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "User ID of an active member."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "team",
+                                  "description": "Every member of a team."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "Team ID in this organization."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "organization",
+                                  "description": "Everyone in the organization."
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "description": "Who to share with. Each member then acts only as far as their role allows."
+                        }
+                      }
+                    },
                     "autoRestartVm": {
                       "type": "boolean"
                     },
@@ -29349,6 +29542,78 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "defaultSessionAudienceByWorkspace": {
+                    "description": "Default people, teams, or workspace access for new sessions, keyed by workspace ID.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "additionalProperties": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "user",
+                                "description": "One active member."
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "User ID of an active member."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "team",
+                                "description": "Every member of a team."
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Team ID in this organization."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "organization",
+                                "description": "Everyone in the organization."
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ],
+                        "description": "Who to share with. Each member then acts only as far as their role allows."
+                      }
+                    }
+                  },
                   "defaultSessionVisibilityByWorkspace": {
                     "description": "Default visibility for your new sessions, keyed by workspace ID.",
                     "type": "object",
@@ -35943,6 +36208,70 @@
                       "private",
                       "public"
                     ]
+                  },
+                  "sharedWith": {
+                    "description": "People, teams, or the workspace to share with atomically when creating the session.",
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "user",
+                              "description": "One active member."
+                            },
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "User ID of an active member."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "team",
+                              "description": "Every member of a team."
+                            },
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Team ID in this organization."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "organization",
+                              "description": "Everyone in the organization."
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "Who to share with. Each member then acts only as far as their role allows."
+                    }
                   },
                   "teamId": {
                     "description": "Also share the new session with this team, in the same transaction that creates it.",
@@ -71026,6 +71355,19 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
             },
             "description": "Include sessions created or warm pool runtime before this ISO 8601 timestamp."
+          },
+          {
+            "in": "query",
+            "name": "teamIds",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "description": "Filter by current active members of these teams, supplied as a comma-separated list."
           },
           {
             "in": "query",
