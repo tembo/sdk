@@ -1,5 +1,52 @@
 # Changelog
 
+## [0.30.0](https://github.com/tembo/sdk/compare/v0.29.0...v0.30.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 28 breaking changes to the SDK surface.
+    - Removed operation `agents.list` (`GET /v1/agents`).
+    - Removed operation `agents.create` (`POST /v1/agents`).
+    - Removed operation `agents.retrieve` (`GET /v1/agents/{agentId}`).
+    - Removed operation `agents.update` (`PATCH /v1/agents/{agentId}`).
+    - Removed operation `agents.delete` (`DELETE /v1/agents/{agentId}`).
+    - Removed operation `agents.templates.list` (`GET /v1/agents/templates`).
+    - Removed operation `agents.templates.retrieve` (`GET /v1/agents/templates/{templateName}`).
+    - Removed operation `agents.schedules.list` (`GET /v1/agents/{agentId}/schedules`).
+    - Removed operation `agents.schedules.create` (`POST /v1/agents/{agentId}/schedules`).
+    - Removed operation `agents.schedules.retrieve` (`GET /v1/agents/{agentId}/schedules/{scheduleId}`).
+    - Removed operation `agents.schedules.update` (`PATCH /v1/agents/{agentId}/schedules/{scheduleId}`).
+    - Removed operation `agents.schedules.delete` (`DELETE /v1/agents/{agentId}/schedules/{scheduleId}`).
+    - Removed operation `agents.triggers.list` (`GET /v1/agents/{agentId}/triggers`).
+    - Removed operation `agents.triggers.create` (`POST /v1/agents/{agentId}/triggers`).
+    - Removed operation `agents.triggers.retrieve` (`GET /v1/agents/{agentId}/triggers/{triggerId}`).
+    - Removed operation `agents.triggers.update` (`PATCH /v1/agents/{agentId}/triggers/{triggerId}`).
+    - Removed operation `agents.triggers.delete` (`DELETE /v1/agents/{agentId}/triggers/{triggerId}`).
+    - Removed operation `agents.runs.list` (`GET /v1/agents/{agentId}/runs`).
+    - Removed operation `agents.runs.create` (`POST /v1/agents/{agentId}/runs`).
+    - Removed operation `agents.runs.retrieve` (`GET /v1/agents/{agentId}/runs/{runId}`).
+    - Removed operation `agents.contentRevisions.list` (`GET /v1/agents/{agentId}/content-revisions`).
+    - Removed operation `agents.contentRevisions.retrieve` (`GET /v1/agents/{agentId}/content-revisions/{version}`).
+    - Removed operation `agents.contentRevisions.restore` (`POST /v1/agents/{agentId}/content-revisions/{version}/restore`).
+    - Removed operation `agents.shares.list` (`GET /v1/agents/{agentId}/sharing`).
+    - Removed operation `agents.shares.create` (`POST /v1/agents/{agentId}/sharing`).
+    - Removed operation `agents.shares.delete` (`DELETE /v1/agents/{agentId}/sharing/{shareId}`).
+    - Removed schema `agent_state`.
+    - Removed schema `agent_run_event_payload`.
+* **api:** map automations and resource sharing
+
+### Features
+
+* **api:** map automations and resource sharing ([51e7096](https://github.com/tembo/sdk/commit/51e70963b98bd74dd706dc34f15aba5ceea0dad9))
+* **api:** remove operation agents.list (+72 more changes) ([ad43741](https://github.com/tembo/sdk/commit/ad4374181ab900d5b2ceff49e501ce18bc1b9bcf))
+
+
+### Bug Fixes
+
+* **sdk:** align package description with automations ([5323190](https://github.com/tembo/sdk/commit/532319077432d91f7d780c33c01905f021f0a86c))
+* **sdk:** verify the regenerated automations client ([fe0c5af](https://github.com/tembo/sdk/commit/fe0c5afde00643f7774ff24eab1dfcc13ab30093))
+
 ## [0.29.0](https://github.com/tembo/sdk/compare/v0.28.0...v0.29.0) (2026-11-25)
 
 

@@ -33,6 +33,7 @@ describe.concurrent('resource integrations', () => {
         createdAfter: '2024-01-01T00:00:00.000Z',
         excludeOrganizationName: 'excludeOrganizationName',
         includeTotal: false,
+        teamId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
       });
     },
   );

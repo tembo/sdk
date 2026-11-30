@@ -7,44 +7,44 @@ import { client, smokeCase } from '../../smoke-support';
 
 describe.concurrent('resource shares', () => {
   smokeCase(
-    'agents.shares.list:required',
-    { operation: 'list', path: '/v1/agents/{agentId}/sharing' },
+    'projects.shares.list:required',
+    { operation: 'list', path: '/v1/projects/{projectId}/sharing' },
     'list: only required params',
     async () => {
-      const share = await client.agents.shares.list('agentId', {
+      const share = await client.projects.shares.list('projectId', {
         limit: 50,
       });
     },
   );
   smokeCase(
-    'agents.shares.list:all',
-    { operation: 'list', path: '/v1/agents/{agentId}/sharing' },
+    'projects.shares.list:all',
+    { operation: 'list', path: '/v1/projects/{projectId}/sharing' },
     'list: required and optional params',
     async () => {
-      const share = await client.agents.shares.list('agentId', {
+      const share = await client.projects.shares.list('projectId', {
         cursor: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
         limit: 50,
       });
     },
   );
   smokeCase(
-    'agents.shares.create:single',
-    { operation: 'create', path: '/v1/agents/{agentId}/sharing' },
+    'projects.shares.create:single',
+    { operation: 'create', path: '/v1/projects/{projectId}/sharing' },
     'create',
     async () => {
-      const share = await client.agents.shares.create('agentId', {
+      const share = await client.projects.shares.create('projectId', {
         type: 'user',
         id: 'x',
       });
     },
   );
   smokeCase(
-    'agents.shares.delete:single',
-    { operation: 'delete', path: '/v1/agents/{agentId}/sharing/{shareId}' },
+    'projects.shares.delete:single',
+    { operation: 'delete', path: '/v1/projects/{projectId}/sharing/{shareId}' },
     'delete',
     async () => {
-      const share = await client.agents.shares.delete('shareId', {
-        agentId: 'agentId',
+      const share = await client.projects.shares.delete('shareId', {
+        projectId: 'projectId',
       });
     },
   );

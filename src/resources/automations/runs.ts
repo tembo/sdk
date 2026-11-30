@@ -7,16 +7,16 @@ import { path as __scalarPath } from '../../internal/utils/path';
 
 export class Runs extends APIResource {
   /**
-   * List executions of an agent, including status, linked session, measured duration, and failure summary.
+   * List executions of an automation, including status, linked session, measured duration, and failure summary.
    *
    * @param {string} agentID
    * @param {RunListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<RunListResponse>} List agent runs
+   * @returns {APIPromise<RunListResponse>} List automation runs
    *
    * @example
    * ```ts
-   * const run = await client.agents.runs.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const run = await client.automations.runs.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   limit: 50,
    * });
    * ```
@@ -26,20 +26,20 @@ export class Runs extends APIResource {
     query: RunListParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<RunListResponse> {
-    return this._client.get(__scalarPath`/v1/agents/${agentID}/runs`, { query, ...options });
+    return this._client.get(__scalarPath`/v1/automations/${agentID}/runs`, { query, ...options });
   }
 
   /**
-   * Queue an agent run. The entire JSON object body is passed to the agent as event input; no eventPayload wrapper is needed. Omit the body to run without event input. The response confirms queuing, not completed execution, and includes the run ID to poll for its status and session.
+   * Queue an automation run. The entire JSON object body is passed to the automation as event input; no eventPayload wrapper is needed. Omit the body to run without event input. The response confirms queuing, not completed execution, and includes the run ID to poll for its status and session.
    *
    * @param {string} agentID
    * @param {RunCreateParams} [body] - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<RunCreateResponse>} Create an agent run
+   * @returns {APIPromise<RunCreateResponse>} Create an automation run
    *
    * @example
    * ```ts
-   * const run = await client.agents.runs.create('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+   * const run = await client.automations.runs.create('7c9e6679-7425-40de-944b-e07fc1f90ae7');
    * ```
    */
   create(
@@ -47,20 +47,20 @@ export class Runs extends APIResource {
     body: RunCreateParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<RunCreateResponse> {
-    return this._client.post(__scalarPath`/v1/agents/${agentID}/runs`, { body, ...options });
+    return this._client.post(__scalarPath`/v1/automations/${agentID}/runs`, { body, ...options });
   }
 
   /**
-   * Retrieve the status, linked session, measured duration, and failure summary of an agent run.
+   * Retrieve the status, linked session, measured duration, and failure summary of an automation run.
    *
    * @param {string} runID
    * @param {RunRetrieveParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<RunRetrieveResponse>} Retrieve an agent run
+   * @returns {APIPromise<RunRetrieveResponse>} Retrieve an automation run
    *
    * @example
    * ```ts
-   * const run = await client.agents.runs.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const run = await client.automations.runs.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    * });
    * ```
@@ -71,7 +71,7 @@ export class Runs extends APIResource {
     options?: RequestOptions,
   ): APIPromise<RunRetrieveResponse> {
     const { agentId } = params;
-    return this._client.get(__scalarPath`/v1/agents/${agentId}/runs/${runID}`, options);
+    return this._client.get(__scalarPath`/v1/automations/${agentId}/runs/${runID}`, options);
   }
 }
 
@@ -120,7 +120,7 @@ export namespace RunListResponse {
      */
     updatedAt: string;
     /**
-     * Measured duration of the agent run in milliseconds.
+     * Measured duration of the automation run in milliseconds.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -138,7 +138,7 @@ export interface RunCreateResponse {
    */
   jobId: string;
   /**
-   * ID of the agent run. Retrieve it with GET /v1/agents/{agentId}/runs/{runId}; its sessionId is set once the run starts its session.
+   * ID of the automation run. Retrieve it with GET /v1/automations/{agentId}/runs/{runId}; its sessionId is set once the run starts its session.
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
    */
@@ -178,7 +178,7 @@ export interface RunRetrieveResponse {
    */
   updatedAt: string;
   /**
-   * Measured duration of the agent run in milliseconds.
+   * Measured duration of the automation run in milliseconds.
    * @minimum -9007199254740991
    * @maximum 9007199254740991
    */

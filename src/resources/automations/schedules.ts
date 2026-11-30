@@ -7,16 +7,16 @@ import { path as __scalarPath } from '../../internal/utils/path';
 
 export class Schedules extends APIResource {
   /**
-   * List the schedules configured for an agent.
+   * List the schedules configured for an automation.
    *
    * @param {string} agentID
    * @param {ScheduleListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<ScheduleListResponse>} List agent schedules
+   * @returns {APIPromise<ScheduleListResponse>} List automation schedules
    *
    * @example
    * ```ts
-   * const schedule = await client.agents.schedules.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const schedule = await client.automations.schedules.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   limit: 50,
    * });
    * ```
@@ -26,20 +26,20 @@ export class Schedules extends APIResource {
     query: ScheduleListParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<ScheduleListResponse> {
-    return this._client.get(__scalarPath`/v1/agents/${agentID}/schedules`, { query, ...options });
+    return this._client.get(__scalarPath`/v1/automations/${agentID}/schedules`, { query, ...options });
   }
 
   /**
-   * Create a recurring schedule that starts agent runs using a cron expression.
+   * Create a recurring schedule that starts automation runs using a cron expression.
    *
    * @param {string} agentID
    * @param {ScheduleCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<ScheduleCreateResponse>} Create an agent schedule
+   * @returns {APIPromise<ScheduleCreateResponse>} Create an automation schedule
    *
    * @example
    * ```ts
-   * const schedule = await client.agents.schedules.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const schedule = await client.automations.schedules.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   cron: 'x',
    * });
    * ```
@@ -49,20 +49,20 @@ export class Schedules extends APIResource {
     body: ScheduleCreateParams,
     options?: RequestOptions,
   ): APIPromise<ScheduleCreateResponse> {
-    return this._client.post(__scalarPath`/v1/agents/${agentID}/schedules`, { body, ...options });
+    return this._client.post(__scalarPath`/v1/automations/${agentID}/schedules`, { body, ...options });
   }
 
   /**
-   * Retrieve an agent schedule, including its enabled state and next execution time.
+   * Retrieve an automation schedule, including its enabled state and next execution time.
    *
    * @param {string} scheduleID
    * @param {ScheduleRetrieveParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<ScheduleRetrieveResponse>} Retrieve an agent schedule
+   * @returns {APIPromise<ScheduleRetrieveResponse>} Retrieve an automation schedule
    *
    * @example
    * ```ts
-   * const schedule = await client.agents.schedules.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const schedule = await client.automations.schedules.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    * });
    * ```
@@ -73,20 +73,20 @@ export class Schedules extends APIResource {
     options?: RequestOptions,
   ): APIPromise<ScheduleRetrieveResponse> {
     const { agentId } = params;
-    return this._client.get(__scalarPath`/v1/agents/${agentId}/schedules/${scheduleID}`, options);
+    return this._client.get(__scalarPath`/v1/automations/${agentId}/schedules/${scheduleID}`, options);
   }
 
   /**
-   * Change an agent schedule cron expression. Use updateAgent with enabled to enable or pause the agent and its schedules.
+   * Change an automation schedule cron expression. Use updateAutomation with enabled to enable or pause the automation and its schedules.
    *
    * @param {string} scheduleID
    * @param {ScheduleUpdateParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<ScheduleUpdateResponse>} Update an agent schedule
+   * @returns {APIPromise<ScheduleUpdateResponse>} Update an automation schedule
    *
    * @example
    * ```ts
-   * const schedule = await client.agents.schedules.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const schedule = await client.automations.schedules.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    *   cron: 'x',
    * });
@@ -98,23 +98,23 @@ export class Schedules extends APIResource {
     options?: RequestOptions,
   ): APIPromise<ScheduleUpdateResponse> {
     const { agentId, ...body } = params;
-    return this._client.patch(__scalarPath`/v1/agents/${agentId}/schedules/${scheduleID}`, {
+    return this._client.patch(__scalarPath`/v1/automations/${agentId}/schedules/${scheduleID}`, {
       body,
       ...options,
     });
   }
 
   /**
-   * Delete a recurring agent schedule.
+   * Delete a recurring automation schedule.
    *
    * @param {string} scheduleID
    * @param {ScheduleDeleteParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<ScheduleDeleteResponse>} Delete an agent schedule
+   * @returns {APIPromise<ScheduleDeleteResponse>} Delete an automation schedule
    *
    * @example
    * ```ts
-   * const schedule = await client.agents.schedules.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const schedule = await client.automations.schedules.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    * });
    * ```
@@ -125,7 +125,7 @@ export class Schedules extends APIResource {
     options?: RequestOptions,
   ): APIPromise<ScheduleDeleteResponse> {
     const { agentId } = params;
-    return this._client.delete(__scalarPath`/v1/agents/${agentId}/schedules/${scheduleID}`, options);
+    return this._client.delete(__scalarPath`/v1/automations/${agentId}/schedules/${scheduleID}`, options);
   }
 }
 
@@ -197,7 +197,7 @@ export namespace ScheduleListResponse {
 
 export interface ScheduleCreateParams {
   /**
-   * Cron expression for recurring agent runs. Agent enabled and archived state controls whether the schedule runs.
+   * Cron expression for recurring automation runs. Automation enabled and archived state controls whether the schedule runs.
    * @minLength 1
    * @maxLength 500
    */
@@ -298,7 +298,7 @@ export interface ScheduleUpdateParams {
    */
   agentId: string;
   /**
-   * Body param: Cron expression for recurring agent runs. Agent enabled and archived state controls whether the schedule runs.
+   * Body param: Cron expression for recurring automation runs. Automation enabled and archived state controls whether the schedule runs.
    * @minLength 1
    * @maxLength 500
    */

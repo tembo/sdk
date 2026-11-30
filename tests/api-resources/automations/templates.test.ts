@@ -7,32 +7,32 @@ import { client, smokeCase } from '../../smoke-support';
 
 describe.concurrent('resource templates', () => {
   smokeCase(
-    'agents.templates.list:required',
-    { operation: 'list', path: '/v1/agents/templates' },
+    'automations.templates.list:required',
+    { operation: 'list', path: '/v1/automations/templates' },
     'list: only required params',
     async () => {
-      const template = await client.agents.templates.list({
+      const template = await client.automations.templates.list({
         limit: 50,
       });
     },
   );
   smokeCase(
-    'agents.templates.list:all',
-    { operation: 'list', path: '/v1/agents/templates' },
+    'automations.templates.list:all',
+    { operation: 'list', path: '/v1/automations/templates' },
     'list: required and optional params',
     async () => {
-      const template = await client.agents.templates.list({
+      const template = await client.automations.templates.list({
         cursor: 'addTestCoverage',
         limit: 50,
       });
     },
   );
   smokeCase(
-    'agents.templates.retrieve:single',
-    { operation: 'retrieve', path: '/v1/agents/templates/{templateName}' },
+    'automations.templates.retrieve:single',
+    { operation: 'retrieve', path: '/v1/automations/templates/{templateName}' },
     'retrieve',
     async () => {
-      const template = await client.agents.templates.retrieve('templateName');
+      const template = await client.automations.templates.retrieve('templateName');
     },
   );
 });

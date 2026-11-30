@@ -4,7 +4,7 @@ import { APIResource } from '../resource';
 import { APIPromise } from '../api-promise';
 import type { RequestOptions } from '../internal/request-options';
 import { path as __scalarPath } from '../internal/utils/path';
-import type * as AgentsAPI from './agents/agents';
+import type * as AutomationsAPI from './automations/automations';
 
 export class Messages extends APIResource {
   /**
@@ -490,7 +490,7 @@ export interface MessageCreateParams {
   /**
    * Agent-specific runtime options for this message, such as reasoning effort.
    */
-  agentOptions?: AgentsAPI.AgentOptionsInput;
+  agentOptions?: AutomationsAPI.AgentOptionsInput;
   /**
    * queue adds a follow-up task; steer sends guidance to an active agent turn when supported.
    */
