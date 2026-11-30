@@ -107,10 +107,11 @@ test('production default URL, bearer authentication and pagination query are ser
   assert.equal(requests[0].method, 'GET');
 });
 
-test('agent instructions and message richContent remain objects on the wire', async () => {
+test('automation instructions and message richContent remain objects on the wire', async () => {
   const { client, requests } = mockClient();
-  await client.agents.create({ instructions: document });
+  await client.automations.create({ instructions: document });
   await client.messages.create({ sessionId: 'test-session', content: 'Hello', richContent: document });
+  assert.equal(new URL(requests[0].url).pathname, '/v1/automations');
   assert.deepEqual(JSON.parse(requests[0].body), { instructions: document });
   assert.deepEqual(JSON.parse(requests[1].body), {
     sessionId: 'test-session',
