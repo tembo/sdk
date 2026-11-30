@@ -41,3 +41,12 @@ export type {
   TriggerListFilterOptionsParams,
   TriggerListFilterOptionsResponse,
 } from './triggers';
+export { Shares } from './shares';
+export type {
+  ShareListParams,
+  ShareListResponse,
+  ShareCreateParams,
+  ShareCreateResponse,
+  ShareDeleteParams,
+  ShareDeleteResponse,
+} from './shares';

@@ -51,6 +51,16 @@ import {
   type ScheduleUpdateParams,
   type ScheduleDeleteParams,
 } from './schedules';
+import * as SharesAPI from './shares';
+import {
+  Shares,
+  type ShareListResponse,
+  type ShareCreateResponse,
+  type ShareDeleteResponse,
+  type ShareListParams,
+  type ShareCreateParams,
+  type ShareDeleteParams,
+} from './shares';
 
 export class Projects extends APIResource {
   environmentVariables: EnvironmentVariablesAPI.EnvironmentVariables =
@@ -58,6 +68,7 @@ export class Projects extends APIResource {
   snapshots: SnapshotsAPI.Snapshots = new SnapshotsAPI.Snapshots(this._client);
   builds: BuildsAPI.Builds = new BuildsAPI.Builds(this._client);
   schedules: SchedulesAPI.Schedules = new SchedulesAPI.Schedules(this._client);
+  shares: SharesAPI.Shares = new SharesAPI.Shares(this._client);
 
   /**
    * Choose the default project and sandbox size for the organization.
@@ -265,6 +276,12 @@ export interface ProjectListParams {
    * @maxLength 120
    */
   search?: string;
+  /**
+   * Projects shared with this team that the caller can read.
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  teamId?: string;
 }
 
 export interface ProjectListResponse {
@@ -284,6 +301,10 @@ export namespace ProjectListResponse {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
     createdAt: string;
+    /**
+     * The member who created the project, if known.
+     */
+    createdBy: string | null;
     description: string | null;
     /**
      * @minLength 1
@@ -640,6 +661,10 @@ export namespace ProjectCreateResponse {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
     createdAt: string;
+    /**
+     * The member who created the project, if known.
+     */
+    createdBy: string | null;
     description: string | null;
     /**
      * @minLength 1
@@ -812,6 +837,10 @@ export interface ProjectRetrieveResponse {
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
    */
   createdAt: string;
+  /**
+   * The member who created the project, if known.
+   */
+  createdBy: string | null;
   description: string | null;
   /**
    * @minLength 1
@@ -1195,6 +1224,10 @@ export interface ProjectUpdateResponse {
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
    */
   createdAt: string;
+  /**
+   * The member who created the project, if known.
+   */
+  createdBy: string | null;
   description: string | null;
   /**
    * @minLength 1
@@ -1381,6 +1414,10 @@ export namespace ProjectDuplicateResponse {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
     createdAt: string;
+    /**
+     * The member who created the project, if known.
+     */
+    createdBy: string | null;
     description: string | null;
     /**
      * @minLength 1
@@ -1550,6 +1587,7 @@ Projects.EnvironmentVariables = EnvironmentVariables;
 Projects.Snapshots = Snapshots;
 Projects.Builds = Builds;
 Projects.Schedules = Schedules;
+Projects.Shares = Shares;
 
 export declare namespace Projects {
   export {
@@ -1612,5 +1650,15 @@ export declare namespace Projects {
     type ScheduleRetrieveParams as ScheduleRetrieveParams,
     type ScheduleUpdateParams as ScheduleUpdateParams,
     type ScheduleDeleteParams as ScheduleDeleteParams,
+  };
+
+  export {
+    Shares as Shares,
+    type ShareListResponse as ShareListResponse,
+    type ShareCreateResponse as ShareCreateResponse,
+    type ShareDeleteResponse as ShareDeleteResponse,
+    type ShareListParams as ShareListParams,
+    type ShareCreateParams as ShareCreateParams,
+    type ShareDeleteParams as ShareDeleteParams,
   };
 }

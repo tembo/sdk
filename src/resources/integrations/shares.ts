@@ -9,48 +9,48 @@ export class Shares extends APIResource {
   /**
    * List the people, teams and organization this is shared with. Requires Write on it.
    *
-   * @param {string} agentID
+   * @param {string} integrationID
    * @param {ShareListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<ShareListResponse>} List shares
    *
    * @example
    * ```ts
-   * const share = await client.agents.shares.list('agentId', {
+   * const share = await client.integrations.shares.list('integrationId', {
    *   limit: 50,
    * });
    * ```
    */
   list(
-    agentID: string,
+    integrationID: string,
     query: ShareListParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<ShareListResponse> {
-    return this._client.get(__scalarPath`/v1/agents/${agentID}/sharing`, { query, ...options });
+    return this._client.get(__scalarPath`/v1/integrations/${integrationID}/sharing`, { query, ...options });
   }
 
   /**
    * Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
    *
-   * @param {string} agentID
+   * @param {string} integrationID
    * @param {ShareCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<ShareCreateResponse>} Share
    *
    * @example
    * ```ts
-   * const share = await client.agents.shares.create('agentId', {
+   * const share = await client.integrations.shares.create('integrationId', {
    *   type: 'user',
    *   id: 'x',
    * });
    * ```
    */
   create(
-    agentID: string,
+    integrationID: string,
     body: ShareCreateParams,
     options?: RequestOptions,
   ): APIPromise<ShareCreateResponse> {
-    return this._client.post(__scalarPath`/v1/agents/${agentID}/sharing`, { body, ...options });
+    return this._client.post(__scalarPath`/v1/integrations/${integrationID}/sharing`, { body, ...options });
   }
 
   /**
@@ -63,8 +63,8 @@ export class Shares extends APIResource {
    *
    * @example
    * ```ts
-   * const share = await client.agents.shares.delete('shareId', {
-   *   agentId: 'agentId',
+   * const share = await client.integrations.shares.delete('shareId', {
+   *   integrationId: 'integrationId',
    * });
    * ```
    */
@@ -73,8 +73,8 @@ export class Shares extends APIResource {
     params: ShareDeleteParams,
     options?: RequestOptions,
   ): APIPromise<ShareDeleteResponse> {
-    const { agentId } = params;
-    return this._client.delete(__scalarPath`/v1/agents/${agentId}/sharing/${shareID}`, options);
+    const { integrationId } = params;
+    return this._client.delete(__scalarPath`/v1/integrations/${integrationId}/sharing/${shareID}`, options);
   }
 }
 
@@ -168,7 +168,7 @@ export namespace ShareCreateResponse {
 }
 
 export interface ShareDeleteParams {
-  agentId: string;
+  integrationId: string;
 }
 
 export interface ShareDeleteResponse {

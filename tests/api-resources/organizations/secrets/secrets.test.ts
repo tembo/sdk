@@ -3,7 +3,7 @@
 // Smoke tests for one resource; see smoke-support.ts for how to run them.
 import { describe } from 'vitest';
 
-import { client, smokeCase } from '../../smoke-support';
+import { client, smokeCase } from '../../../smoke-support';
 
 describe.concurrent('resource secrets', () => {
   smokeCase(
@@ -25,6 +25,7 @@ describe.concurrent('resource secrets', () => {
         cursor: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
         limit: 50,
         search: 'search',
+        teamId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
       });
     },
   );

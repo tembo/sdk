@@ -5,23 +5,23 @@ import { describe } from 'vitest';
 
 import { client, smokeCase } from '../../smoke-support';
 
-describe.concurrent('resource agents', () => {
+describe.concurrent('resource automations', () => {
   smokeCase(
-    'agents.list:required',
-    { operation: 'list', path: '/v1/agents' },
+    'automations.list:required',
+    { operation: 'list', path: '/v1/automations' },
     'list: only required params',
     async () => {
-      const agent = await client.agents.list({
+      const automation = await client.automations.list({
         limit: 50,
       });
     },
   );
   smokeCase(
-    'agents.list:all',
-    { operation: 'list', path: '/v1/agents' },
+    'automations.list:all',
+    { operation: 'list', path: '/v1/automations' },
     'list: required and optional params',
     async () => {
-      const agent = await client.agents.list({
+      const automation = await client.automations.list({
         cursor: 'cursor',
         limit: 50,
         teamId: 'teamId',
@@ -36,19 +36,19 @@ describe.concurrent('resource agents', () => {
     },
   );
   smokeCase(
-    'agents.create:required',
-    { operation: 'create', path: '/v1/agents' },
+    'automations.create:required',
+    { operation: 'create', path: '/v1/automations' },
     'create: only required params',
     async () => {
-      const agent = await client.agents.create({});
+      const automation = await client.automations.create({});
     },
   );
   smokeCase(
-    'agents.create:all',
-    { operation: 'create', path: '/v1/agents' },
+    'automations.create:all',
+    { operation: 'create', path: '/v1/automations' },
     'create: required and optional params',
     async () => {
-      const agent = await client.agents.create({
+      const automation = await client.automations.create({
         name: 'x',
         instructions: {
           type: 'doc',
@@ -77,27 +77,27 @@ describe.concurrent('resource agents', () => {
     },
   );
   smokeCase(
-    'agents.retrieve:single',
-    { operation: 'retrieve', path: '/v1/agents/{agentId}' },
+    'automations.retrieve:single',
+    { operation: 'retrieve', path: '/v1/automations/{agentId}' },
     'retrieve',
     async () => {
-      const agent = await client.agents.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+      const automation = await client.automations.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
     },
   );
   smokeCase(
-    'agents.update:required',
-    { operation: 'update', path: '/v1/agents/{agentId}' },
+    'automations.update:required',
+    { operation: 'update', path: '/v1/automations/{agentId}' },
     'update: only required params',
     async () => {
-      const agent = await client.agents.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
+      const automation = await client.automations.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
     },
   );
   smokeCase(
-    'agents.update:all',
-    { operation: 'update', path: '/v1/agents/{agentId}' },
+    'automations.update:all',
+    { operation: 'update', path: '/v1/automations/{agentId}' },
     'update: required and optional params',
     async () => {
-      const agent = await client.agents.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+      const automation = await client.automations.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
         expectedUpdatedAt: '2024-01-01T00:00:00.000Z',
         name: 'x',
         key: 'x',
@@ -121,11 +121,11 @@ describe.concurrent('resource agents', () => {
     },
   );
   smokeCase(
-    'agents.delete:single',
-    { operation: 'delete', path: '/v1/agents/{agentId}' },
+    'automations.delete:single',
+    { operation: 'delete', path: '/v1/automations/{agentId}' },
     'delete',
     async () => {
-      const agent = await client.agents.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+      const automation = await client.automations.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
     },
   );
 });

@@ -130,7 +130,7 @@ export namespace RoleListResponse {
     color: string;
     isDefault: boolean;
     /**
-     * @maxItems 252
+     * @maxItems 260
      */
     permissions: Array<
       | 'organization:audit_log:read'
@@ -223,6 +223,14 @@ export namespace RoleListResponse {
       | 'agent:instruction_revision:write'
       | 'agent:template:read'
       | 'agent:template:write'
+      | 'bot:read'
+      | 'bot:write'
+      | 'bot:message:read'
+      | 'bot:message:write'
+      | 'bot:routine:read'
+      | 'bot:routine:write'
+      | 'bot:queue:read'
+      | 'bot:queue:write'
       | 'session:read'
       | 'session:write'
       | 'session:message:read'
@@ -402,7 +410,7 @@ export interface RoleCreateParams {
    */
   name: string;
   /**
-   * @maxItems 252
+   * @maxItems 260
    */
   permissions: Array<
     | 'organization:audit_log:read'
@@ -495,6 +503,14 @@ export interface RoleCreateParams {
     | 'agent:instruction_revision:write'
     | 'agent:template:read'
     | 'agent:template:write'
+    | 'bot:read'
+    | 'bot:write'
+    | 'bot:message:read'
+    | 'bot:message:write'
+    | 'bot:routine:read'
+    | 'bot:routine:write'
+    | 'bot:queue:read'
+    | 'bot:queue:write'
     | 'session:read'
     | 'session:write'
     | 'session:message:read'
@@ -702,7 +718,7 @@ export interface RoleRetrieveResponse {
   color: string;
   isDefault: boolean;
   /**
-   * @maxItems 252
+   * @maxItems 260
    */
   permissions: Array<
     | 'organization:audit_log:read'
@@ -795,6 +811,14 @@ export interface RoleRetrieveResponse {
     | 'agent:instruction_revision:write'
     | 'agent:template:read'
     | 'agent:template:write'
+    | 'bot:read'
+    | 'bot:write'
+    | 'bot:message:read'
+    | 'bot:message:write'
+    | 'bot:routine:read'
+    | 'bot:routine:write'
+    | 'bot:queue:read'
+    | 'bot:queue:write'
     | 'session:read'
     | 'session:write'
     | 'session:message:read'
@@ -1011,7 +1035,7 @@ export interface RoleUpdateParams {
   color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   /**
    * Body param
-   * @maxItems 252
+   * @maxItems 260
    */
   permissions?: Array<
     | 'organization:audit_log:read'
@@ -1104,6 +1128,14 @@ export interface RoleUpdateParams {
     | 'agent:instruction_revision:write'
     | 'agent:template:read'
     | 'agent:template:write'
+    | 'bot:read'
+    | 'bot:write'
+    | 'bot:message:read'
+    | 'bot:message:write'
+    | 'bot:routine:read'
+    | 'bot:routine:write'
+    | 'bot:queue:read'
+    | 'bot:queue:write'
     | 'session:read'
     | 'session:write'
     | 'session:message:read'

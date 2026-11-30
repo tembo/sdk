@@ -51,7 +51,7 @@ export type {
   TeamRemoveMemberParams,
   TeamRemoveMemberResponse,
 } from './teams';
-export { Secrets } from './secrets';
+export { Secrets } from './secrets/secrets';
 export type {
   SecretListParams,
   SecretListResponse,
@@ -63,7 +63,7 @@ export type {
   SecretUpdateResponse,
   SecretDeleteParams,
   SecretDeleteResponse,
-} from './secrets';
+} from './secrets/secrets';
 export { Settings } from './settings';
 export type {
   SettingRetrieveResponse,
