@@ -1,18 +1,18 @@
 // File generated from our OpenAPI spec by Scalar. See README.md for details.
 
-export { Agents } from './agents';
+export { Automations } from './automations';
 export type {
   AgentOptionsInput,
-  AgentState,
-  AgentListParams,
-  AgentListResponse,
-  AgentCreateParams,
-  AgentCreateResponse,
-  AgentRetrieveResponse,
-  AgentUpdateParams,
-  AgentUpdateResponse,
-  AgentDeleteResponse,
-} from './agents';
+  AutomationState,
+  AutomationListParams,
+  AutomationListResponse,
+  AutomationCreateParams,
+  AutomationCreateResponse,
+  AutomationRetrieveResponse,
+  AutomationUpdateParams,
+  AutomationUpdateResponse,
+  AutomationDeleteResponse,
+} from './automations';
 export { Templates } from './templates';
 export type {
   TriggerFilters,

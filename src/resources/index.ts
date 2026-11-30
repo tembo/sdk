@@ -46,7 +46,7 @@ export type {
   OrganizationUpdateResponse,
   OrganizationDeleteResponse,
 } from './organizations/organizations';
-export { McpConnections } from './mcp-connections';
+export { McpConnections } from './mcp-connections/mcp-connections';
 export type {
   McpConnectionListParams,
   McpConnectionListResponse,
@@ -58,7 +58,7 @@ export type {
   McpConnectionDeleteResponse,
   McpConnectionAuthorizeResponse,
   McpConnectionTestResponse,
-} from './mcp-connections';
+} from './mcp-connections/mcp-connections';
 export { Memories } from './memories';
 export type {
   MemoryListParams,
@@ -170,19 +170,19 @@ export type {
   PullRequestListResponse,
   PullRequestRetrieveResponse,
 } from './pull-requests';
-export { Agents } from './agents/agents';
+export { Automations } from './automations/automations';
 export type {
   AgentOptionsInput,
-  AgentState,
-  AgentListParams,
-  AgentListResponse,
-  AgentCreateParams,
-  AgentCreateResponse,
-  AgentRetrieveResponse,
-  AgentUpdateParams,
-  AgentUpdateResponse,
-  AgentDeleteResponse,
-} from './agents/agents';
+  AutomationState,
+  AutomationListParams,
+  AutomationListResponse,
+  AutomationCreateParams,
+  AutomationCreateResponse,
+  AutomationRetrieveResponse,
+  AutomationUpdateParams,
+  AutomationUpdateResponse,
+  AutomationDeleteResponse,
+} from './automations/automations';
 export { Repositories } from './repositories';
 export type {
   RepositoryListParams,

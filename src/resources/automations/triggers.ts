@@ -8,16 +8,16 @@ import type * as TemplatesAPI from './templates';
 
 export class Triggers extends APIResource {
   /**
-   * List the integration events configured to start runs of an agent.
+   * List the integration events configured to start runs of an automation.
    *
    * @param {string} agentID
    * @param {TriggerListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TriggerListResponse>} List agent triggers
+   * @returns {APIPromise<TriggerListResponse>} List automation triggers
    *
    * @example
    * ```ts
-   * const trigger = await client.agents.triggers.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const trigger = await client.automations.triggers.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   limit: 50,
    * });
    * ```
@@ -27,20 +27,20 @@ export class Triggers extends APIResource {
     query: TriggerListParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<TriggerListResponse> {
-    return this._client.get(__scalarPath`/v1/agents/${agentID}/triggers`, { query, ...options });
+    return this._client.get(__scalarPath`/v1/automations/${agentID}/triggers`, { query, ...options });
   }
 
   /**
-   * Configure an integration event to start agent runs. Available filters depend on the integration and event name.
+   * Configure an integration event to start automation runs. Available filters depend on the integration and event name.
    *
    * @param {string} agentID
    * @param {TriggerCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TriggerCreateResponse>} Create an agent trigger
+   * @returns {APIPromise<TriggerCreateResponse>} Create an automation trigger
    *
    * @example
    * ```ts
-   * const trigger = await client.agents.triggers.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const trigger = await client.automations.triggers.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   name: 'x',
    * });
    * ```
@@ -50,20 +50,20 @@ export class Triggers extends APIResource {
     body: TriggerCreateParams,
     options?: RequestOptions,
   ): APIPromise<TriggerCreateResponse> {
-    return this._client.post(__scalarPath`/v1/agents/${agentID}/triggers`, { body, ...options });
+    return this._client.post(__scalarPath`/v1/automations/${agentID}/triggers`, { body, ...options });
   }
 
   /**
-   * Retrieve an agent trigger and its integration event filters.
+   * Retrieve an automation trigger and its integration event filters.
    *
    * @param {string} triggerID
    * @param {TriggerRetrieveParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TriggerRetrieveResponse>} Retrieve an agent trigger
+   * @returns {APIPromise<TriggerRetrieveResponse>} Retrieve an automation trigger
    *
    * @example
    * ```ts
-   * const trigger = await client.agents.triggers.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const trigger = await client.automations.triggers.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    * });
    * ```
@@ -74,20 +74,20 @@ export class Triggers extends APIResource {
     options?: RequestOptions,
   ): APIPromise<TriggerRetrieveResponse> {
     const { agentId } = params;
-    return this._client.get(__scalarPath`/v1/agents/${agentId}/triggers/${triggerID}`, options);
+    return this._client.get(__scalarPath`/v1/automations/${agentId}/triggers/${triggerID}`, options);
   }
 
   /**
-   * Change an agent trigger event, integration, or filters. Use updateAgent with enabled to enable or pause the agent and its triggers.
+   * Change an automation trigger event, integration, or filters. Use updateAutomation with enabled to enable or pause the automation and its triggers.
    *
    * @param {string} triggerID
    * @param {TriggerUpdateParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TriggerUpdateResponse>} Update an agent trigger
+   * @returns {APIPromise<TriggerUpdateResponse>} Update an automation trigger
    *
    * @example
    * ```ts
-   * const trigger = await client.agents.triggers.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const trigger = await client.automations.triggers.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    *   name: 'x',
    * });
@@ -99,23 +99,23 @@ export class Triggers extends APIResource {
     options?: RequestOptions,
   ): APIPromise<TriggerUpdateResponse> {
     const { agentId, ...body } = params;
-    return this._client.patch(__scalarPath`/v1/agents/${agentId}/triggers/${triggerID}`, {
+    return this._client.patch(__scalarPath`/v1/automations/${agentId}/triggers/${triggerID}`, {
       body,
       ...options,
     });
   }
 
   /**
-   * Delete an integration event trigger for an agent.
+   * Delete an integration event trigger for an automation.
    *
    * @param {string} triggerID
    * @param {TriggerDeleteParams} params - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TriggerDeleteResponse>} Delete an agent trigger
+   * @returns {APIPromise<TriggerDeleteResponse>} Delete an automation trigger
    *
    * @example
    * ```ts
-   * const trigger = await client.agents.triggers.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   * const trigger = await client.automations.triggers.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
    *   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
    * });
    * ```
@@ -126,7 +126,7 @@ export class Triggers extends APIResource {
     options?: RequestOptions,
   ): APIPromise<TriggerDeleteResponse> {
     const { agentId } = params;
-    return this._client.delete(__scalarPath`/v1/agents/${agentId}/triggers/${triggerID}`, options);
+    return this._client.delete(__scalarPath`/v1/automations/${agentId}/triggers/${triggerID}`, options);
   }
 }
 

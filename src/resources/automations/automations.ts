@@ -109,7 +109,7 @@ import {
   type ShareDeleteParams,
 } from './shares';
 
-export class Agents extends APIResource {
+export class Automations extends APIResource {
   templates: TemplatesAPI2.Templates = new TemplatesAPI2.Templates(this._client);
   schedules: SchedulesAPI.Schedules = new SchedulesAPI.Schedules(this._client);
   triggers: TriggersAPI.Triggers = new TriggersAPI.Triggers(this._client);
@@ -120,93 +120,93 @@ export class Agents extends APIResource {
   shares: SharesAPI.Shares = new SharesAPI.Shares(this._client);
 
   /**
-   * List agents available in your organization, with optional search, status, integration, and author filters.
+   * List automations available in your organization, with optional search, status, integration, and author filters.
    *
-   * @param {AgentListParams} [query] - The parameters to send with the request.
+   * @param {AutomationListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<AgentListResponse>} List agents
+   * @returns {APIPromise<AutomationListResponse>} List automations
    *
    * @example
    * ```ts
-   * const agent = await client.agents.list({
+   * const automation = await client.automations.list({
    *   limit: 50,
    * });
    * ```
    */
   list(
-    query: AgentListParams | null | undefined = {},
+    query: AutomationListParams | null | undefined = {},
     options?: RequestOptions,
-  ): APIPromise<AgentListResponse> {
-    return this._client.get('/v1/agents', { query, ...options });
+  ): APIPromise<AutomationListResponse> {
+    return this._client.get('/v1/automations', { query, ...options });
   }
 
   /**
-   * Create an agent from instructions, a template, or another agent. sourceAgentId cannot be combined with other fields. Template creation accepts only templateName, name, and triggers; creation from scratch requires name.
+   * Create an automation from instructions, a template, or another automation. sourceAgentId cannot be combined with other fields. Template creation accepts only templateName, name, and triggers; creation from scratch requires name.
    *
-   * @param {AgentCreateParams} body - The request body to send.
+   * @param {AutomationCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<AgentCreateResponse>} Create an agent
+   * @returns {APIPromise<AutomationCreateResponse>} Create an automation
    *
    * @example
    * ```ts
-   * const agent = await client.agents.create({});
+   * const automation = await client.automations.create({});
    * ```
    */
-  create(body: AgentCreateParams, options?: RequestOptions): APIPromise<AgentCreateResponse> {
-    return this._client.post('/v1/agents', { body, ...options });
+  create(body: AutomationCreateParams, options?: RequestOptions): APIPromise<AutomationCreateResponse> {
+    return this._client.post('/v1/automations', { body, ...options });
   }
 
   /**
-   * Retrieve an agent and its configuration, repository associations, and run summary.
+   * Retrieve an automation and its configuration, repository associations, and run summary.
    *
    * @param {string} agentID
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<AgentRetrieveResponse>} Retrieve an agent
+   * @returns {APIPromise<AutomationRetrieveResponse>} Retrieve an automation
    *
    * @example
    * ```ts
-   * const agent = await client.agents.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+   * const automation = await client.automations.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
    * ```
    */
-  retrieve(agentID: string, options?: RequestOptions): APIPromise<AgentRetrieveResponse> {
-    return this._client.get(__scalarPath`/v1/agents/${agentID}`, options);
+  retrieve(agentID: string, options?: RequestOptions): APIPromise<AutomationRetrieveResponse> {
+    return this._client.get(__scalarPath`/v1/automations/${agentID}`, options);
   }
 
   /**
-   * Update agent instructions, model, workspace, repositories, or persistent state; enable or pause the agent; archive or restore it. enabled and archived also control its schedules and triggers. Supply expectedUpdatedAt to reject concurrent changes.
+   * Update automation instructions, model, workspace, repositories, or persistent state; enable or pause the automation; archive or restore it. enabled and archived also control its schedules and triggers. Supply expectedUpdatedAt to reject concurrent changes.
    *
    * @param {string} agentID
-   * @param {AgentUpdateParams} body - The request body to send.
+   * @param {AutomationUpdateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<AgentUpdateResponse>} Update an agent
+   * @returns {APIPromise<AutomationUpdateResponse>} Update an automation
    *
    * @example
    * ```ts
-   * const agent = await client.agents.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
+   * const automation = await client.automations.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
    * ```
    */
   update(
     agentID: string,
-    body: AgentUpdateParams,
+    body: AutomationUpdateParams,
     options?: RequestOptions,
-  ): APIPromise<AgentUpdateResponse> {
-    return this._client.patch(__scalarPath`/v1/agents/${agentID}`, { body, ...options });
+  ): APIPromise<AutomationUpdateResponse> {
+    return this._client.patch(__scalarPath`/v1/automations/${agentID}`, { body, ...options });
   }
 
   /**
-   * Archive an agent and disable its scheduled and triggered jobs without permanently deleting it. Restore with updateAgent and archived=false.
+   * Archive an automation and disable its scheduled and triggered jobs without permanently deleting it. Restore with updateAutomation and archived=false.
    *
    * @param {string} agentID
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<AgentDeleteResponse>} Delete an agent
+   * @returns {APIPromise<AutomationDeleteResponse>} Delete an automation
    *
    * @example
    * ```ts
-   * const agent = await client.agents.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+   * const automation = await client.automations.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
    * ```
    */
-  delete(agentID: string, options?: RequestOptions): APIPromise<AgentDeleteResponse> {
-    return this._client.delete(__scalarPath`/v1/agents/${agentID}`, options);
+  delete(agentID: string, options?: RequestOptions): APIPromise<AutomationDeleteResponse> {
+    return this._client.delete(__scalarPath`/v1/automations/${agentID}`, options);
   }
 }
 
@@ -252,9 +252,9 @@ export namespace AgentOptionsInput {
 /**
  * User-defined state keyed by name. Values may be any JSON value, including nested objects and arrays. No application-specific keys are required.
  */
-export type AgentState = Record<string, unknown>;
+export type AutomationState = Record<string, unknown>;
 
-export interface AgentListParams {
+export interface AutomationListParams {
   /**
    * Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages.
    * @maxLength 2000
@@ -268,27 +268,27 @@ export interface AgentListParams {
    */
   limit?: number;
   /**
-   * Only agents shared with this team that the caller can reach.
+   * Only automations shared with this team that the caller can reach.
    * @minLength 1
    */
   teamId?: string;
   /**
-   * Filter by agent IDs, supplied as a comma-separated list.
+   * Filter by automation IDs, supplied as a comma-separated list.
    * @maxLength 10000
    */
   ids?: string;
   /**
-   * Search agent names.
+   * Search automation names.
    * @minLength 1
    * @maxLength 200
    */
   search?: string;
   /**
-   * true lists archived agents; false or omitted lists unarchived agents. Use this to find agents to restore.
+   * true lists archived automations; false or omitted lists unarchived automations. Use this to find automations to restore.
    */
   archived?: boolean;
   /**
-   * Sort agents by latest run or run count.
+   * Sort automations by latest run or run count.
    */
   sort?: 'latestRun' | 'runCount';
   /**
@@ -308,13 +308,13 @@ export interface AgentListParams {
   author?: string;
 }
 
-export interface AgentListResponse {
-  items: Array<AgentListResponse.Item>;
+export interface AutomationListResponse {
+  items: Array<AutomationListResponse.Item>;
   nextCursor: string | null;
-  filterOptions: AgentListResponse.FilterOptions;
+  filterOptions: AutomationListResponse.FilterOptions;
 }
 
-export namespace AgentListResponse {
+export namespace AutomationListResponse {
   export interface Item {
     /**
      * @format uuid
@@ -330,11 +330,11 @@ export namespace AgentListResponse {
     createdBy: string | null;
     name: string;
     /**
-     * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+     * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
      */
     instructions: MessagesAPI.TipTapDocument | null;
     /**
-     * Runtime and model selection key; not the ID of an agent resource.
+     * Runtime and model selection key; not the ID of an automation resource.
      */
     agent: string | null;
     /**
@@ -400,7 +400,7 @@ export namespace AgentListResponse {
        */
       updatedAt: string;
       /**
-       * Measured duration of the agent run in milliseconds.
+       * Measured duration of the automation run in milliseconds.
        * @minimum -9007199254740991
        * @maximum 9007199254740991
        */
@@ -415,19 +415,19 @@ export namespace AgentListResponse {
   }
 }
 
-export interface AgentCreateParams {
+export interface AutomationCreateParams {
   /**
-   * Agent display name. Required when creating from scratch.
+   * Automation display name. Required when creating from scratch.
    * @minLength 1
    * @maxLength 200
    */
   name?: string;
   /**
-   * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+   * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
    */
   instructions?: MessagesAPI.TipTapDocument;
   /**
-   * MCP server or connection IDs available to agent runs.
+   * MCP server or connection IDs available to automation runs.
    * @maxItems 100
    */
   mcpServers?: Array<string>;
@@ -438,38 +438,38 @@ export interface AgentCreateParams {
    */
   agent?: string;
   /**
-   * Agent-specific runtime options, such as reasoning effort.
+   * Automation-specific runtime options, such as reasoning effort.
    */
   agentOptions?: AgentOptionsInput;
   /**
-   * Workspace VM size used for agent runs.
+   * Workspace VM size used for automation runs.
    */
   sandboxSize?: 'nano' | 'micro' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra' | null;
   /**
-   * Project environment used for agent runs.
+   * Project environment used for automation runs.
    */
   projectId?: string | 'tembo' | null;
   /**
-   * Artifact type produced by this agent.
+   * Artifact type produced by this automation.
    */
   artifactType?: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
   /**
-   * Repository IDs available to agent runs.
+   * Repository IDs available to automation runs.
    * @maxItems 250
    */
   repositoryIds?: Array<string>;
   /**
-   * Integration events that automatically start agent runs.
+   * Integration events that automatically start automation runs.
    * @maxItems 50
    */
-  triggers?: Array<AgentCreateParams.Trigger>;
+  triggers?: Array<AutomationCreateParams.Trigger>;
   /**
-   * Recurring cron schedules that automatically start agent runs.
+   * Recurring cron schedules that automatically start automation runs.
    * @maxItems 50
    */
-  schedules?: Array<AgentCreateParams.Schedule>;
+  schedules?: Array<AutomationCreateParams.Schedule>;
   /**
-   * Create from a template discovered with listAgentTemplates. Only name and triggers may also be supplied.
+   * Create from a template discovered with listAutomationTemplates. Only name and triggers may also be supplied.
    */
   templateName?:
     | 'addTestCoverage'
@@ -510,14 +510,14 @@ export interface AgentCreateParams {
     | 'summarizeChangesDaily'
     | 'triageNewJiraBug';
   /**
-   * Duplicate an existing agent. Must be the only field; cannot be combined with templateName or overrides.
+   * Duplicate an existing automation. Must be the only field; cannot be combined with templateName or overrides.
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
    */
   sourceAgentId?: string;
 }
 
-export namespace AgentCreateParams {
+export namespace AutomationCreateParams {
   export interface Trigger {
     /**
      * Integration event name. Use listIntegrationTriggers to discover supported triggers.
@@ -545,7 +545,7 @@ export namespace AgentCreateParams {
 
   export interface Schedule {
     /**
-     * Cron expression for recurring agent runs. Agent enabled and archived state controls whether the schedule runs.
+     * Cron expression for recurring automation runs. Automation enabled and archived state controls whether the schedule runs.
      * @minLength 1
      * @maxLength 500
      */
@@ -553,7 +553,7 @@ export namespace AgentCreateParams {
   }
 }
 
-export interface AgentCreateResponse {
+export interface AutomationCreateResponse {
   /**
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -599,11 +599,11 @@ export interface AgentCreateResponse {
   organizationName: string | null;
   createdBy: string | null;
   /**
-   * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+   * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
    */
   instructions: MessagesAPI.TipTapDocument | null;
   /**
-   * Runtime and model selection key; not the ID of an agent resource.
+   * Runtime and model selection key; not the ID of an automation resource.
    */
   agent: string | null;
   /**
@@ -618,12 +618,12 @@ export interface AgentCreateResponse {
   /**
    * User-defined state keyed by name. Values may be any JSON value, including nested objects and arrays. No application-specific keys are required.
    */
-  userState: AgentState | null;
+  userState: AutomationState | null;
   /**
    * @maxItems 250
    */
-  codeRepositories: Array<AgentCreateResponse.CodeRepository>;
-  lastRun: AgentCreateResponse.LastRun | null;
+  codeRepositories: Array<AutomationCreateResponse.CodeRepository>;
+  lastRun: AutomationCreateResponse.LastRun | null;
   /**
    * @minimum 0
    * @maximum 9007199254740991
@@ -640,7 +640,7 @@ export interface AgentCreateResponse {
   integrationTypes: Array<string>;
 }
 
-export namespace AgentCreateResponse {
+export namespace AutomationCreateResponse {
   export interface CodeRepository {
     /**
      * @format uuid
@@ -676,7 +676,7 @@ export namespace AgentCreateResponse {
      */
     updatedAt: string;
     /**
-     * Measured duration of the agent run in milliseconds.
+     * Measured duration of the automation run in milliseconds.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -685,7 +685,7 @@ export namespace AgentCreateResponse {
   }
 }
 
-export interface AgentRetrieveResponse {
+export interface AutomationRetrieveResponse {
   /**
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -731,11 +731,11 @@ export interface AgentRetrieveResponse {
   organizationName: string | null;
   createdBy: string | null;
   /**
-   * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+   * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
    */
   instructions: MessagesAPI.TipTapDocument | null;
   /**
-   * Runtime and model selection key; not the ID of an agent resource.
+   * Runtime and model selection key; not the ID of an automation resource.
    */
   agent: string | null;
   /**
@@ -750,12 +750,12 @@ export interface AgentRetrieveResponse {
   /**
    * User-defined state keyed by name. Values may be any JSON value, including nested objects and arrays. No application-specific keys are required.
    */
-  userState: AgentState | null;
+  userState: AutomationState | null;
   /**
    * @maxItems 250
    */
-  codeRepositories: Array<AgentRetrieveResponse.CodeRepository>;
-  lastRun: AgentRetrieveResponse.LastRun | null;
+  codeRepositories: Array<AutomationRetrieveResponse.CodeRepository>;
+  lastRun: AutomationRetrieveResponse.LastRun | null;
   /**
    * @minimum 0
    * @maximum 9007199254740991
@@ -772,7 +772,7 @@ export interface AgentRetrieveResponse {
   integrationTypes: Array<string>;
 }
 
-export namespace AgentRetrieveResponse {
+export namespace AutomationRetrieveResponse {
   export interface CodeRepository {
     /**
      * @format uuid
@@ -808,7 +808,7 @@ export namespace AgentRetrieveResponse {
      */
     updatedAt: string;
     /**
-     * Measured duration of the agent run in milliseconds.
+     * Measured duration of the automation run in milliseconds.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -817,27 +817,27 @@ export namespace AgentRetrieveResponse {
   }
 }
 
-export interface AgentUpdateParams {
+export interface AutomationUpdateParams {
   /**
-   * Value of updatedAt from the last retrieved agent. A concurrent change causes a conflict instead of overwriting newer changes.
+   * Value of updatedAt from the last retrieved automation. A concurrent change causes a conflict instead of overwriting newer changes.
    * @format date-time
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
    */
   expectedUpdatedAt?: string;
   /**
-   * Rename the agent.
+   * Rename the automation.
    * @minLength 1
    * @maxLength 200
    */
   name?: string;
   /**
-   * Change the agent lookup key, or null to clear it.
+   * Change the automation lookup key, or null to clear it.
    * @minLength 1
    * @maxLength 200
    */
   key?: string | null;
   /**
-   * Replace the agent instruction document, or null to clear it.
+   * Replace the automation instruction document, or null to clear it.
    */
   instructions?: MessagesAPI.TipTapDocument | null;
   /**
@@ -856,9 +856,9 @@ export interface AgentUpdateParams {
    */
   agentOptions?: AgentOptionsInput;
   /**
-   * Replace the user-managed persistent agent state.
+   * Replace the user-managed persistent automation state.
    */
-  userState?: AgentState;
+  userState?: AutomationState;
   /**
    * Change the workspace VM size. Null clears the override.
    */
@@ -868,17 +868,17 @@ export interface AgentUpdateParams {
    */
   projectId?: string | 'tembo' | null;
   /**
-   * Change the associated agent template identifier, or null to clear it.
+   * Change the associated automation template identifier, or null to clear it.
    * @maxLength 200
    */
   templateId?: string | null;
   /**
-   * Replace the agent script, or null to clear it.
+   * Replace the automation script, or null to clear it.
    * @maxLength 100000
    */
   script?: string | null;
   /**
-   * Change the artifact type produced by the agent, or null to clear it.
+   * Change the artifact type produced by the automation, or null to clear it.
    */
   artifactType?: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
   /**
@@ -887,16 +887,16 @@ export interface AgentUpdateParams {
    */
   repositoryIds?: Array<string>;
   /**
-   * Enable or pause the agent and its schedules and triggers. Archived agents remain paused until restored.
+   * Enable or pause the automation and its schedules and triggers. Archived automations remain paused until restored.
    */
   enabled?: boolean;
   /**
-   * Archive with true or restore with false. Archiving disables schedules and triggers; restoring follows the agent enabled state.
+   * Archive with true or restore with false. Archiving disables schedules and triggers; restoring follows the automation enabled state.
    */
   archived?: boolean;
 }
 
-export interface AgentUpdateResponse {
+export interface AutomationUpdateResponse {
   /**
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -942,11 +942,11 @@ export interface AgentUpdateResponse {
   organizationName: string | null;
   createdBy: string | null;
   /**
-   * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+   * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
    */
   instructions: MessagesAPI.TipTapDocument | null;
   /**
-   * Runtime and model selection key; not the ID of an agent resource.
+   * Runtime and model selection key; not the ID of an automation resource.
    */
   agent: string | null;
   /**
@@ -961,12 +961,12 @@ export interface AgentUpdateResponse {
   /**
    * User-defined state keyed by name. Values may be any JSON value, including nested objects and arrays. No application-specific keys are required.
    */
-  userState: AgentState | null;
+  userState: AutomationState | null;
   /**
    * @maxItems 250
    */
-  codeRepositories: Array<AgentUpdateResponse.CodeRepository>;
-  lastRun: AgentUpdateResponse.LastRun | null;
+  codeRepositories: Array<AutomationUpdateResponse.CodeRepository>;
+  lastRun: AutomationUpdateResponse.LastRun | null;
   /**
    * @minimum 0
    * @maximum 9007199254740991
@@ -983,7 +983,7 @@ export interface AgentUpdateResponse {
   integrationTypes: Array<string>;
 }
 
-export namespace AgentUpdateResponse {
+export namespace AutomationUpdateResponse {
   export interface CodeRepository {
     /**
      * @format uuid
@@ -1019,7 +1019,7 @@ export namespace AgentUpdateResponse {
      */
     updatedAt: string;
     /**
-     * Measured duration of the agent run in milliseconds.
+     * Measured duration of the automation run in milliseconds.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -1028,7 +1028,7 @@ export namespace AgentUpdateResponse {
   }
 }
 
-export interface AgentDeleteResponse {
+export interface AutomationDeleteResponse {
   deleted: true;
   /**
    * @format uuid
@@ -1036,25 +1036,25 @@ export interface AgentDeleteResponse {
    */
   id: string;
 }
-Agents.Templates = Templates;
-Agents.Schedules = Schedules;
-Agents.Triggers = Triggers;
-Agents.Runs = Runs;
-Agents.ContentRevisions = ContentRevisions;
-Agents.Shares = Shares;
+Automations.Templates = Templates;
+Automations.Schedules = Schedules;
+Automations.Triggers = Triggers;
+Automations.Runs = Runs;
+Automations.ContentRevisions = ContentRevisions;
+Automations.Shares = Shares;
 
-export declare namespace Agents {
+export declare namespace Automations {
   export {
     type AgentOptionsInput as AgentOptionsInput,
-    type AgentState as AgentState,
-    type AgentListResponse as AgentListResponse,
-    type AgentCreateResponse as AgentCreateResponse,
-    type AgentRetrieveResponse as AgentRetrieveResponse,
-    type AgentUpdateResponse as AgentUpdateResponse,
-    type AgentDeleteResponse as AgentDeleteResponse,
-    type AgentListParams as AgentListParams,
-    type AgentCreateParams as AgentCreateParams,
-    type AgentUpdateParams as AgentUpdateParams,
+    type AutomationState as AutomationState,
+    type AutomationListResponse as AutomationListResponse,
+    type AutomationCreateResponse as AutomationCreateResponse,
+    type AutomationRetrieveResponse as AutomationRetrieveResponse,
+    type AutomationUpdateResponse as AutomationUpdateResponse,
+    type AutomationDeleteResponse as AutomationDeleteResponse,
+    type AutomationListParams as AutomationListParams,
+    type AutomationCreateParams as AutomationCreateParams,
+    type AutomationUpdateParams as AutomationUpdateParams,
   };
 
   export {

@@ -22,10 +22,21 @@ import {
   type TriggerRetrieveParams,
   type TriggerListFilterOptionsParams,
 } from './triggers';
+import * as SharesAPI from './shares';
+import {
+  Shares,
+  type ShareListResponse,
+  type ShareCreateResponse,
+  type ShareDeleteResponse,
+  type ShareListParams,
+  type ShareCreateParams,
+  type ShareDeleteParams,
+} from './shares';
 
 export class Integrations extends APIResource {
   providers: ProvidersAPI.Providers = new ProvidersAPI.Providers(this._client);
   triggers: TriggersAPI.Triggers = new TriggersAPI.Triggers(this._client);
+  shares: SharesAPI.Shares = new SharesAPI.Shares(this._client);
 
   /**
    * List integrations visible to the current organization or authenticated admin.
@@ -353,6 +364,12 @@ export interface IntegrationListParams {
    * @default false
    */
   includeTotal?: boolean;
+  /**
+   * Integrations shared with this team that the caller can read.
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  teamId?: string;
 }
 
 export interface IntegrationListResponse {
@@ -1082,6 +1099,7 @@ export namespace IntegrationListSlackChannelsResponse {
 }
 Integrations.Providers = Providers;
 Integrations.Triggers = Triggers;
+Integrations.Shares = Shares;
 
 export declare namespace Integrations {
   export {
@@ -1125,5 +1143,15 @@ export declare namespace Integrations {
     type TriggerListParams as TriggerListParams,
     type TriggerRetrieveParams as TriggerRetrieveParams,
     type TriggerListFilterOptionsParams as TriggerListFilterOptionsParams,
+  };
+
+  export {
+    Shares as Shares,
+    type ShareListResponse as ShareListResponse,
+    type ShareCreateResponse as ShareCreateResponse,
+    type ShareDeleteResponse as ShareDeleteResponse,
+    type ShareListParams as ShareListParams,
+    type ShareCreateParams as ShareCreateParams,
+    type ShareDeleteParams as ShareDeleteParams,
   };
 }

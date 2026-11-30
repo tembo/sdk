@@ -49,7 +49,7 @@ import {
   type TeamAddMemberParams,
   type TeamRemoveMemberParams,
 } from './teams';
-import * as SecretsAPI from './secrets';
+import * as SecretsAPI from './secrets/secrets';
 import {
   Secrets,
   type SecretListResponse,
@@ -62,7 +62,7 @@ import {
   type SecretRetrieveParams,
   type SecretUpdateParams,
   type SecretDeleteParams,
-} from './secrets';
+} from './secrets/secrets';
 import * as SettingsAPI from './settings';
 import {
   Settings,
@@ -322,6 +322,14 @@ export namespace OrganizationRetrieveResponse {
         | 'agent:instruction_revision:write'
         | 'agent:template:read'
         | 'agent:template:write'
+        | 'bot:read'
+        | 'bot:write'
+        | 'bot:message:read'
+        | 'bot:message:write'
+        | 'bot:routine:read'
+        | 'bot:routine:write'
+        | 'bot:queue:read'
+        | 'bot:queue:write'
         | 'session:read'
         | 'session:write'
         | 'session:message:read'
@@ -593,6 +601,14 @@ export namespace OrganizationRetrieveResponse {
         | 'agent:instruction_revision:write'
         | 'agent:template:read'
         | 'agent:template:write'
+        | 'bot:read'
+        | 'bot:write'
+        | 'bot:message:read'
+        | 'bot:message:write'
+        | 'bot:routine:read'
+        | 'bot:routine:write'
+        | 'bot:queue:read'
+        | 'bot:queue:write'
         | 'session:read'
         | 'session:write'
         | 'session:message:read'

@@ -38,19 +38,23 @@ export const defaultParseResponse = async <T>(_client: unknown, props: APIRespon
 /** A Promise subclass providing SDK response helpers. */
 export class APIPromise<T> extends Promise<T> {
   private parsedPromise: Promise<T> | undefined;
+  // A private field rather than a constructor property, so the client's configuration stays out of
+  // anything that walks the promise's own properties (Node's `console.log`, a spread, `JSON.stringify`).
+  #client: Tembo;
 
   constructor(
-    private readonly client: Tembo,
+    client: Tembo,
     private readonly responsePromise: Promise<APIResponseProps>,
     private readonly parseResponse: ParseResponse<T> = defaultParseResponse,
   ) {
     super((resolve) => {
       resolve(undefined as T);
     });
+    this.#client = client;
   }
 
   _thenUnwrap<U>(transform: (data: T, props: APIResponseProps) => U): APIPromise<U> {
-    return new APIPromise(this.client, this.responsePromise, async (client, props) =>
+    return new APIPromise(this.#client, this.responsePromise, async (client, props) =>
       transform(await this.parseResponse(client, props), props),
     );
   }
@@ -74,20 +78,22 @@ export class APIPromise<T> extends Promise<T> {
 
   private parse(): Promise<T> {
     if (!this.parsedPromise) {
-      this.parsedPromise = this.responsePromise.then((props) => this.parseResponse(this.client, props));
+      this.parsedPromise = this.responsePromise.then((props) => this.parseResponse(this.#client, props));
     }
     return this.parsedPromise;
   }
 
   override then<TResult1 = T, TResult2 = never>(
     onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null,
-    onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | undefined | null,
+    // biome-ignore lint/suspicious/noExplicitAny: mirrors `Promise`'s own `reason: any`, so `APIPromise` stays substitutable for a `Promise`
+    onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null,
   ): Promise<TResult1 | TResult2> {
     return this.parse().then(onfulfilled, onrejected);
   }
 
   override catch<TResult = never>(
-    onrejected?: ((reason: unknown) => TResult | PromiseLike<TResult>) | undefined | null,
+    // biome-ignore lint/suspicious/noExplicitAny: mirrors `Promise`'s own `reason: any`, so `APIPromise` stays substitutable for a `Promise`
+    onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null,
   ): Promise<T | TResult> {
     return this.parse().catch(onrejected);
   }

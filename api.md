@@ -63,6 +63,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Retrieve an organization secret](#retrieve-an-organization-secret)
     - [Update an organization secret](#update-an-organization-secret)
     - [Delete an organization secret](#delete-an-organization-secret)
+    - [`Organizations Secrets Shares`](#organizations-secrets-shares)
+      - [List shares](#list-shares-1)
+      - [Share](#share-1)
+      - [Remove a share](#remove-a-share-1)
   - [`Organizations Settings`](#organizations-settings)
     - [Retrieve organization settings](#retrieve-organization-settings)
     - [Update organization settings](#update-organization-settings)
@@ -77,6 +81,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Delete an MCP connection](#delete-an-mcp-connection)
   - [Authorize an MCP connection](#authorize-an-mcp-connection)
   - [Test an MCP connection](#test-an-mcp-connection)
+  - [`McpConnections Shares`](#mcpconnections-shares)
+    - [List shares](#list-shares-2)
+    - [Share](#share-2)
+    - [Remove a share](#remove-a-share-2)
 - [`Memories`](#memories)
   - [List memories](#list-memories)
   - [Create a memory](#create-a-memory)
@@ -99,9 +107,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [List models](#list-models)
   - [Update a model](#update-a-model)
   - [`Models Shares`](#models-shares)
-    - [List shares](#list-shares-1)
-    - [Share](#share-1)
-    - [Remove a share](#remove-a-share-1)
+    - [List shares](#list-shares-3)
+    - [Share](#share-3)
+    - [Remove a share](#remove-a-share-3)
 - [`Runtimes`](#runtimes)
   - [List runtimes](#list-runtimes)
 - [`Users`](#users)
@@ -147,9 +155,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [`Sessions Commands`](#sessions-commands)
     - [List session commands](#list-session-commands)
   - [`Sessions Shares`](#sessions-shares)
-    - [List shares](#list-shares-2)
-    - [Share](#share-2)
-    - [Remove a share](#remove-a-share-2)
+    - [List shares](#list-shares-4)
+    - [Share](#share-4)
+    - [Remove a share](#remove-a-share-4)
 - [`Projects`](#projects)
   - [Update project defaults](#update-project-defaults)
   - [Retrieve project defaults](#retrieve-project-defaults)
@@ -179,6 +187,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Retrieve a project schedule](#retrieve-a-project-schedule)
     - [Update a project schedule](#update-a-project-schedule)
     - [Delete a project schedule](#delete-a-project-schedule)
+  - [`Projects Shares`](#projects-shares)
+    - [List shares](#list-shares-5)
+    - [Share](#share-5)
+    - [Remove a share](#remove-a-share-5)
 - [`Pins`](#pins)
   - [List pins](#list-pins)
   - [Create a pin](#create-a-pin)
@@ -187,39 +199,39 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 - [`PullRequests`](#pullrequests)
   - [List pull requests](#list-pull-requests)
   - [Retrieve a pull request](#retrieve-a-pull-request)
-- [`Agents`](#agents)
-  - [List agents](#list-agents)
-  - [Create an agent](#create-an-agent)
-  - [Retrieve an agent](#retrieve-an-agent)
-  - [Update an agent](#update-an-agent)
-  - [Delete an agent](#delete-an-agent)
-  - [`Agents Templates`](#agents-templates)
-    - [List agent templates](#list-agent-templates)
-    - [Retrieve an agent template](#retrieve-an-agent-template)
-  - [`Agents Schedules`](#agents-schedules)
-    - [List agent schedules](#list-agent-schedules)
-    - [Create an agent schedule](#create-an-agent-schedule)
-    - [Retrieve an agent schedule](#retrieve-an-agent-schedule)
-    - [Update an agent schedule](#update-an-agent-schedule)
-    - [Delete an agent schedule](#delete-an-agent-schedule)
-  - [`Agents Triggers`](#agents-triggers)
-    - [List agent triggers](#list-agent-triggers)
-    - [Create an agent trigger](#create-an-agent-trigger)
-    - [Retrieve an agent trigger](#retrieve-an-agent-trigger)
-    - [Update an agent trigger](#update-an-agent-trigger)
-    - [Delete an agent trigger](#delete-an-agent-trigger)
-  - [`Agents Runs`](#agents-runs)
-    - [List agent runs](#list-agent-runs)
-    - [Create an agent run](#create-an-agent-run)
-    - [Retrieve an agent run](#retrieve-an-agent-run)
-  - [`Agents ContentRevisions`](#agents-contentrevisions)
-    - [List agent instruction revisions](#list-agent-instruction-revisions)
-    - [Retrieve an agent instruction revision](#retrieve-an-agent-instruction-revision)
-    - [Restore agent instructions](#restore-agent-instructions)
-  - [`Agents Shares`](#agents-shares)
-    - [List shares](#list-shares-3)
-    - [Share](#share-3)
-    - [Remove a share](#remove-a-share-3)
+- [`Automations`](#automations)
+  - [List automations](#list-automations)
+  - [Create an automation](#create-an-automation)
+  - [Retrieve an automation](#retrieve-an-automation)
+  - [Update an automation](#update-an-automation)
+  - [Delete an automation](#delete-an-automation)
+  - [`Automations Templates`](#automations-templates)
+    - [List automation templates](#list-automation-templates)
+    - [Retrieve an automation template](#retrieve-an-automation-template)
+  - [`Automations Schedules`](#automations-schedules)
+    - [List automation schedules](#list-automation-schedules)
+    - [Create an automation schedule](#create-an-automation-schedule)
+    - [Retrieve an automation schedule](#retrieve-an-automation-schedule)
+    - [Update an automation schedule](#update-an-automation-schedule)
+    - [Delete an automation schedule](#delete-an-automation-schedule)
+  - [`Automations Triggers`](#automations-triggers)
+    - [List automation triggers](#list-automation-triggers)
+    - [Create an automation trigger](#create-an-automation-trigger)
+    - [Retrieve an automation trigger](#retrieve-an-automation-trigger)
+    - [Update an automation trigger](#update-an-automation-trigger)
+    - [Delete an automation trigger](#delete-an-automation-trigger)
+  - [`Automations Runs`](#automations-runs)
+    - [List automation runs](#list-automation-runs)
+    - [Create an automation run](#create-an-automation-run)
+    - [Retrieve an automation run](#retrieve-an-automation-run)
+  - [`Automations ContentRevisions`](#automations-contentrevisions)
+    - [List automation instruction revisions](#list-automation-instruction-revisions)
+    - [Retrieve an automation instruction revision](#retrieve-an-automation-instruction-revision)
+    - [Restore automation instructions](#restore-automation-instructions)
+  - [`Automations Shares`](#automations-shares)
+    - [List shares](#list-shares-6)
+    - [Share](#share-6)
+    - [Remove a share](#remove-a-share-6)
 - [`Repositories`](#repositories)
   - [List repositories](#list-repositories)
   - [Retrieve a repository](#retrieve-a-repository)
@@ -245,6 +257,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [List integration triggers](#list-integration-triggers)
     - [Retrieve an integration trigger](#retrieve-an-integration-trigger)
     - [List integration trigger filter options](#list-integration-trigger-filter-options)
+  - [`Integrations Shares`](#integrations-shares)
+    - [List shares](#list-shares-7)
+    - [Share](#share-7)
+    - [Remove a share](#remove-a-share-7)
 - [`Billing`](#billing)
   - [Retrieve billing](#retrieve-billing)
   - [List billing usage](#list-billing-usage)
@@ -906,8 +922,8 @@ List redacted organization secret summaries with cursor pagination.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SecretListParams`](./src/resources/organizations/secrets.ts) |
-| Response | [`SecretListResponse`](./src/resources/organizations/secrets.ts) |
+| Request | [`SecretListParams`](./src/resources/organizations/secrets/secrets.ts) |
+| Response | [`SecretListResponse`](./src/resources/organizations/secrets/secrets.ts) |
 
 ```ts
 const secret = await client.organizations.secrets.list('organizationId', {
@@ -921,8 +937,8 @@ Create an encrypted organization secret.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SecretCreateParams`](./src/resources/organizations/secrets.ts) |
-| Response | [`SecretCreateResponse`](./src/resources/organizations/secrets.ts) |
+| Request | [`SecretCreateParams`](./src/resources/organizations/secrets/secrets.ts) |
+| Response | [`SecretCreateResponse`](./src/resources/organizations/secrets/secrets.ts) |
 
 ```ts
 const secret = await client.organizations.secrets.create('organizationId', {
@@ -937,8 +953,8 @@ Retrieve a redacted organization secret summary.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SecretRetrieveParams`](./src/resources/organizations/secrets.ts) |
-| Response | [`SecretRetrieveResponse`](./src/resources/organizations/secrets.ts) |
+| Request | [`SecretRetrieveParams`](./src/resources/organizations/secrets/secrets.ts) |
+| Response | [`SecretRetrieveResponse`](./src/resources/organizations/secrets/secrets.ts) |
 
 ```ts
 const secret = await client.organizations.secrets.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
@@ -952,8 +968,8 @@ Update a secret name, encrypted value, or both.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SecretUpdateParams`](./src/resources/organizations/secrets.ts) |
-| Response | [`SecretUpdateResponse`](./src/resources/organizations/secrets.ts) |
+| Request | [`SecretUpdateParams`](./src/resources/organizations/secrets/secrets.ts) |
+| Response | [`SecretUpdateResponse`](./src/resources/organizations/secrets/secrets.ts) |
 
 ```ts
 const secret = await client.organizations.secrets.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
@@ -967,12 +983,65 @@ Delete an organization secret.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SecretDeleteParams`](./src/resources/organizations/secrets.ts) |
-| Response | [`SecretDeleteResponse`](./src/resources/organizations/secrets.ts) |
+| Request | [`SecretDeleteParams`](./src/resources/organizations/secrets/secrets.ts) |
+| Response | [`SecretDeleteResponse`](./src/resources/organizations/secrets/secrets.ts) |
 
 ```ts
 const secret = await client.organizations.secrets.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   organizationId: 'organizationId',
+});
+```
+
+#### `Organizations Secrets Shares`
+
+##### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareListParams`](./src/resources/organizations/secrets/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/organizations/secrets/shares.ts) |
+
+```ts
+const share = await client.organizations.secrets.shares.list('secretId', {
+  organizationId: 'organizationId',
+  limit: 50,
+});
+```
+
+##### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareCreateParams`](./src/resources/organizations/secrets/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/organizations/secrets/shares.ts) |
+
+```ts
+const share = await client.organizations.secrets.shares.create('secretId', {
+  organizationId: 'organizationId',
+  body: {
+    type: 'user',
+    id: 'x',
+  },
+});
+```
+
+##### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareDeleteParams`](./src/resources/organizations/secrets/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/organizations/secrets/shares.ts) |
+
+```ts
+const share = await client.organizations.secrets.shares.delete('shareId', {
+  organizationId: 'organizationId',
+  secretId: 'secretId',
 });
 ```
 
@@ -1041,8 +1110,8 @@ List MCP connections for the current organization with cursor pagination and opt
 
 | Direction | Type |
 | --- | --- |
-| Request | [`McpConnectionListParams`](./src/resources/mcp-connections.ts) |
-| Response | [`McpConnectionListResponse`](./src/resources/mcp-connections.ts) |
+| Request | [`McpConnectionListParams`](./src/resources/mcp-connections/mcp-connections.ts) |
+| Response | [`McpConnectionListResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.list({
@@ -1056,8 +1125,8 @@ Create a new stdio or Streamable HTTP MCP connection. Remote connections support
 
 | Direction | Type |
 | --- | --- |
-| Request | [`McpConnectionCreateParams`](./src/resources/mcp-connections.ts) |
-| Response | [`McpConnectionCreateResponse`](./src/resources/mcp-connections.ts) |
+| Request | [`McpConnectionCreateParams`](./src/resources/mcp-connections/mcp-connections.ts) |
+| Response | [`McpConnectionCreateResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.create({
@@ -1065,7 +1134,7 @@ const mcpConnection = await client.mcpConnections.create({
   args: [],
   command: 'x',
   type: 'stdio',
-  visibility: 'shared',
+  personal: false,
 });
 ```
 
@@ -1075,7 +1144,7 @@ Retrieve MCP connection configuration and authentication details. Stored header 
 
 | Direction | Type |
 | --- | --- |
-| Response | [`McpConnectionRetrieveResponse`](./src/resources/mcp-connections.ts) |
+| Response | [`McpConnectionRetrieveResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
@@ -1087,8 +1156,8 @@ Update MCP configuration, including OAuth, Client Credentials (M2M), or static-h
 
 | Direction | Type |
 | --- | --- |
-| Request | [`McpConnectionUpdateParams`](./src/resources/mcp-connections.ts) |
-| Response | [`McpConnectionUpdateResponse`](./src/resources/mcp-connections.ts) |
+| Request | [`McpConnectionUpdateParams`](./src/resources/mcp-connections/mcp-connections.ts) |
+| Response | [`McpConnectionUpdateResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
@@ -1102,7 +1171,7 @@ Delete an MCP connection in the current organization.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`McpConnectionDeleteResponse`](./src/resources/mcp-connections.ts) |
+| Response | [`McpConnectionDeleteResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
@@ -1114,7 +1183,7 @@ Connect or authorize a remote Streamable HTTP MCP connection, returning an OAuth
 
 | Direction | Type |
 | --- | --- |
-| Response | [`McpConnectionAuthorizeResponse`](./src/resources/mcp-connections.ts) |
+| Response | [`McpConnectionAuthorizeResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.authorize('7c9e6679-7425-40de-944b-e07fc1f90ae7');
@@ -1126,10 +1195,58 @@ Test a remote MCP connection by connecting to its server. Stdio connections are 
 
 | Direction | Type |
 | --- | --- |
-| Response | [`McpConnectionTestResponse`](./src/resources/mcp-connections.ts) |
+| Response | [`McpConnectionTestResponse`](./src/resources/mcp-connections/mcp-connections.ts) |
 
 ```ts
 const mcpConnection = await client.mcpConnections.test('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### `McpConnections Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareListParams`](./src/resources/mcp-connections/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/mcp-connections/shares.ts) |
+
+```ts
+const share = await client.mcpConnections.shares.list('mcpConnectionId', {
+  limit: 50,
+});
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareCreateParams`](./src/resources/mcp-connections/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/mcp-connections/shares.ts) |
+
+```ts
+const share = await client.mcpConnections.shares.create('mcpConnectionId', {
+  type: 'user',
+  id: 'x',
+});
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareDeleteParams`](./src/resources/mcp-connections/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/mcp-connections/shares.ts) |
+
+```ts
+const share = await client.mcpConnections.shares.delete('shareId', {
+  mcpConnectionId: 'mcpConnectionId',
+});
 ```
 
 ## `Memories`
@@ -2304,6 +2421,54 @@ const schedule = await client.projects.schedules.delete('scheduleId', {
 });
 ```
 
+### `Projects Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareListParams`](./src/resources/projects/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/projects/shares.ts) |
+
+```ts
+const share = await client.projects.shares.list('projectId', {
+  limit: 50,
+});
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareCreateParams`](./src/resources/projects/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/projects/shares.ts) |
+
+```ts
+const share = await client.projects.shares.create('projectId', {
+  type: 'user',
+  id: 'x',
+});
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareDeleteParams`](./src/resources/projects/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/projects/shares.ts) |
+
+```ts
+const share = await client.projects.shares.delete('shareId', {
+  projectId: 'projectId',
+});
+```
+
 ## `Pins`
 
 ### List pins
@@ -2403,352 +2568,355 @@ Retrieve a pull request for the authenticated organization.
 const pullRequest = await client.pullRequests.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 ```
 
-## `Agents`
+## `Automations`
 
-### List agents
+### List automations
 
-List agents available in your organization, with optional search, status, integration, and author filters.
+List automations available in your organization, with optional search, status, integration, and author filters.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AgentListParams`](./src/resources/agents/agents.ts) |
-| Response | [`AgentListResponse`](./src/resources/agents/agents.ts) |
+| Request | [`AutomationListParams`](./src/resources/automations/automations.ts) |
+| Response | [`AutomationListResponse`](./src/resources/automations/automations.ts) |
 
 ```ts
-const agent = await client.agents.list({
+const automation = await client.automations.list({
   limit: 50,
 });
 ```
 
-### Create an agent
+### Create an automation
 
-Create an agent from instructions, a template, or another agent. sourceAgentId cannot be combined with other fields. Template creation accepts only templateName, name, and triggers; creation from scratch requires name.
+Create an automation from instructions, a template, or another automation. sourceAgentId cannot be combined with other fields. Template creation accepts only templateName, name, and triggers; creation from scratch requires name.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AgentCreateParams`](./src/resources/agents/agents.ts) |
-| Response | [`AgentCreateResponse`](./src/resources/agents/agents.ts) |
+| Request | [`AutomationCreateParams`](./src/resources/automations/automations.ts) |
+| Response | [`AutomationCreateResponse`](./src/resources/automations/automations.ts) |
 
 ```ts
-const agent = await client.agents.create({});
+const automation = await client.automations.create({});
 ```
 
-### Retrieve an agent
+### Retrieve an automation
 
-Retrieve an agent and its configuration, repository associations, and run summary.
+Retrieve an automation and its configuration, repository associations, and run summary.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`AgentRetrieveResponse`](./src/resources/agents/agents.ts) |
+| Response | [`AutomationRetrieveResponse`](./src/resources/automations/automations.ts) |
 
 ```ts
-const agent = await client.agents.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+const automation = await client.automations.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 ```
 
-### Update an agent
+### Update an automation
 
-Update agent instructions, model, workspace, repositories, or persistent state; enable or pause the agent; archive or restore it. enabled and archived also control its schedules and triggers. Supply expectedUpdatedAt to reject concurrent changes.
+Update automation instructions, model, workspace, repositories, or persistent state; enable or pause the automation; archive or restore it. enabled and archived also control its schedules and triggers. Supply expectedUpdatedAt to reject concurrent changes.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AgentUpdateParams`](./src/resources/agents/agents.ts) |
-| Response | [`AgentUpdateResponse`](./src/resources/agents/agents.ts) |
+| Request | [`AutomationUpdateParams`](./src/resources/automations/automations.ts) |
+| Response | [`AutomationUpdateResponse`](./src/resources/automations/automations.ts) |
 
 ```ts
-const agent = await client.agents.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
+const automation = await client.automations.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {});
 ```
 
-### Delete an agent
+### Delete an automation
 
-Archive an agent and disable its scheduled and triggered jobs without permanently deleting it. Restore with updateAgent and archived=false.
+Archive an automation and disable its scheduled and triggered jobs without permanently deleting it. Restore with updateAutomation and archived=false.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`AgentDeleteResponse`](./src/resources/agents/agents.ts) |
+| Response | [`AutomationDeleteResponse`](./src/resources/automations/automations.ts) |
 
 ```ts
-const agent = await client.agents.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+const automation = await client.automations.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 ```
 
-### `Agents Templates`
+### `Automations Templates`
 
-#### List agent templates
+#### List automation templates
 
-List reusable agent templates and their configuration requirements.
+List reusable automation templates and their configuration requirements.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TemplateListParams`](./src/resources/agents/templates.ts) |
-| Response | [`TemplateListResponse`](./src/resources/agents/templates.ts) |
+| Request | [`TemplateListParams`](./src/resources/automations/templates.ts) |
+| Response | [`TemplateListResponse`](./src/resources/automations/templates.ts) |
 
 ```ts
-const template = await client.agents.templates.list({
+const template = await client.automations.templates.list({
   limit: 50,
 });
 ```
 
-#### Retrieve an agent template
+#### Retrieve an automation template
 
-Retrieve a reusable agent template by name, including its instructions and required parameters.
+Retrieve a reusable automation template by name, including its instructions and required parameters.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`TemplateRetrieveResponse`](./src/resources/agents/templates.ts) |
+| Response | [`TemplateRetrieveResponse`](./src/resources/automations/templates.ts) |
 
 ```ts
-const template = await client.agents.templates.retrieve('templateName');
+const template = await client.automations.templates.retrieve('templateName');
 ```
 
-### `Agents Schedules`
+### `Automations Schedules`
 
-#### List agent schedules
+#### List automation schedules
 
-List the schedules configured for an agent.
+List the schedules configured for an automation.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ScheduleListParams`](./src/resources/agents/schedules.ts) |
-| Response | [`ScheduleListResponse`](./src/resources/agents/schedules.ts) |
+| Request | [`ScheduleListParams`](./src/resources/automations/schedules.ts) |
+| Response | [`ScheduleListResponse`](./src/resources/automations/schedules.ts) |
 
 ```ts
-const schedule = await client.agents.schedules.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const schedule = await client.automations.schedules.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   limit: 50,
 });
 ```
 
-#### Create an agent schedule
+#### Create an automation schedule
 
-Create a recurring schedule that starts agent runs using a cron expression.
+Create a recurring schedule that starts automation runs using a cron expression.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ScheduleCreateParams`](./src/resources/agents/schedules.ts) |
-| Response | [`ScheduleCreateResponse`](./src/resources/agents/schedules.ts) |
+| Request | [`ScheduleCreateParams`](./src/resources/automations/schedules.ts) |
+| Response | [`ScheduleCreateResponse`](./src/resources/automations/schedules.ts) |
 
 ```ts
-const schedule = await client.agents.schedules.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const schedule = await client.automations.schedules.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   cron: 'x',
 });
 ```
 
-#### Retrieve an agent schedule
+#### Retrieve an automation schedule
 
-Retrieve an agent schedule, including its enabled state and next execution time.
+Retrieve an automation schedule, including its enabled state and next execution time.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ScheduleRetrieveParams`](./src/resources/agents/schedules.ts) |
-| Response | [`ScheduleRetrieveResponse`](./src/resources/agents/schedules.ts) |
+| Request | [`ScheduleRetrieveParams`](./src/resources/automations/schedules.ts) |
+| Response | [`ScheduleRetrieveResponse`](./src/resources/automations/schedules.ts) |
 
 ```ts
-const schedule = await client.agents.schedules.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const schedule = await client.automations.schedules.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
 });
 ```
 
-#### Update an agent schedule
+#### Update an automation schedule
 
-Change an agent schedule cron expression. Use updateAgent with enabled to enable or pause the agent and its schedules.
+Change an automation schedule cron expression. Use updateAutomation with enabled to enable or pause the automation and its schedules.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ScheduleUpdateParams`](./src/resources/agents/schedules.ts) |
-| Response | [`ScheduleUpdateResponse`](./src/resources/agents/schedules.ts) |
+| Request | [`ScheduleUpdateParams`](./src/resources/automations/schedules.ts) |
+| Response | [`ScheduleUpdateResponse`](./src/resources/automations/schedules.ts) |
 
 ```ts
-const schedule = await client.agents.schedules.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const schedule = await client.automations.schedules.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
   cron: 'x',
 });
 ```
 
-#### Delete an agent schedule
+#### Delete an automation schedule
 
-Delete a recurring agent schedule.
+Delete a recurring automation schedule.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ScheduleDeleteParams`](./src/resources/agents/schedules.ts) |
-| Response | [`ScheduleDeleteResponse`](./src/resources/agents/schedules.ts) |
+| Request | [`ScheduleDeleteParams`](./src/resources/automations/schedules.ts) |
+| Response | [`ScheduleDeleteResponse`](./src/resources/automations/schedules.ts) |
 
 ```ts
-const schedule = await client.agents.schedules.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const schedule = await client.automations.schedules.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
 });
 ```
 
-### `Agents Triggers`
+### `Automations Triggers`
 
-#### List agent triggers
+#### List automation triggers
 
-List the integration events configured to start runs of an agent.
+List the integration events configured to start runs of an automation.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggerListParams`](./src/resources/agents/triggers.ts) |
-| Response | [`TriggerListResponse`](./src/resources/agents/triggers.ts) |
+| Request | [`TriggerListParams`](./src/resources/automations/triggers.ts) |
+| Response | [`TriggerListResponse`](./src/resources/automations/triggers.ts) |
 
 ```ts
-const trigger = await client.agents.triggers.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const trigger = await client.automations.triggers.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   limit: 50,
 });
 ```
 
-#### Create an agent trigger
+#### Create an automation trigger
 
-Configure an integration event to start agent runs. Available filters depend on the integration and event name.
+Configure an integration event to start automation runs. Available filters depend on the integration and event name.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggerCreateParams`](./src/resources/agents/triggers.ts) |
-| Response | [`TriggerCreateResponse`](./src/resources/agents/triggers.ts) |
+| Request | [`TriggerCreateParams`](./src/resources/automations/triggers.ts) |
+| Response | [`TriggerCreateResponse`](./src/resources/automations/triggers.ts) |
 
 ```ts
-const trigger = await client.agents.triggers.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const trigger = await client.automations.triggers.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   name: 'x',
 });
 ```
 
-#### Retrieve an agent trigger
+#### Retrieve an automation trigger
 
-Retrieve an agent trigger and its integration event filters.
+Retrieve an automation trigger and its integration event filters.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggerRetrieveParams`](./src/resources/agents/triggers.ts) |
-| Response | [`TriggerRetrieveResponse`](./src/resources/agents/triggers.ts) |
+| Request | [`TriggerRetrieveParams`](./src/resources/automations/triggers.ts) |
+| Response | [`TriggerRetrieveResponse`](./src/resources/automations/triggers.ts) |
 
 ```ts
-const trigger = await client.agents.triggers.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const trigger = await client.automations.triggers.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
 });
 ```
 
-#### Update an agent trigger
+#### Update an automation trigger
 
-Change an agent trigger event, integration, or filters. Use updateAgent with enabled to enable or pause the agent and its triggers.
+Change an automation trigger event, integration, or filters. Use updateAutomation with enabled to enable or pause the automation and its triggers.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggerUpdateParams`](./src/resources/agents/triggers.ts) |
-| Response | [`TriggerUpdateResponse`](./src/resources/agents/triggers.ts) |
+| Request | [`TriggerUpdateParams`](./src/resources/automations/triggers.ts) |
+| Response | [`TriggerUpdateResponse`](./src/resources/automations/triggers.ts) |
 
 ```ts
-const trigger = await client.agents.triggers.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const trigger = await client.automations.triggers.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
   name: 'x',
 });
 ```
 
-#### Delete an agent trigger
+#### Delete an automation trigger
 
-Delete an integration event trigger for an agent.
+Delete an integration event trigger for an automation.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggerDeleteParams`](./src/resources/agents/triggers.ts) |
-| Response | [`TriggerDeleteResponse`](./src/resources/agents/triggers.ts) |
+| Request | [`TriggerDeleteParams`](./src/resources/automations/triggers.ts) |
+| Response | [`TriggerDeleteResponse`](./src/resources/automations/triggers.ts) |
 
 ```ts
-const trigger = await client.agents.triggers.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const trigger = await client.automations.triggers.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
 });
 ```
 
-### `Agents Runs`
+### `Automations Runs`
 
-#### List agent runs
+#### List automation runs
 
-List executions of an agent, including status, linked session, measured duration, and failure summary.
+List executions of an automation, including status, linked session, measured duration, and failure summary.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`RunListParams`](./src/resources/agents/runs.ts) |
-| Response | [`RunListResponse`](./src/resources/agents/runs.ts) |
+| Request | [`RunListParams`](./src/resources/automations/runs.ts) |
+| Response | [`RunListResponse`](./src/resources/automations/runs.ts) |
 
 ```ts
-const run = await client.agents.runs.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const run = await client.automations.runs.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   limit: 50,
 });
 ```
 
-#### Create an agent run
+#### Create an automation run
 
-Queue an agent run. The entire JSON object body is passed to the agent as event input; no eventPayload wrapper is needed. Omit the body to run without event input. The response confirms queuing, not completed execution, and includes the run ID to poll for its status and session.
+Queue an automation run. The entire JSON object body is passed to the automation as event input; no eventPayload wrapper is needed. Omit the body to run without event input. The response confirms queuing, not completed execution, and includes the run ID to poll for its status and session.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`RunCreateParams`](./src/resources/agents/runs.ts) |
-| Response | [`RunCreateResponse`](./src/resources/agents/runs.ts) |
+| Request | [`RunCreateParams`](./src/resources/automations/runs.ts) |
+| Response | [`RunCreateResponse`](./src/resources/automations/runs.ts) |
 
 ```ts
-const run = await client.agents.runs.create('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+const run = await client.automations.runs.create('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 ```
 
-#### Retrieve an agent run
+#### Retrieve an automation run
 
-Retrieve the status, linked session, measured duration, and failure summary of an agent run.
+Retrieve the status, linked session, measured duration, and failure summary of an automation run.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`RunRetrieveParams`](./src/resources/agents/runs.ts) |
-| Response | [`RunRetrieveResponse`](./src/resources/agents/runs.ts) |
+| Request | [`RunRetrieveParams`](./src/resources/automations/runs.ts) |
+| Response | [`RunRetrieveResponse`](./src/resources/automations/runs.ts) |
 
 ```ts
-const run = await client.agents.runs.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+const run = await client.automations.runs.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
 });
 ```
 
-### `Agents ContentRevisions`
+### `Automations ContentRevisions`
 
-#### List agent instruction revisions
+#### List automation instruction revisions
 
-List saved revisions of an agent’s instruction JSON document, newest first. Revisions do not include other agent configuration. Author details are redacted from public API responses.
+List saved revisions of an automation’s instruction JSON document, newest first. Revisions do not include other automation configuration. Author details are redacted from public API responses.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ContentRevisionListParams`](./src/resources/agents/content-revisions.ts) |
-| Response | [`ContentRevisionListResponse`](./src/resources/agents/content-revisions.ts) |
+| Request | [`ContentRevisionListParams`](./src/resources/automations/content-revisions.ts) |
+| Response | [`ContentRevisionListResponse`](./src/resources/automations/content-revisions.ts) |
 
 ```ts
-const contentRevision = await client.agents.contentRevisions.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
-  limit: 50,
-});
+const contentRevision = await client.automations.contentRevisions.list(
+  '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+  {
+    limit: 50,
+  },
+);
 ```
 
-#### Retrieve an agent instruction revision
+#### Retrieve an automation instruction revision
 
-Retrieve the instruction JSON document saved in one revision. Other agent configuration is not included. Author details are redacted from public API responses.
+Retrieve the instruction JSON document saved in one revision. Other automation configuration is not included. Author details are redacted from public API responses.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ContentRevisionRetrieveParams`](./src/resources/agents/content-revisions.ts) |
-| Response | [`ContentRevisionRetrieveResponse`](./src/resources/agents/content-revisions.ts) |
+| Request | [`ContentRevisionRetrieveParams`](./src/resources/automations/content-revisions.ts) |
+| Response | [`ContentRevisionRetrieveResponse`](./src/resources/automations/content-revisions.ts) |
 
 ```ts
-const contentRevision = await client.agents.contentRevisions.retrieve(1, {
+const contentRevision = await client.automations.contentRevisions.retrieve(1, {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
 });
 ```
 
-#### Restore agent instructions
+#### Restore automation instructions
 
-Restore a saved instruction JSON document and its mentioned integrations, without reverting other agent configuration. A changed document creates a new revision attributed to the caller. Supply the agent’s current contentVersion as expectedContentVersion; a concurrent instruction change returns 409.
+Restore a saved instruction JSON document and its mentioned integrations, without reverting other automation configuration. A changed document creates a new revision attributed to the caller. Supply the automation’s current contentVersion as expectedContentVersion; a concurrent instruction change returns 409.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ContentRevisionRestoreParams`](./src/resources/agents/content-revisions.ts) |
-| Response | [`ContentRevisionRestoreResponse`](./src/resources/agents/content-revisions.ts) |
+| Request | [`ContentRevisionRestoreParams`](./src/resources/automations/content-revisions.ts) |
+| Response | [`ContentRevisionRestoreResponse`](./src/resources/automations/content-revisions.ts) |
 
 ```ts
-const contentRevision = await client.agents.contentRevisions.restore(1, {
+const contentRevision = await client.automations.contentRevisions.restore(1, {
   agentId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
   expectedContentVersion: 1,
 });
 ```
 
-### `Agents Shares`
+### `Automations Shares`
 
 #### List shares
 
@@ -2756,11 +2924,11 @@ List the people, teams and organization this is shared with. Requires Write on i
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ShareListParams`](./src/resources/agents/shares.ts) |
-| Response | [`ShareListResponse`](./src/resources/agents/shares.ts) |
+| Request | [`ShareListParams`](./src/resources/automations/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/automations/shares.ts) |
 
 ```ts
-const share = await client.agents.shares.list('agentId', {
+const share = await client.automations.shares.list('agentId', {
   limit: 50,
 });
 ```
@@ -2771,11 +2939,11 @@ Share with a person, a team or the whole organization. Each member then acts onl
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ShareCreateParams`](./src/resources/agents/shares.ts) |
-| Response | [`ShareCreateResponse`](./src/resources/agents/shares.ts) |
+| Request | [`ShareCreateParams`](./src/resources/automations/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/automations/shares.ts) |
 
 ```ts
-const share = await client.agents.shares.create('agentId', {
+const share = await client.automations.shares.create('agentId', {
   type: 'user',
   id: 'x',
 });
@@ -2787,11 +2955,11 @@ Stop sharing with one person, team or the organization. Requires Write on it.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ShareDeleteParams`](./src/resources/agents/shares.ts) |
-| Response | [`ShareDeleteResponse`](./src/resources/agents/shares.ts) |
+| Request | [`ShareDeleteParams`](./src/resources/automations/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/automations/shares.ts) |
 
 ```ts
-const share = await client.agents.shares.delete('shareId', {
+const share = await client.automations.shares.delete('shareId', {
   agentId: 'agentId',
 });
 ```
@@ -3100,6 +3268,54 @@ const trigger = await client.integrations.triggers.listFilterOptions('field', {
   integrationId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
   triggerName: 'triggerName',
   limit: 50,
+});
+```
+
+### `Integrations Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareListParams`](./src/resources/integrations/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/integrations/shares.ts) |
+
+```ts
+const share = await client.integrations.shares.list('integrationId', {
+  limit: 50,
+});
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareCreateParams`](./src/resources/integrations/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/integrations/shares.ts) |
+
+```ts
+const share = await client.integrations.shares.create('integrationId', {
+  type: 'user',
+  id: 'x',
+});
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareDeleteParams`](./src/resources/integrations/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/integrations/shares.ts) |
+
+```ts
+const share = await client.integrations.shares.delete('shareId', {
+  integrationId: 'integrationId',
 });
 ```
 

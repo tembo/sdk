@@ -8,15 +8,15 @@ import type * as MessagesAPI from '../messages';
 
 export class Templates extends APIResource {
   /**
-   * List reusable agent templates and their configuration requirements.
+   * List reusable automation templates and their configuration requirements.
    *
    * @param {TemplateListParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TemplateListResponse>} List agent templates
+   * @returns {APIPromise<TemplateListResponse>} List automation templates
    *
    * @example
    * ```ts
-   * const template = await client.agents.templates.list({
+   * const template = await client.automations.templates.list({
    *   limit: 50,
    * });
    * ```
@@ -25,23 +25,23 @@ export class Templates extends APIResource {
     query: TemplateListParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<TemplateListResponse> {
-    return this._client.get('/v1/agents/templates', { query, ...options });
+    return this._client.get('/v1/automations/templates', { query, ...options });
   }
 
   /**
-   * Retrieve a reusable agent template by name, including its instructions and required parameters.
+   * Retrieve a reusable automation template by name, including its instructions and required parameters.
    *
    * @param {string} templateName
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
-   * @returns {APIPromise<TemplateRetrieveResponse>} Retrieve an agent template
+   * @returns {APIPromise<TemplateRetrieveResponse>} Retrieve an automation template
    *
    * @example
    * ```ts
-   * const template = await client.agents.templates.retrieve('templateName');
+   * const template = await client.automations.templates.retrieve('templateName');
    * ```
    */
   retrieve(templateName: string, options?: RequestOptions): APIPromise<TemplateRetrieveResponse> {
-    return this._client.get(__scalarPath`/v1/agents/templates/${templateName}`, options);
+    return this._client.get(__scalarPath`/v1/automations/templates/${templateName}`, options);
   }
 }
 
@@ -1236,7 +1236,7 @@ export namespace TemplateListResponse {
     description: string;
     label: 'Code Review' | 'Productivity' | 'Documentation' | 'Reporting' | 'Monitoring' | 'Management';
     /**
-     * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+     * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
      */
     instructions: MessagesAPI.TipTapDocument;
     connectedApps: Array<string>;
@@ -1717,7 +1717,7 @@ export interface TemplateRetrieveResponse {
   description: string;
   label: 'Code Review' | 'Productivity' | 'Documentation' | 'Reporting' | 'Monitoring' | 'Management';
   /**
-   * Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+   * Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
    */
   instructions: MessagesAPI.TipTapDocument;
   connectedApps: Array<string>;

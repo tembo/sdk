@@ -476,6 +476,14 @@ export namespace SubscriptionRetrieveResponse {
        * Email of the provider account, when the provider shares it.
        */
       email: string | null;
+      /**
+       * Claude plan of the account, when Anthropic reports one.
+       */
+      plan: 'pro' | 'max' | 'team' | 'enterprise' | null;
+      /**
+       * Claude organization the account signed in with, such as a Team or Enterprise workspace.
+       */
+      organizationName: string | null;
       connected: boolean;
       reconnectRequired: boolean;
       usage: Account.Usage | null;
