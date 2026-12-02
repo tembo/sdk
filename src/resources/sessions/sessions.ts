@@ -288,6 +288,47 @@ export interface SessionEventData {
   toolResult?: SessionEventData.ToolResult;
   snapshotId?: string;
   snapshotCreatedAt?: string;
+  /**
+   * Tokens in the model context for this call: uncached input, cache writes, and cache reads.
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  inputTokens?: number;
+  /**
+   * The model's context window. Absent for auxiliary calls and models whose window Tembo doesn't know.
+   * @maximum 9007199254740991
+   * @exclusiveMinimum 0
+   */
+  contextWindow?: number;
+  /**
+   * Tembo model name.
+   * @maxLength 500
+   */
+  model?: string;
+  /**
+   * True for helper calls outside the conversation, such as title generation.
+   */
+  auxiliary?: boolean;
+  /**
+   * Unix time in milliseconds when Tembo observed the usage.
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  observedAt?: number;
+  /**
+   * The provider's ID for the model call, such as an Anthropic message ID or OpenAI response ID. A streamed call can be reported more than once; the event with the latest observedAt has its final usage.
+   * @maxLength 1000
+   */
+  providerCallId?: string;
+  /**
+   * Model ID returned by the provider.
+   * @maxLength 500
+   */
+  providerModel?: string;
+  /**
+   * The provider's usage object as its API returned it.
+   */
+  usage?: Record<string, unknown>;
 }
 
 export namespace SessionEventData {
@@ -646,7 +687,10 @@ export namespace SessionListResponse {
         | 'database'
         | 'api'
         | 'mobile'
-        | 'package';
+        | 'package'
+        | 'megaphone'
+        | 'growth'
+        | 'rocket';
       color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
     }
 
@@ -788,6 +832,13 @@ export interface SessionCreateParams {
    */
   visibility?: 'private' | 'public';
   /**
+   * People, teams, or the workspace to share with atomically when creating the session.
+   * @maxItems 100
+   */
+  sharedWith?: Array<
+    SessionCreateParams.SharedWith | SessionCreateParams.SharedWith2 | SessionCreateParams.SharedWith3
+  >;
+  /**
    * Also share the new session with this team, in the same transaction that creates it.
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -825,6 +876,37 @@ export namespace SessionCreateParams {
        */
       objective?: string;
     }
+  }
+
+  export interface SharedWith {
+    /**
+     * One active member.
+     */
+    type: 'user';
+    /**
+     * User ID of an active member.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface SharedWith2 {
+    /**
+     * Every member of a team.
+     */
+    type: 'team';
+    /**
+     * Team ID in this organization.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface SharedWith3 {
+    /**
+     * Everyone in the organization.
+     */
+    type: 'organization';
   }
 }
 
@@ -1057,7 +1139,10 @@ export namespace SessionCreateResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   }
 
@@ -1338,7 +1423,10 @@ export namespace SessionRetrieveResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   }
 
@@ -1734,7 +1822,10 @@ export namespace SessionUpdateResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   }
 
@@ -2044,7 +2135,10 @@ export namespace SessionForkResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   }
 
@@ -2373,7 +2467,10 @@ export namespace SessionImportResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   }
 

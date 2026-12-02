@@ -284,6 +284,10 @@ export interface BillingListUsageParams {
    */
   createdBefore?: string;
   /**
+   * Filter by current active members of these teams, supplied as a comma-separated list.
+   */
+  teamIds?: Array<string>;
+  /**
    * Filter by creator IDs, supplied as a comma-separated list.
    */
   createdBy?: Array<string>;

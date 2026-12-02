@@ -61,6 +61,12 @@ export interface AuditLogListParams {
    */
   actorId?: string;
   /**
+   * Filter activity by current members of these teams.
+   * @minLength 1
+   * @maxLength 2000
+   */
+  teamId?: string;
+  /**
    * @minLength 1
    * @maxLength 2000
    */

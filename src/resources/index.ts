@@ -71,7 +71,7 @@ export type {
   MemoryDeleteParams,
   MemoryDeleteResponse,
 } from './memories';
-export { Artifacts } from './artifacts';
+export { Artifacts } from './artifacts/artifacts';
 export type {
   ArtifactListParams,
   ArtifactListResponse,
@@ -80,7 +80,11 @@ export type {
   ArtifactRetrieveResponse,
   ArtifactRetrieveAssetURLResponse,
   ArtifactDeleteResponse,
-} from './artifacts';
+  ArtifactListOutputsParams,
+  ArtifactListOutputsResponse,
+  ArtifactRetrieveOutputResponse,
+  ArtifactCreateDownloadResponse,
+} from './artifacts/artifacts';
 export { Messages } from './messages';
 export type {
   TipTapDocument,

@@ -1,7 +1,7 @@
 {
   "name": "TemboSdk",
   "slug": "temboSdk",
-  "generatorVersion": "0.46.4",
+  "generatorVersion": "0.47.0",
   "servers": [
     "https://api.tembo.io/"
   ],
@@ -2171,6 +2171,113 @@
             "type": {
               "kind": "primitive",
               "type": "string"
+            }
+          },
+          {
+            "name": "inputTokens",
+            "publicName": "inputTokens",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "integer",
+              "validation": {
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          {
+            "name": "contextWindow",
+            "publicName": "contextWindow",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "integer",
+              "validation": {
+                "maximum": 9007199254740991,
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          {
+            "name": "model",
+            "publicName": "model",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "string",
+              "validation": {
+                "maxLength": 500
+              }
+            }
+          },
+          {
+            "name": "auxiliary",
+            "publicName": "auxiliary",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "observedAt",
+            "publicName": "observedAt",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "integer",
+              "validation": {
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          {
+            "name": "providerCallId",
+            "publicName": "providerCallId",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "string",
+              "validation": {
+                "maxLength": 1000
+              }
+            }
+          },
+          {
+            "name": "providerModel",
+            "publicName": "providerModel",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "primitive",
+              "type": "string",
+              "validation": {
+                "maxLength": 500
+              }
+            }
+          },
+          {
+            "name": "usage",
+            "publicName": "usage",
+            "required": false,
+            "deprecated": false,
+            "type": {
+              "kind": "record",
+              "value": {
+                "kind": "unknown"
+              },
+              "propertyNames": {
+                "kind": "primitive",
+                "type": "string"
+              }
             }
           }
         ],
@@ -6498,6 +6605,7 @@
     "mcpConnections.shares",
     "memories",
     "artifacts",
+    "artifacts.shares",
     "messages",
     "models",
     "models.shares",
@@ -6558,6 +6666,7 @@
     "mcpConnections.shares",
     "memories",
     "artifacts",
+    "artifacts.shares",
     "messages",
     "models",
     "models.shares",
@@ -8877,6 +8986,7 @@
         "cursor",
         "limit",
         "actorId",
+        "teamId",
         "resourceType",
         "resourceId",
         "operation",
@@ -8888,6 +8998,7 @@
         "cursor",
         "limit",
         "actorId",
+        "teamId",
         "resourceType",
         "resourceId",
         "operation",
@@ -8917,6 +9028,12 @@
         },
         {
           "name": "actorId",
+          "required": false,
+          "style": "form",
+          "explode": true
+        },
+        {
+          "name": "teamId",
           "required": false,
           "style": "form",
           "explode": true
@@ -13282,6 +13399,7 @@
         "defaultSandboxSize",
         "deleteBranchWhenPrClosed",
         "draftPrs",
+        "egressPolicy",
         "enableCoderabbitBot",
         "enableCursorBot",
         "enableGeminiCodeAssistBot",
@@ -13325,6 +13443,7 @@
         "defaultSandboxSize",
         "deleteBranchWhenPrClosed",
         "draftPrs",
+        "egressPolicy",
         "enableCoderabbitBot",
         "enableCursorBot",
         "enableGeminiCodeAssistBot",
@@ -13411,6 +13530,10 @@
         },
         {
           "name": "draftPrs",
+          "required": false
+        },
+        {
+          "name": "egressPolicy",
           "required": false
         },
         {
@@ -16466,6 +16589,725 @@
       "transport": "http"
     },
     {
+      "resource": "artifacts",
+      "publicResource": "artifacts",
+      "operation": "listOutputs",
+      "publicOperation": "listOutputs",
+      "deprecated": false,
+      "method": "GET",
+      "path": "/v1/artifacts/outputs",
+      "pathParams": [],
+      "publicPathParams": [],
+      "queryParams": [
+        "cursor",
+        "limit",
+        "teamId"
+      ],
+      "publicQueryParams": [
+        "cursor",
+        "limit",
+        "teamId"
+      ],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [],
+      "publicBodyParams": [],
+      "bodyParamDetails": [],
+      "pathParamDetails": [],
+      "queryParamDetails": [
+        {
+          "name": "cursor",
+          "required": false,
+          "style": "form",
+          "explode": true
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "style": "form",
+          "explode": true,
+          "defaultValue": 50
+        },
+        {
+          "name": "teamId",
+          "required": true,
+          "style": "form",
+          "explode": true
+        }
+      ],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ArtifactListOutputsParams"
+      },
+      "response": {
+        "status": "200",
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ]
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "400",
+          "404",
+          "500"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "400",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
+      "resource": "artifacts",
+      "publicResource": "artifacts",
+      "operation": "retrieveOutput",
+      "publicOperation": "retrieveOutput",
+      "deprecated": false,
+      "method": "GET",
+      "path": "/v1/artifacts/{artifactId}/output",
+      "pathParams": [
+        "artifactId"
+      ],
+      "publicPathParams": [
+        "artifactId"
+      ],
+      "queryParams": [],
+      "publicQueryParams": [],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [],
+      "publicBodyParams": [],
+      "bodyParamDetails": [],
+      "pathParamDetails": [
+        {
+          "name": "artifactId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        }
+      ],
+      "queryParamDetails": [],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ArtifactRetrieveOutputParams"
+      },
+      "response": {
+        "status": "200",
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ]
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "400",
+          "404",
+          "500"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "400",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
+      "resource": "artifacts",
+      "publicResource": "artifacts",
+      "operation": "downloadOutput",
+      "publicOperation": "downloadOutput",
+      "deprecated": false,
+      "method": "GET",
+      "path": "/v1/artifacts/{artifactId}/content",
+      "pathParams": [
+        "artifactId"
+      ],
+      "publicPathParams": [
+        "artifactId"
+      ],
+      "queryParams": [],
+      "publicQueryParams": [],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [],
+      "publicBodyParams": [],
+      "bodyParamDetails": [],
+      "pathParamDetails": [
+        {
+          "name": "artifactId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        }
+      ],
+      "queryParamDetails": [],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ArtifactDownloadOutputParams"
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "404"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "404",
+          "contents": []
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
+      "resource": "artifacts",
+      "publicResource": "artifacts",
+      "operation": "createDownload",
+      "publicOperation": "createDownload",
+      "deprecated": false,
+      "method": "POST",
+      "path": "/v1/artifacts/{artifactId}/download",
+      "pathParams": [
+        "artifactId"
+      ],
+      "publicPathParams": [
+        "artifactId"
+      ],
+      "queryParams": [],
+      "publicQueryParams": [],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [],
+      "publicBodyParams": [],
+      "bodyParamDetails": [],
+      "pathParamDetails": [
+        {
+          "name": "artifactId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        }
+      ],
+      "queryParamDetails": [],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ArtifactCreateDownloadParams"
+      },
+      "response": {
+        "status": "200",
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ]
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "400",
+          "404",
+          "500"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "400",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
+      "resource": "artifacts.shares",
+      "publicResource": "artifacts.shares",
+      "operation": "list",
+      "publicOperation": "list",
+      "deprecated": false,
+      "method": "GET",
+      "path": "/v1/artifacts/{artifactId}/sharing",
+      "pathParams": [
+        "artifactId"
+      ],
+      "publicPathParams": [
+        "artifactId"
+      ],
+      "queryParams": [
+        "cursor",
+        "limit"
+      ],
+      "publicQueryParams": [
+        "cursor",
+        "limit"
+      ],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [],
+      "publicBodyParams": [],
+      "bodyParamDetails": [],
+      "pathParamDetails": [
+        {
+          "name": "artifactId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        }
+      ],
+      "queryParamDetails": [
+        {
+          "name": "cursor",
+          "required": false,
+          "style": "form",
+          "explode": true
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "style": "form",
+          "explode": true,
+          "defaultValue": 50
+        }
+      ],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ShareListParams"
+      },
+      "response": {
+        "status": "200",
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ]
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "400",
+          "403",
+          "404",
+          "409"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "400",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "409",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
+      "resource": "artifacts.shares",
+      "publicResource": "artifacts.shares",
+      "operation": "create",
+      "publicOperation": "create",
+      "deprecated": false,
+      "method": "POST",
+      "path": "/v1/artifacts/{artifactId}/sharing",
+      "pathParams": [
+        "artifactId"
+      ],
+      "publicPathParams": [
+        "artifactId"
+      ],
+      "queryParams": [],
+      "publicQueryParams": [],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [
+        "body"
+      ],
+      "publicBodyParams": [
+        "body"
+      ],
+      "bodyParamDetails": [
+        {
+          "name": "body",
+          "required": true
+        }
+      ],
+      "pathParamDetails": [
+        {
+          "name": "artifactId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        }
+      ],
+      "queryParamDetails": [],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ShareCreateParams"
+      },
+      "requestBody": {
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ],
+        "required": true,
+        "publicName": "body",
+        "publicIdentifier": "body"
+      },
+      "response": {
+        "status": "200",
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ]
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "400",
+          "403",
+          "404",
+          "409"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "400",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "409",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
+      "resource": "artifacts.shares",
+      "publicResource": "artifacts.shares",
+      "operation": "delete",
+      "publicOperation": "delete",
+      "deprecated": false,
+      "method": "DELETE",
+      "path": "/v1/artifacts/{artifactId}/sharing/{shareId}",
+      "pathParams": [
+        "artifactId",
+        "shareId"
+      ],
+      "publicPathParams": [
+        "artifactId",
+        "shareId"
+      ],
+      "queryParams": [],
+      "publicQueryParams": [],
+      "headerParams": [],
+      "publicHeaderParams": [],
+      "bodyParams": [],
+      "publicBodyParams": [],
+      "bodyParamDetails": [],
+      "pathParamDetails": [
+        {
+          "name": "artifactId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        },
+        {
+          "name": "shareId",
+          "required": true,
+          "style": "simple",
+          "explode": false
+        }
+      ],
+      "queryParamDetails": [],
+      "headerParamDetails": [],
+      "cookieParams": [],
+      "publicCookieParams": [],
+      "cookieParamDetails": [],
+      "paramsModel": {
+        "publicName": "ShareDeleteParams"
+      },
+      "response": {
+        "status": "200",
+        "contentType": "application/json",
+        "encoding": "json",
+        "contents": [
+          {
+            "contentType": "application/json",
+            "encoding": "json"
+          }
+        ]
+      },
+      "result": {
+        "successStatus": "200",
+        "errorStatuses": [
+          "400",
+          "403",
+          "404",
+          "409"
+        ]
+      },
+      "errorResponses": [
+        {
+          "status": "400",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        },
+        {
+          "status": "409",
+          "contentType": "application/json",
+          "encoding": "json",
+          "contents": [
+            {
+              "contentType": "application/json",
+              "encoding": "json"
+            }
+          ]
+        }
+      ],
+      "responseLinks": [],
+      "transport": "http"
+    },
+    {
       "resource": "messages",
       "publicResource": "messages",
       "operation": "list",
@@ -18146,6 +18988,7 @@
       "headerParams": [],
       "publicHeaderParams": [],
       "bodyParams": [
+        "defaultSessionAudienceByWorkspace",
         "defaultSessionVisibilityByWorkspace",
         "autoRestartVm",
         "defaultProjectId",
@@ -18172,6 +19015,7 @@
         "fallbackToApiOnSubscriptionLimit"
       ],
       "publicBodyParams": [
+        "defaultSessionAudienceByWorkspace",
         "defaultSessionVisibilityByWorkspace",
         "autoRestartVm",
         "defaultProjectId",
@@ -18198,6 +19042,10 @@
         "fallbackToApiOnSubscriptionLimit"
       ],
       "bodyParamDetails": [
+        {
+          "name": "defaultSessionAudienceByWorkspace",
+          "required": false
+        },
         {
           "name": "defaultSessionVisibilityByWorkspace",
           "required": false
@@ -19909,6 +20757,7 @@
         "sessionMode",
         "startupAgent",
         "visibility",
+        "sharedWith",
         "teamId"
       ],
       "publicBodyParams": [
@@ -19930,6 +20779,7 @@
         "sessionMode",
         "startupAgent",
         "visibility",
+        "sharedWith",
         "teamId"
       ],
       "bodyParamDetails": [
@@ -20003,6 +20853,10 @@
         },
         {
           "name": "visibility",
+          "required": false
+        },
+        {
+          "name": "sharedWith",
           "required": false
         },
         {
@@ -35308,6 +36162,7 @@
         "sessionId",
         "createdAfter",
         "createdBefore",
+        "teamIds",
         "createdBy",
         "models",
         "agentIds"
@@ -35319,6 +36174,7 @@
         "sessionId",
         "createdAfter",
         "createdBefore",
+        "teamIds",
         "createdBy",
         "models",
         "agentIds"
@@ -35363,6 +36219,12 @@
         },
         {
           "name": "createdBefore",
+          "required": false,
+          "style": "form",
+          "explode": true
+        },
+        {
+          "name": "teamIds",
           "required": false,
           "style": "form",
           "explode": true

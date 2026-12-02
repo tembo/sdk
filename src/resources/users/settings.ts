@@ -45,6 +45,14 @@ export class Settings extends APIResource {
 }
 
 export interface SettingRetrieveResponse {
+  defaultSessionAudienceByWorkspace?: Record<
+    string,
+    Array<
+      | SettingRetrieveResponse.DefaultSessionAudienceByWorkspace
+      | SettingRetrieveResponse.DefaultSessionAudienceByWorkspace2
+      | SettingRetrieveResponse.DefaultSessionAudienceByWorkspace3
+    >
+  >;
   autoRestartVm?: boolean;
   defaultProjectId?: string | null;
   defaultSessionVisibilityByWorkspace?: Record<string, 'private' | 'public'>;
@@ -78,6 +86,37 @@ export interface SettingRetrieveResponse {
 }
 
 export namespace SettingRetrieveResponse {
+  export interface DefaultSessionAudienceByWorkspace {
+    /**
+     * One active member.
+     */
+    type: 'user';
+    /**
+     * User ID of an active member.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface DefaultSessionAudienceByWorkspace2 {
+    /**
+     * Every member of a team.
+     */
+    type: 'team';
+    /**
+     * Team ID in this organization.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface DefaultSessionAudienceByWorkspace3 {
+    /**
+     * Everyone in the organization.
+     */
+    type: 'organization';
+  }
+
   export interface DesktopNotificationPreferences {
     awaitingApproval?: boolean;
     pullRequestOpened?: boolean;
@@ -187,6 +226,17 @@ export namespace SettingRetrieveResponse {
 
 export interface SettingUpdateParams {
   /**
+   * Default people, teams, or workspace access for new sessions, keyed by workspace ID.
+   */
+  defaultSessionAudienceByWorkspace?: Record<
+    string,
+    Array<
+      | SettingUpdateParams.DefaultSessionAudienceByWorkspace
+      | SettingUpdateParams.DefaultSessionAudienceByWorkspace2
+      | SettingUpdateParams.DefaultSessionAudienceByWorkspace3
+    >
+  >;
+  /**
    * Default visibility for your new sessions, keyed by workspace ID.
    */
   defaultSessionVisibilityByWorkspace?: Record<string, 'private' | 'public'>;
@@ -293,6 +343,37 @@ export interface SettingUpdateParams {
 }
 
 export namespace SettingUpdateParams {
+  export interface DefaultSessionAudienceByWorkspace {
+    /**
+     * One active member.
+     */
+    type: 'user';
+    /**
+     * User ID of an active member.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface DefaultSessionAudienceByWorkspace2 {
+    /**
+     * Every member of a team.
+     */
+    type: 'team';
+    /**
+     * Team ID in this organization.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface DefaultSessionAudienceByWorkspace3 {
+    /**
+     * Everyone in the organization.
+     */
+    type: 'organization';
+  }
+
   export interface DesktopNotificationPreferences {
     awaitingApproval?: boolean;
     pullRequestOpened?: boolean;
@@ -493,6 +574,14 @@ export namespace SettingUpdateParams {
 }
 
 export interface SettingUpdateResponse {
+  defaultSessionAudienceByWorkspace?: Record<
+    string,
+    Array<
+      | SettingUpdateResponse.DefaultSessionAudienceByWorkspace
+      | SettingUpdateResponse.DefaultSessionAudienceByWorkspace2
+      | SettingUpdateResponse.DefaultSessionAudienceByWorkspace3
+    >
+  >;
   autoRestartVm?: boolean;
   defaultProjectId?: string | null;
   defaultSessionVisibilityByWorkspace?: Record<string, 'private' | 'public'>;
@@ -526,6 +615,37 @@ export interface SettingUpdateResponse {
 }
 
 export namespace SettingUpdateResponse {
+  export interface DefaultSessionAudienceByWorkspace {
+    /**
+     * One active member.
+     */
+    type: 'user';
+    /**
+     * User ID of an active member.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface DefaultSessionAudienceByWorkspace2 {
+    /**
+     * Every member of a team.
+     */
+    type: 'team';
+    /**
+     * Team ID in this organization.
+     * @minLength 1
+     */
+    id: string;
+  }
+
+  export interface DefaultSessionAudienceByWorkspace3 {
+    /**
+     * Everyone in the organization.
+     */
+    type: 'organization';
+  }
+
   export interface DesktopNotificationPreferences {
     awaitingApproval?: boolean;
     pullRequestOpened?: boolean;

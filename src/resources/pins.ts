@@ -316,7 +316,10 @@ export namespace PinListResponse {
         | 'database'
         | 'api'
         | 'mobile'
-        | 'package';
+        | 'package'
+        | 'megaphone'
+        | 'growth'
+        | 'rocket';
       color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
     }
   }
@@ -575,7 +578,10 @@ export namespace PinCreateResponse {
         | 'database'
         | 'api'
         | 'mobile'
-        | 'package';
+        | 'package'
+        | 'megaphone'
+        | 'growth'
+        | 'rocket';
       color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
     }
   }

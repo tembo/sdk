@@ -349,7 +349,10 @@ export namespace ProjectListResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     /**
      * True for the project created during onboarding until it is first edited
      */
@@ -526,7 +529,10 @@ export interface ProjectCreateParams {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   /**
    * Deprecated and ignored. Project builds always install dependencies.
    */
@@ -709,7 +715,10 @@ export namespace ProjectCreateResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     /**
      * True for the project created during onboarding until it is first edited
      */
@@ -888,7 +897,10 @@ export interface ProjectRetrieveResponse {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   /**
    * True for the project created during onboarding until it is first edited
    */
@@ -1064,7 +1076,10 @@ export interface ProjectUpdateParams {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   /**
    * Deprecated and ignored. Project builds always install dependencies.
    */
@@ -1272,7 +1287,10 @@ export interface ProjectUpdateResponse {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   /**
    * True for the project created during onboarding until it is first edited
    */
@@ -1462,7 +1480,10 @@ export namespace ProjectDuplicateResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     /**
      * True for the project created during onboarding until it is first edited
      */

@@ -28,7 +28,7 @@ import Tembo from '@tembo-io/sdk';
  * only for generator tooling). The runner refuses a list whose digest differs, so a list left by
  * an earlier generation is never trusted.
  */
-export const SMOKE_CASE_LIST_DIGEST = '63058143f57f969c';
+export const SMOKE_CASE_LIST_DIGEST = '13c6c458f1a29ce4';
 
 const baseURL = process.env['TEST_API_BASE_URL'] || undefined;
 

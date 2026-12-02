@@ -28,6 +28,7 @@ describe.concurrent('resource settings', () => {
     'update: required and optional params',
     async () => {
       const setting = await client.users.settings.update('userId', {
+        defaultSessionAudienceByWorkspace: {},
         defaultSessionVisibilityByWorkspace: {},
         autoRestartVm: false,
         defaultProjectId: 'x',

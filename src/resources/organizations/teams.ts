@@ -227,7 +227,10 @@ export namespace TeamListResponse {
       | 'database'
       | 'api'
       | 'mobile'
-      | 'package';
+      | 'package'
+      | 'megaphone'
+      | 'growth'
+      | 'rocket';
     color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
     isDefault: boolean;
     /**
@@ -269,7 +272,10 @@ export interface TeamCreateParams {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   /**
    * Team icon color, from the project colors.
    */
@@ -309,7 +315,10 @@ export interface TeamRetrieveResponse {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   isDefault: boolean;
   members: Array<TeamRetrieveResponse.Member>;
@@ -358,7 +367,10 @@ export interface TeamUpdateParams {
     | 'database'
     | 'api'
     | 'mobile'
-    | 'package';
+    | 'package'
+    | 'megaphone'
+    | 'growth'
+    | 'rocket';
   /**
    * Body param: Team icon color, from the project colors.
    */
