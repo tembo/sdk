@@ -37,6 +37,8 @@ For an authenticated, read-only dev check, export a dev `TEMBO_API_KEY` and run 
 4. Build that draft version in Scalar, or run `npx --yes --package=@scalar/cli@2.1.0 scalar sdk build --namespace tembo --slug tembo-sdk --version <draft-version>`. The CLI starts the build; wait for its completion and repository sync.
 5. Scalar updates `scalar-generated`, integrates into `scalar-next`, and refreshes the release PR against `main`. Add schema snapshot/config/test changes to `scalar-next` and review the combined code, diagnostics and checks in that one release PR. A separate custom-code PR is optional, not a required step.
 
+If Scalar reports a `package.json` conflict when an API description changes, run `schema:prepare` with `TEMBO_SCALAR_PACKAGE_DESCRIPTION` set to the description in `scalar-generated:package.json`. The generator uses the prepared document's description for package metadata. Keeping that line stable lets Scalar carry forward the package description and release version already on `scalar-next`. The committed source schema and all endpoint definitions stay intact.
+
 The SDK defaults to `https://api.tembo.io`; the optional dev smoke test overrides that default explicitly. Generation versions are independent of npm release versions. Merging a release PR triggers npm publishing.
 
 ## Release maintenance
