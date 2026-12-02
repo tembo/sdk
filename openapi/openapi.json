@@ -8248,8 +8248,6 @@
                                       "bot:message:write",
                                       "bot:routine:read",
                                       "bot:routine:write",
-                                      "bot:queue:read",
-                                      "bot:queue:write",
                                       "session:read",
                                       "session:write",
                                       "session:message:read",
@@ -8577,8 +8575,6 @@
                                       "bot:message:write",
                                       "bot:routine:read",
                                       "bot:routine:write",
-                                      "bot:queue:read",
-                                      "bot:queue:write",
                                       "session:read",
                                       "session:write",
                                       "session:message:read",
@@ -11439,6 +11435,7 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 255,
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
                     "description": "Secret name used to reference it in the organization."
                   },
                   "value": {
@@ -11862,6 +11859,7 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 255,
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
                     "description": "Secret name used to reference it in the organization."
                   },
                   "value": {
@@ -12749,6 +12747,83 @@
                           "type": "boolean",
                           "description": "Create agent pull requests as drafts by default."
                         },
+                        "egressPolicy": {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "default": "unrestricted",
+                              "description": "`restricted` denies outbound traffic not allowed below.",
+                              "type": "string",
+                              "enum": [
+                                "unrestricted",
+                                "restricted"
+                              ]
+                            },
+                            "presets": {
+                              "default": [],
+                              "description": "Built-in host lists to allow.",
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "github",
+                                  "gitlab",
+                                  "bitbucket",
+                                  "npm",
+                                  "pypi",
+                                  "nix",
+                                  "docker",
+                                  "anthropic",
+                                  "openai"
+                                ]
+                              }
+                            },
+                            "allowIntegrationHosts": {
+                              "default": true,
+                              "description": "Allow the organization's MCP and git integration hosts.",
+                              "type": "boolean"
+                            },
+                            "rules": {
+                              "default": [],
+                              "description": "Custom allowed hosts.",
+                              "maxItems": 200,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "host": {
+                                    "type": "string",
+                                    "maxLength": 260,
+                                    "description": "Hostname, `*.example.com` wildcard, or public CIDR."
+                                  },
+                                  "ports": {
+                                    "description": "Allowed TCP ports. Defaults to 443 and 80.",
+                                    "minItems": 1,
+                                    "maxItems": 32,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 65535
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "host"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "mode",
+                            "presets",
+                            "allowIntegrationHosts",
+                            "rules"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced."
+                        },
                         "enableCoderabbitBot": {
                           "type": "boolean",
                           "description": "Enable handling of CodeRabbit bot feedback."
@@ -13065,6 +13140,83 @@
                         "draftPrs": {
                           "type": "boolean",
                           "description": "Create agent pull requests as drafts by default."
+                        },
+                        "egressPolicy": {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "default": "unrestricted",
+                              "description": "`restricted` denies outbound traffic not allowed below.",
+                              "type": "string",
+                              "enum": [
+                                "unrestricted",
+                                "restricted"
+                              ]
+                            },
+                            "presets": {
+                              "default": [],
+                              "description": "Built-in host lists to allow.",
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "github",
+                                  "gitlab",
+                                  "bitbucket",
+                                  "npm",
+                                  "pypi",
+                                  "nix",
+                                  "docker",
+                                  "anthropic",
+                                  "openai"
+                                ]
+                              }
+                            },
+                            "allowIntegrationHosts": {
+                              "default": true,
+                              "description": "Allow the organization's MCP and git integration hosts.",
+                              "type": "boolean"
+                            },
+                            "rules": {
+                              "default": [],
+                              "description": "Custom allowed hosts.",
+                              "maxItems": 200,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "host": {
+                                    "type": "string",
+                                    "maxLength": 260,
+                                    "description": "Hostname, `*.example.com` wildcard, or public CIDR."
+                                  },
+                                  "ports": {
+                                    "description": "Allowed TCP ports. Defaults to 443 and 80.",
+                                    "minItems": 1,
+                                    "maxItems": 32,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 65535
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "host"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "mode",
+                            "presets",
+                            "allowIntegrationHosts",
+                            "rules"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced."
                         },
                         "enableCoderabbitBot": {
                           "type": "boolean",
@@ -13392,6 +13544,77 @@
                   "draftPrs": {
                     "type": "boolean",
                     "description": "Create agent pull requests as drafts by default."
+                  },
+                  "egressPolicy": {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "default": "unrestricted",
+                        "description": "`restricted` denies outbound traffic not allowed below.",
+                        "type": "string",
+                        "enum": [
+                          "unrestricted",
+                          "restricted"
+                        ]
+                      },
+                      "presets": {
+                        "default": [],
+                        "description": "Built-in host lists to allow.",
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "github",
+                            "gitlab",
+                            "bitbucket",
+                            "npm",
+                            "pypi",
+                            "nix",
+                            "docker",
+                            "anthropic",
+                            "openai"
+                          ]
+                        }
+                      },
+                      "allowIntegrationHosts": {
+                        "default": true,
+                        "description": "Allow the organization's MCP and git integration hosts.",
+                        "type": "boolean"
+                      },
+                      "rules": {
+                        "default": [],
+                        "description": "Custom allowed hosts.",
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "host": {
+                              "type": "string",
+                              "maxLength": 260,
+                              "description": "Hostname, `*.example.com` wildcard, or public CIDR."
+                            },
+                            "ports": {
+                              "description": "Allowed TCP ports. Defaults to 443 and 80.",
+                              "minItems": 1,
+                              "maxItems": 32,
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 65535
+                              }
+                            }
+                          },
+                          "required": [
+                            "host"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced."
                   },
                   "enableCoderabbitBot": {
                     "type": "boolean",
@@ -16320,7 +16543,7 @@
                         "type": "boolean"
                       },
                       "permissions": {
-                        "maxItems": 260,
+                        "maxItems": 258,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -16421,8 +16644,6 @@
                             "bot:message:write",
                             "bot:routine:read",
                             "bot:routine:write",
-                            "bot:queue:read",
-                            "bot:queue:write",
                             "session:read",
                             "session:write",
                             "session:message:read",
@@ -16896,7 +17117,7 @@
                     ]
                   },
                   "permissions": {
-                    "maxItems": 260,
+                    "maxItems": 258,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -16997,8 +17218,6 @@
                         "bot:message:write",
                         "bot:routine:read",
                         "bot:routine:write",
-                        "bot:queue:read",
-                        "bot:queue:write",
                         "session:read",
                         "session:write",
                         "session:message:read",
@@ -17228,7 +17447,7 @@
                       "type": "boolean"
                     },
                     "permissions": {
-                      "maxItems": 260,
+                      "maxItems": 258,
                       "type": "array",
                       "items": {
                         "type": "string",
@@ -17329,8 +17548,6 @@
                           "bot:message:write",
                           "bot:routine:read",
                           "bot:routine:write",
-                          "bot:queue:read",
-                          "bot:queue:write",
                           "session:read",
                           "session:write",
                           "session:message:read",
@@ -17809,7 +18026,7 @@
                     ]
                   },
                   "permissions": {
-                    "maxItems": 260,
+                    "maxItems": 258,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -17910,8 +18127,6 @@
                         "bot:message:write",
                         "bot:routine:read",
                         "bot:routine:write",
-                        "bot:queue:read",
-                        "bot:queue:write",
                         "session:read",
                         "session:write",
                         "session:message:read",
@@ -18320,7 +18535,10 @@
                               "database",
                               "api",
                               "mobile",
-                              "package"
+                              "package",
+                              "megaphone",
+                              "growth",
+                              "rocket"
                             ]
                           },
                           "color": {
@@ -18661,7 +18879,10 @@
                       "database",
                       "api",
                       "mobile",
-                      "package"
+                      "package",
+                      "megaphone",
+                      "growth",
+                      "rocket"
                     ],
                     "description": "Team icon, from the project icons."
                   },
@@ -18751,7 +18972,10 @@
                         "database",
                         "api",
                         "mobile",
-                        "package"
+                        "package",
+                        "megaphone",
+                        "growth",
+                        "rocket"
                       ]
                     },
                     "color": {
@@ -19070,7 +19294,10 @@
                       "database",
                       "api",
                       "mobile",
-                      "package"
+                      "package",
+                      "megaphone",
+                      "growth",
+                      "rocket"
                     ],
                     "description": "Team icon, from the project icons."
                   },
@@ -22311,6 +22538,1119 @@
             },
             "in": "path",
             "name": "shareId",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/artifacts/outputs": {
+      "get": {
+        "operationId": "listArtifactOutputs",
+        "summary": "List file outputs shared with a team",
+        "description": "List readable static file outputs independently shared with this team, without session or storage metadata.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List file outputs shared with a team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "fileName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "fileKind": {
+                            "type": "string",
+                            "enum": [
+                              "image",
+                              "video",
+                              "audio",
+                              "html",
+                              "markdown",
+                              "text",
+                              "file"
+                            ]
+                          },
+                          "contentType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "sizeBytes": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "description",
+                          "fileName",
+                          "fileKind",
+                          "contentType",
+                          "sizeBytes",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or missing required organization or user information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Artifact, session, or backing asset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Artifact operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "description": "Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Maximum number of items to return in one page. Use nextCursor from the response to fetch more items."
+          },
+          {
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/artifacts/{artifactId}/sharing": {
+      "get": {
+        "operationId": "listArtifactShares",
+        "summary": "List shares",
+        "description": "List the people, teams and organization this is shared with. Requires Write on it.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List shares",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "audience": {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "user",
+                                  "team",
+                                  "organization"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "audience",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "description": "Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Maximum number of items to return in one page. Use nextCursor from the response to fetch more items."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "artifactId",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createArtifactShare",
+        "summary": "Share",
+        "description": "Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Share",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "audience": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "team",
+                            "organization"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "audience",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "user",
+                        "description": "One active member."
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "User ID of an active member."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "team",
+                        "description": "Every member of a team."
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Team ID in this organization."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "organization",
+                        "description": "Everyone in the organization."
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ],
+                "description": "Who to share with. Each member then acts only as far as their role allows."
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "artifactId",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/artifacts/{artifactId}/sharing/{shareId}": {
+      "delete": {
+        "operationId": "deleteArtifactShare",
+        "summary": "Remove a share",
+        "description": "Stop sharing with one person, team or the organization. Requires Write on it.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Remove a share",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Validation, authorization, not-found, or conflict error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "permission": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "artifactId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "shareId",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/artifacts/{artifactId}/download": {
+      "post": {
+        "operationId": "createArtifactDownload",
+        "summary": "Prepare a browser attachment download",
+        "description": "Issue a 30-second ticket for this artifact content route only. Delivery rechecks current membership, role and artifact access; storage URLs stay private.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Prepare a browser attachment download",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ticket": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ticket"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or missing required organization or user information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Artifact, session, or backing asset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Artifact operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifactId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/artifacts/{artifactId}/output": {
+      "get": {
+        "operationId": "retrieveArtifactOutput",
+        "summary": "Read a shared file output",
+        "description": "Read static file metadata through session access or a direct grant, without conversation or signed asset URLs.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read a shared file output",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fileName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fileKind": {
+                      "type": "string",
+                      "enum": [
+                        "image",
+                        "video",
+                        "audio",
+                        "html",
+                        "markdown",
+                        "text",
+                        "file"
+                      ]
+                    },
+                    "contentType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sizeBytes": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "fileName",
+                    "fileKind",
+                    "contentType",
+                    "sizeBytes",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or missing required organization or user information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Artifact, session, or backing asset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Artifact operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifactId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/artifacts/{artifactId}/content": {
+      "get": {
+        "operationId": "downloadArtifactOutput",
+        "summary": "Download a shared file output",
+        "tags": [
+          "Artifacts"
+        ],
+        "description": "Authorize each request and stream only the exact artifact file. Existing issued bearer URLs retain their original lifetime.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File bytes"
+          },
+          "206": {
+            "description": "Partial file bytes"
+          },
+          "404": {
+            "description": "File not found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifactId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
             "required": true
           }
         ]
@@ -34550,7 +35890,10 @@
                                       "database",
                                       "api",
                                       "mobile",
-                                      "package"
+                                      "package",
+                                      "megaphone",
+                                      "growth",
+                                      "rocket"
                                     ]
                                   },
                                   "color": {
@@ -35716,7 +37059,10 @@
                                 "database",
                                 "api",
                                 "mobile",
-                                "package"
+                                "package",
+                                "megaphone",
+                                "growth",
+                                "rocket"
                               ]
                             },
                             "color": {
@@ -36838,7 +38184,10 @@
                                 "database",
                                 "api",
                                 "mobile",
-                                "package"
+                                "package",
+                                "megaphone",
+                                "growth",
+                                "rocket"
                               ]
                             },
                             "color": {
@@ -37755,7 +39104,10 @@
                                 "database",
                                 "api",
                                 "mobile",
-                                "package"
+                                "package",
+                                "megaphone",
+                                "growth",
+                                "rocket"
                               ]
                             },
                             "color": {
@@ -38713,7 +40065,10 @@
                                 "database",
                                 "api",
                                 "mobile",
-                                "package"
+                                "package",
+                                "megaphone",
+                                "growth",
+                                "rocket"
                               ]
                             },
                             "color": {
@@ -39599,7 +40954,10 @@
                                 "database",
                                 "api",
                                 "mobile",
-                                "package"
+                                "package",
+                                "megaphone",
+                                "growth",
+                                "rocket"
                               ]
                             },
                             "color": {
@@ -43564,7 +44922,10 @@
                                       "database",
                                       "api",
                                       "mobile",
-                                      "package"
+                                      "package",
+                                      "megaphone",
+                                      "growth",
+                                      "rocket"
                                     ]
                                   },
                                   "color": {
@@ -44268,7 +45629,10 @@
                                 "database",
                                 "api",
                                 "mobile",
-                                "package"
+                                "package",
+                                "megaphone",
+                                "growth",
+                                "rocket"
                               ]
                             },
                             "color": {
@@ -47017,7 +48381,10 @@
                               "database",
                               "api",
                               "mobile",
-                              "package"
+                              "package",
+                              "megaphone",
+                              "growth",
+                              "rocket"
                             ]
                           },
                           "onboardingDefault": {
@@ -47578,7 +48945,10 @@
                             "database",
                             "api",
                             "mobile",
-                            "package"
+                            "package",
+                            "megaphone",
+                            "growth",
+                            "rocket"
                           ]
                         },
                         "onboardingDefault": {
@@ -47879,7 +49249,10 @@
                       "database",
                       "api",
                       "mobile",
-                      "package"
+                      "package",
+                      "megaphone",
+                      "growth",
+                      "rocket"
                     ]
                   },
                   "includeDeps": {
@@ -48343,7 +49716,10 @@
                         "database",
                         "api",
                         "mobile",
-                        "package"
+                        "package",
+                        "megaphone",
+                        "growth",
+                        "rocket"
                       ]
                     },
                     "onboardingDefault": {
@@ -48832,7 +50208,10 @@
                         "database",
                         "api",
                         "mobile",
-                        "package"
+                        "package",
+                        "megaphone",
+                        "growth",
+                        "rocket"
                       ]
                     },
                     "onboardingDefault": {
@@ -49138,7 +50517,10 @@
                       "database",
                       "api",
                       "mobile",
-                      "package"
+                      "package",
+                      "megaphone",
+                      "growth",
+                      "rocket"
                     ]
                   },
                   "includeDeps": {
@@ -49834,7 +51216,10 @@
                             "database",
                             "api",
                             "mobile",
-                            "package"
+                            "package",
+                            "megaphone",
+                            "growth",
+                            "rocket"
                           ]
                         },
                         "onboardingDefault": {
