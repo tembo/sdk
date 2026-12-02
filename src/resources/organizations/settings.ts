@@ -126,6 +126,10 @@ export namespace SettingRetrieveResponse {
      */
     draftPrs?: boolean;
     /**
+     * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+     */
+    egressPolicy?: Settings.EgressPolicy;
+    /**
      * Enable handling of CodeRabbit bot feedback.
      */
     enableCoderabbitBot?: boolean;
@@ -219,6 +223,46 @@ export namespace SettingRetrieveResponse {
      */
     weeklyReportEnabled?: boolean;
   }
+
+  export namespace Settings {
+    export interface EgressPolicy {
+      /**
+       * `restricted` denies outbound traffic not allowed below.
+       */
+      mode: 'unrestricted' | 'restricted';
+      /**
+       * Built-in host lists to allow.
+       */
+      presets: Array<
+        'github' | 'gitlab' | 'bitbucket' | 'npm' | 'pypi' | 'nix' | 'docker' | 'anthropic' | 'openai'
+      >;
+      /**
+       * Allow the organization's MCP and git integration hosts.
+       */
+      allowIntegrationHosts: boolean;
+      /**
+       * Custom allowed hosts.
+       * @maxItems 200
+       */
+      rules: Array<EgressPolicy.Rule>;
+    }
+
+    export namespace EgressPolicy {
+      export interface Rule {
+        /**
+         * Hostname, `*.example.com` wildcard, or public CIDR.
+         * @maxLength 260
+         */
+        host: string;
+        /**
+         * Allowed TCP ports. Defaults to 443 and 80.
+         * @minItems 1
+         * @maxItems 32
+         */
+        ports?: Array<number>;
+      }
+    }
+  }
 }
 
 export interface SettingUpdateParams {
@@ -296,6 +340,10 @@ export interface SettingUpdateParams {
    * Create agent pull requests as drafts by default.
    */
   draftPrs?: boolean;
+  /**
+   * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+   */
+  egressPolicy?: SettingUpdateParams.EgressPolicy;
   /**
    * Enable handling of CodeRabbit bot feedback.
    */
@@ -418,6 +466,50 @@ export interface SettingUpdateParams {
   weeklyReportEnabled?: boolean;
 }
 
+export namespace SettingUpdateParams {
+  export interface EgressPolicy {
+    /**
+     * `restricted` denies outbound traffic not allowed below.
+     * @default unrestricted
+     */
+    mode?: 'unrestricted' | 'restricted';
+    /**
+     * Built-in host lists to allow.
+     * @default []
+     */
+    presets?: Array<
+      'github' | 'gitlab' | 'bitbucket' | 'npm' | 'pypi' | 'nix' | 'docker' | 'anthropic' | 'openai'
+    >;
+    /**
+     * Allow the organization's MCP and git integration hosts.
+     * @default true
+     */
+    allowIntegrationHosts?: boolean;
+    /**
+     * Custom allowed hosts.
+     * @default []
+     * @maxItems 200
+     */
+    rules?: Array<EgressPolicy.Rule>;
+  }
+
+  export namespace EgressPolicy {
+    export interface Rule {
+      /**
+       * Hostname, `*.example.com` wildcard, or public CIDR.
+       * @maxLength 260
+       */
+      host: string;
+      /**
+       * Allowed TCP ports. Defaults to 443 and 80.
+       * @minItems 1
+       * @maxItems 32
+       */
+      ports?: Array<number>;
+    }
+  }
+}
+
 export interface SettingUpdateResponse {
   organizationId: string;
   settings: SettingUpdateResponse.Settings;
@@ -469,6 +561,10 @@ export namespace SettingUpdateResponse {
      * Create agent pull requests as drafts by default.
      */
     draftPrs?: boolean;
+    /**
+     * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+     */
+    egressPolicy?: Settings.EgressPolicy;
     /**
      * Enable handling of CodeRabbit bot feedback.
      */
@@ -562,6 +658,46 @@ export namespace SettingUpdateResponse {
      * Enable or disable the organization weekly report.
      */
     weeklyReportEnabled?: boolean;
+  }
+
+  export namespace Settings {
+    export interface EgressPolicy {
+      /**
+       * `restricted` denies outbound traffic not allowed below.
+       */
+      mode: 'unrestricted' | 'restricted';
+      /**
+       * Built-in host lists to allow.
+       */
+      presets: Array<
+        'github' | 'gitlab' | 'bitbucket' | 'npm' | 'pypi' | 'nix' | 'docker' | 'anthropic' | 'openai'
+      >;
+      /**
+       * Allow the organization's MCP and git integration hosts.
+       */
+      allowIntegrationHosts: boolean;
+      /**
+       * Custom allowed hosts.
+       * @maxItems 200
+       */
+      rules: Array<EgressPolicy.Rule>;
+    }
+
+    export namespace EgressPolicy {
+      export interface Rule {
+        /**
+         * Hostname, `*.example.com` wildcard, or public CIDR.
+         * @maxLength 260
+         */
+        host: string;
+        /**
+         * Allowed TCP ports. Defaults to 443 and 80.
+         * @minItems 1
+         * @maxItems 32
+         */
+        ports?: Array<number>;
+      }
+    }
   }
 }
 

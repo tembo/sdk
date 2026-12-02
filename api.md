@@ -97,6 +97,14 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Retrieve an artifact](#retrieve-an-artifact)
   - [Retrieve a signed asset URL](#retrieve-a-signed-asset-url)
   - [Delete an artifact](#delete-an-artifact)
+  - [List file outputs shared with a team](#list-file-outputs-shared-with-a-team)
+  - [Read a shared file output](#read-a-shared-file-output)
+  - [Download a shared file output](#download-a-shared-file-output)
+  - [Prepare a browser attachment download](#prepare-a-browser-attachment-download)
+  - [`Artifacts Shares`](#artifacts-shares)
+    - [List shares](#list-shares-3)
+    - [Share](#share-3)
+    - [Remove a share](#remove-a-share-3)
 - [`Messages`](#messages)
   - [List messages](#list-messages)
   - [Create a message](#create-a-message)
@@ -107,9 +115,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [List models](#list-models)
   - [Update a model](#update-a-model)
   - [`Models Shares`](#models-shares)
-    - [List shares](#list-shares-3)
-    - [Share](#share-3)
-    - [Remove a share](#remove-a-share-3)
+    - [List shares](#list-shares-4)
+    - [Share](#share-4)
+    - [Remove a share](#remove-a-share-4)
 - [`Runtimes`](#runtimes)
   - [List runtimes](#list-runtimes)
 - [`Users`](#users)
@@ -155,9 +163,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [`Sessions Commands`](#sessions-commands)
     - [List session commands](#list-session-commands)
   - [`Sessions Shares`](#sessions-shares)
-    - [List shares](#list-shares-4)
-    - [Share](#share-4)
-    - [Remove a share](#remove-a-share-4)
+    - [List shares](#list-shares-5)
+    - [Share](#share-5)
+    - [Remove a share](#remove-a-share-5)
 - [`Projects`](#projects)
   - [Update project defaults](#update-project-defaults)
   - [Retrieve project defaults](#retrieve-project-defaults)
@@ -188,9 +196,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Update a project schedule](#update-a-project-schedule)
     - [Delete a project schedule](#delete-a-project-schedule)
   - [`Projects Shares`](#projects-shares)
-    - [List shares](#list-shares-5)
-    - [Share](#share-5)
-    - [Remove a share](#remove-a-share-5)
+    - [List shares](#list-shares-6)
+    - [Share](#share-6)
+    - [Remove a share](#remove-a-share-6)
 - [`Pins`](#pins)
   - [List pins](#list-pins)
   - [Create a pin](#create-a-pin)
@@ -229,9 +237,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Retrieve an automation instruction revision](#retrieve-an-automation-instruction-revision)
     - [Restore automation instructions](#restore-automation-instructions)
   - [`Automations Shares`](#automations-shares)
-    - [List shares](#list-shares-6)
-    - [Share](#share-6)
-    - [Remove a share](#remove-a-share-6)
+    - [List shares](#list-shares-7)
+    - [Share](#share-7)
+    - [Remove a share](#remove-a-share-7)
 - [`Repositories`](#repositories)
   - [List repositories](#list-repositories)
   - [Retrieve a repository](#retrieve-a-repository)
@@ -258,9 +266,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Retrieve an integration trigger](#retrieve-an-integration-trigger)
     - [List integration trigger filter options](#list-integration-trigger-filter-options)
   - [`Integrations Shares`](#integrations-shares)
-    - [List shares](#list-shares-7)
-    - [Share](#share-7)
-    - [Remove a share](#remove-a-share-7)
+    - [List shares](#list-shares-8)
+    - [Share](#share-8)
+    - [Remove a share](#remove-a-share-8)
 - [`Billing`](#billing)
   - [Retrieve billing](#retrieve-billing)
   - [List billing usage](#list-billing-usage)
@@ -1334,8 +1342,8 @@ List organization artifacts with optional session and type filters.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ArtifactListParams`](./src/resources/artifacts.ts) |
-| Response | [`ArtifactListResponse`](./src/resources/artifacts.ts) |
+| Request | [`ArtifactListParams`](./src/resources/artifacts/artifacts.ts) |
+| Response | [`ArtifactListResponse`](./src/resources/artifacts/artifacts.ts) |
 
 ```ts
 const artifact = await client.artifacts.list({
@@ -1349,8 +1357,8 @@ Create a file artifact for a session from inline content or an uploaded asset.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ArtifactCreateParams`](./src/resources/artifacts.ts) |
-| Response | [`ArtifactCreateResponse`](./src/resources/artifacts.ts) |
+| Request | [`ArtifactCreateParams`](./src/resources/artifacts/artifacts.ts) |
+| Response | [`ArtifactCreateResponse`](./src/resources/artifacts/artifacts.ts) |
 
 ```ts
 const artifact = await client.artifacts.create({
@@ -1369,7 +1377,7 @@ Retrieve an organization artifact by ID.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`ArtifactRetrieveResponse`](./src/resources/artifacts.ts) |
+| Response | [`ArtifactRetrieveResponse`](./src/resources/artifacts/artifacts.ts) |
 
 ```ts
 const artifact = await client.artifacts.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
@@ -1381,7 +1389,7 @@ Get a fresh signed download URL for an uploaded session asset by its asset ID.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`ArtifactRetrieveAssetURLResponse`](./src/resources/artifacts.ts) |
+| Response | [`ArtifactRetrieveAssetURLResponse`](./src/resources/artifacts/artifacts.ts) |
 
 ```ts
 const artifact = await client.artifacts.retrieveAssetURL('7c9e6679-7425-40de-944b-e07fc1f90ae7');
@@ -1393,10 +1401,106 @@ Delete an organization artifact and its backing asset when present.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`ArtifactDeleteResponse`](./src/resources/artifacts.ts) |
+| Response | [`ArtifactDeleteResponse`](./src/resources/artifacts/artifacts.ts) |
 
 ```ts
 const artifact = await client.artifacts.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### List file outputs shared with a team
+
+List readable static file outputs independently shared with this team, without session or storage metadata.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ArtifactListOutputsParams`](./src/resources/artifacts/artifacts.ts) |
+| Response | [`ArtifactListOutputsResponse`](./src/resources/artifacts/artifacts.ts) |
+
+```ts
+const artifact = await client.artifacts.listOutputs({
+  limit: 50,
+  teamId: 'teamId',
+});
+```
+
+### Read a shared file output
+
+Read static file metadata through session access or a direct grant, without conversation or signed asset URLs.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ArtifactRetrieveOutputResponse`](./src/resources/artifacts/artifacts.ts) |
+
+```ts
+const artifact = await client.artifacts.retrieveOutput('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### Download a shared file output
+
+Authorize each request and stream only the exact artifact file. Existing issued bearer URLs retain their original lifetime.
+
+```ts
+await client.artifacts.downloadOutput('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### Prepare a browser attachment download
+
+Issue a 30-second ticket for this artifact content route only. Delivery rechecks current membership, role and artifact access; storage URLs stay private.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ArtifactCreateDownloadResponse`](./src/resources/artifacts/artifacts.ts) |
+
+```ts
+const artifact = await client.artifacts.createDownload('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### `Artifacts Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareListParams`](./src/resources/artifacts/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/artifacts/shares.ts) |
+
+```ts
+const share = await client.artifacts.shares.list('artifactId', {
+  limit: 50,
+});
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareCreateParams`](./src/resources/artifacts/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/artifacts/shares.ts) |
+
+```ts
+const share = await client.artifacts.shares.create('artifactId', {
+  type: 'user',
+  id: 'x',
+});
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareDeleteParams`](./src/resources/artifacts/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/artifacts/shares.ts) |
+
+```ts
+const share = await client.artifacts.shares.delete('shareId', {
+  artifactId: 'artifactId',
+});
 ```
 
 ## `Messages`

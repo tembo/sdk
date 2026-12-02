@@ -110,9 +110,13 @@ import {
   type ArtifactRetrieveResponse,
   type ArtifactRetrieveAssetURLResponse,
   type ArtifactDeleteResponse,
+  type ArtifactListOutputsResponse,
+  type ArtifactRetrieveOutputResponse,
+  type ArtifactCreateDownloadResponse,
   type ArtifactListParams,
   type ArtifactCreateParams,
-} from './resources/artifacts';
+  type ArtifactListOutputsParams,
+} from './resources/artifacts/artifacts';
 import {
   Messages,
   type TipTapDocument,
@@ -1438,8 +1442,12 @@ export declare namespace Tembo {
     type ArtifactRetrieveResponse as ArtifactRetrieveResponse,
     type ArtifactRetrieveAssetURLResponse as ArtifactRetrieveAssetURLResponse,
     type ArtifactDeleteResponse as ArtifactDeleteResponse,
+    type ArtifactListOutputsResponse as ArtifactListOutputsResponse,
+    type ArtifactRetrieveOutputResponse as ArtifactRetrieveOutputResponse,
+    type ArtifactCreateDownloadResponse as ArtifactCreateDownloadResponse,
     type ArtifactListParams as ArtifactListParams,
     type ArtifactCreateParams as ArtifactCreateParams,
+    type ArtifactListOutputsParams as ArtifactListOutputsParams,
   };
 
   export {

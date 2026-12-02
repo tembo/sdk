@@ -43,6 +43,12 @@ describe.concurrent('resource settings', () => {
         defaultSandboxSize: 'nano',
         deleteBranchWhenPrClosed: false,
         draftPrs: false,
+        egressPolicy: {
+          mode: 'unrestricted',
+          presets: [],
+          allowIntegrationHosts: true,
+          rules: [],
+        },
         enableCoderabbitBot: false,
         enableCursorBot: false,
         enableGeminiCodeAssistBot: false,

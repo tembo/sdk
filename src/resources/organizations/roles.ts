@@ -130,7 +130,7 @@ export namespace RoleListResponse {
     color: string;
     isDefault: boolean;
     /**
-     * @maxItems 260
+     * @maxItems 258
      */
     permissions: Array<
       | 'organization:audit_log:read'
@@ -229,8 +229,6 @@ export namespace RoleListResponse {
       | 'bot:message:write'
       | 'bot:routine:read'
       | 'bot:routine:write'
-      | 'bot:queue:read'
-      | 'bot:queue:write'
       | 'session:read'
       | 'session:write'
       | 'session:message:read'
@@ -410,7 +408,7 @@ export interface RoleCreateParams {
    */
   name: string;
   /**
-   * @maxItems 260
+   * @maxItems 258
    */
   permissions: Array<
     | 'organization:audit_log:read'
@@ -509,8 +507,6 @@ export interface RoleCreateParams {
     | 'bot:message:write'
     | 'bot:routine:read'
     | 'bot:routine:write'
-    | 'bot:queue:read'
-    | 'bot:queue:write'
     | 'session:read'
     | 'session:write'
     | 'session:message:read'
@@ -718,7 +714,7 @@ export interface RoleRetrieveResponse {
   color: string;
   isDefault: boolean;
   /**
-   * @maxItems 260
+   * @maxItems 258
    */
   permissions: Array<
     | 'organization:audit_log:read'
@@ -817,8 +813,6 @@ export interface RoleRetrieveResponse {
     | 'bot:message:write'
     | 'bot:routine:read'
     | 'bot:routine:write'
-    | 'bot:queue:read'
-    | 'bot:queue:write'
     | 'session:read'
     | 'session:write'
     | 'session:message:read'
@@ -1035,7 +1029,7 @@ export interface RoleUpdateParams {
   color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   /**
    * Body param
-   * @maxItems 260
+   * @maxItems 258
    */
   permissions?: Array<
     | 'organization:audit_log:read'
@@ -1134,8 +1128,6 @@ export interface RoleUpdateParams {
     | 'bot:message:write'
     | 'bot:routine:read'
     | 'bot:routine:write'
-    | 'bot:queue:read'
-    | 'bot:queue:write'
     | 'session:read'
     | 'session:write'
     | 'session:message:read'

@@ -215,6 +215,7 @@ export interface SecretCreateParams {
    * Secret name used to reference it in the organization.
    * @minLength 1
    * @maxLength 255
+   * @pattern ^[A-Za-z_][A-Za-z0-9_]*$
    */
   key: string;
   /**
@@ -292,6 +293,7 @@ export interface SecretUpdateParams {
    * Body param: Secret name used to reference it in the organization.
    * @minLength 1
    * @maxLength 255
+   * @pattern ^[A-Za-z_][A-Za-z0-9_]*$
    */
   key?: string;
   /**
