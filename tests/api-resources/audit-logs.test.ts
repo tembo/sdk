@@ -25,6 +25,7 @@ describe.concurrent('resource auditLogs', () => {
         cursor: 'cursor',
         limit: 50,
         actorId: 'actorId',
+        teamId: 'teamId',
         resourceType: 'resourceType',
         resourceId: 'resourceId',
         operation: 'operation',

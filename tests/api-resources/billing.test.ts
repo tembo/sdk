@@ -36,6 +36,7 @@ describe.concurrent('resource billing', () => {
         sessionId: 'sessionId',
         createdAfter: '2024-01-01T00:00:00.000Z',
         createdBefore: '2024-01-01T00:00:00.000Z',
+        teamIds: ['7c9e6679-7425-40de-944b-e07fc1f90ae7'],
         createdBy: ['createdBy'],
         models: ['model'],
         agentIds: ['7c9e6679-7425-40de-944b-e07fc1f90ae7'],

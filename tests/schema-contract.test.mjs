@@ -108,6 +108,35 @@ test('automation content revision mappings cover reads and preserve the restore 
   assert.equal(contentRevisions.methods.restore.bodyParamName, 'body');
 });
 
+test('artifact mappings cover output downloads and artifact sharing', () => {
+  const sdkConfig = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
+  const { artifacts } = sdkConfig.resources;
+  const prefix = '/v1/artifacts/{artifactId}';
+  validateCoverage(
+    {
+      paths: {
+        '/v1/artifacts': { get: {}, post: {} },
+        '/v1/artifacts/outputs': { get: {} },
+        '/v1/artifacts/assets/{assetId}': { get: {} },
+        [prefix]: { get: {}, delete: {} },
+        [`${prefix}/output`]: { get: {} },
+        [`${prefix}/content`]: { get: {} },
+        [`${prefix}/download`]: { post: {} },
+        [`${prefix}/sharing`]: { get: {}, post: {} },
+        [`${prefix}/sharing/{shareId}`]: { delete: {} },
+      },
+    },
+    { resources: { artifacts } },
+  );
+  assert.deepEqual(artifacts.subresources.shares.methods.create, {
+    kind: 'http',
+    endpoint: `post ${prefix}/sharing`,
+    verb: 'post',
+    path: `${prefix}/sharing`,
+    bodyParamName: 'body',
+  });
+});
+
 test('skills marketplace mappings cover catalog reads separately from organization skills', () => {
   const sdkConfig = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
   const marketplace = sdkConfig.resources.skills.subresources?.marketplace;

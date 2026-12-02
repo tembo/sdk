@@ -305,7 +305,26 @@
         },
         "retrieve": "get /v1/artifacts/{artifactId}",
         "retrieve_asset_url": "get /v1/artifacts/assets/{assetId}",
-        "delete": "delete /v1/artifacts/{artifactId}"
+        "delete": "delete /v1/artifacts/{artifactId}",
+        "list_outputs": "get /v1/artifacts/outputs",
+        "retrieve_output": "get /v1/artifacts/{artifactId}/output",
+        "download_output": "get /v1/artifacts/{artifactId}/content",
+        "create_download": "post /v1/artifacts/{artifactId}/download"
+      },
+      "subresources": {
+        "shares": {
+          "methods": {
+            "list": "get /v1/artifacts/{artifactId}/sharing",
+            "create": {
+              "kind": "http",
+              "endpoint": "post /v1/artifacts/{artifactId}/sharing",
+              "verb": "post",
+              "path": "/v1/artifacts/{artifactId}/sharing",
+              "bodyParamName": "body"
+            },
+            "delete": "delete /v1/artifacts/{artifactId}/sharing/{shareId}"
+          }
+        }
       }
     },
     "messages": {
