@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.31.0](https://github.com/tembo/sdk/compare/v0.30.1...v0.31.0) (2026-12-02)
+
+
+### Features
+
+* **api:** add query param teamId on auditLogs.list (+20 more changes) ([29d639b](https://github.com/tembo/sdk/commit/29d639bc123a3d24d20b499f975754fee74cb235))
+* **artifacts:** map public sharing and file output operations ([416e7f0](https://github.com/tembo/sdk/commit/416e7f0841ed69e7e3c30c4b92109dd9ceda1288))
+
+
+### Bug Fixes
+
+* **sdk:** let Scalar regenerate the package description ([8b6d6ed](https://github.com/tembo/sdk/commit/8b6d6ed485837fc3528ac089a354ac50a8cf687e))
+* **sdk:** stabilize generated package metadata during SDK sync ([cb8b3e2](https://github.com/tembo/sdk/commit/cb8b3e25e39e345b0e514c81518657a99e0be8aa))
+
 ## [0.30.1](https://github.com/tembo/sdk/compare/v0.30.0...v0.30.1) (2026-11-30)
 
 
