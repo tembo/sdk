@@ -158,11 +158,11 @@ export namespace TriggerListResponse {
 
     export namespace Trigger {
       export interface Filters {
-        properties: Record<string, Filters.Properties | Filters.Properties2 | Filters.Properties3>;
+        properties: Record<string, Filters.UnionMember0 | Filters.UnionMember1 | Filters.UnionMember2>;
       }
 
       export namespace Filters {
-        export interface Properties {
+        export interface UnionMember0 {
           type: 'boolean';
           /**
            * @maxLength 2000
@@ -171,7 +171,7 @@ export namespace TriggerListResponse {
           default?: boolean;
         }
 
-        export interface Properties2 {
+        export interface UnionMember1 {
           type: 'string';
           /**
            * @maxLength 2000
@@ -183,8 +183,8 @@ export namespace TriggerListResponse {
           enum?: Array<string>;
         }
 
-        export interface Properties3 {
-          items: Properties3.Items;
+        export interface UnionMember2 {
+          items: UnionMember2.Items;
           type: 'array';
           /**
            * @maxLength 2000
@@ -192,7 +192,7 @@ export namespace TriggerListResponse {
           description?: string;
         }
 
-        export namespace Properties3 {
+        export namespace UnionMember2 {
           export interface Items {
             type: 'string';
             /**
@@ -260,11 +260,11 @@ export interface TriggerRetrieveResponse {
 
 export namespace TriggerRetrieveResponse {
   export interface Filters {
-    properties: Record<string, Filters.Properties | Filters.Properties2 | Filters.Properties3>;
+    properties: Record<string, Filters.UnionMember0 | Filters.UnionMember1 | Filters.UnionMember2>;
   }
 
   export namespace Filters {
-    export interface Properties {
+    export interface UnionMember0 {
       type: 'boolean';
       /**
        * @maxLength 2000
@@ -273,7 +273,7 @@ export namespace TriggerRetrieveResponse {
       default?: boolean;
     }
 
-    export interface Properties2 {
+    export interface UnionMember1 {
       type: 'string';
       /**
        * @maxLength 2000
@@ -285,8 +285,8 @@ export namespace TriggerRetrieveResponse {
       enum?: Array<string>;
     }
 
-    export interface Properties3 {
-      items: Properties3.Items;
+    export interface UnionMember2 {
+      items: UnionMember2.Items;
       type: 'array';
       /**
        * @maxLength 2000
@@ -294,7 +294,7 @@ export namespace TriggerRetrieveResponse {
       description?: string;
     }
 
-    export namespace Properties3 {
+    export namespace UnionMember2 {
       export interface Items {
         type: 'string';
         /**

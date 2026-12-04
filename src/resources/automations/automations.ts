@@ -213,10 +213,10 @@ export class Automations extends APIResource {
 /**
  * Execution settings for the selected agent runtime, including provider-specific options.
  */
-export type AgentOptionsInput = AgentOptionsInput.AgentOptionsInputItem | Record<string, unknown>;
+export type AgentOptionsInput = AgentOptionsInput.UnionMember0 | Record<string, unknown>;
 
 export namespace AgentOptionsInput {
-  export interface AgentOptionsInputItem {
+  export interface UnionMember0 {
     /**
      * @minLength 1
      * @maxLength 100
@@ -230,7 +230,7 @@ export namespace AgentOptionsInput {
      * Preferred execution speed when supported by the selected runtime.
      */
     speed?: 'normal' | 'fast' | 'ultrafast';
-    goal?: AgentOptionsInputItem.Goal;
+    goal?: UnionMember0.Goal;
     /**
      * Whether the agent orchestrates multi-agent workflows for every task when supported by the selected runtime and model.
      */
@@ -238,7 +238,7 @@ export namespace AgentOptionsInput {
     [k: string]: unknown;
   }
 
-  export namespace AgentOptionsInputItem {
+  export namespace UnionMember0 {
     export interface Goal {
       enabled?: boolean;
       /**

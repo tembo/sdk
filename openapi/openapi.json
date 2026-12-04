@@ -37100,6 +37100,14 @@
           },
           {
             "in": "query",
+            "name": "startedByBot",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Filter by whether a Bot started the session."
+          },
+          {
+            "in": "query",
             "name": "createdBy",
             "schema": {
               "default": [],

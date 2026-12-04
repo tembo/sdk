@@ -306,7 +306,9 @@ export interface BillingListUsageResponse {
    * @maxItems 100
    */
   items: Array<
-    BillingListUsageResponse.Item | BillingListUsageResponse.Item2 | BillingListUsageResponse.Item3
+    | BillingListUsageResponse.UnionMember0
+    | BillingListUsageResponse.UnionMember1
+    | BillingListUsageResponse.UnionMember2
   >;
   /**
    * @maxLength 2048
@@ -320,7 +322,7 @@ export interface BillingListUsageResponse {
 }
 
 export namespace BillingListUsageResponse {
-  export interface Item {
+  export interface UnionMember0 {
     agent: string | null;
     /**
      * @minLength 1
@@ -353,7 +355,7 @@ export namespace BillingListUsageResponse {
     type: 'session';
   }
 
-  export interface Item2 {
+  export interface UnionMember1 {
     /**
      * @minLength 1
      * @maxLength 255
@@ -390,7 +392,7 @@ export namespace BillingListUsageResponse {
     type: 'cloud-device';
   }
 
-  export interface Item3 {
+  export interface UnionMember2 {
     /**
      * @minLength 1
      * @maxLength 255

@@ -161,12 +161,12 @@ export interface MemberListParams {
 }
 
 export interface MemberListResponse {
-  items: Array<MemberListResponse.Item | MemberListResponse.Item2>;
+  items: Array<MemberListResponse.UnionMember0 | MemberListResponse.UnionMember1>;
   nextCursor: string | null;
 }
 
 export namespace MemberListResponse {
-  export interface Item {
+  export interface UnionMember0 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -194,18 +194,18 @@ export namespace MemberListResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: Item.Role;
+    role: UnionMember0.Role;
     status: 'active';
   }
 
-  export namespace Item {
+  export namespace UnionMember0 {
     export interface Role {
       id: string;
       name: string;
     }
   }
 
-  export interface Item2 {
+  export interface UnionMember1 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -233,7 +233,7 @@ export namespace MemberListResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: Item2.Role | null;
+    role: UnionMember1.Role | null;
     status: 'pending';
     /**
      * Teams the invitee joins on accepting; empty for none. Null when the invitation was not created through Tembo.
@@ -241,7 +241,7 @@ export namespace MemberListResponse {
     teamIds: Array<string> | null;
   }
 
-  export namespace Item2 {
+  export namespace UnionMember1 {
     export interface Role {
       id: string;
       name: string;
@@ -267,12 +267,10 @@ export interface MemberCreateParams {
   teamIds?: Array<string>;
 }
 
-export type MemberCreateResponse =
-  | MemberCreateResponse.MemberCreateResponseItem
-  | MemberCreateResponse.MemberCreateResponseItem2;
+export type MemberCreateResponse = MemberCreateResponse.UnionMember0 | MemberCreateResponse.UnionMember1;
 
 export namespace MemberCreateResponse {
-  export interface MemberCreateResponseItem {
+  export interface UnionMember0 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -300,18 +298,18 @@ export namespace MemberCreateResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: MemberCreateResponseItem.Role;
+    role: UnionMember0.Role;
     status: 'active';
   }
 
-  export namespace MemberCreateResponseItem {
+  export namespace UnionMember0 {
     export interface Role {
       id: string;
       name: string;
     }
   }
 
-  export interface MemberCreateResponseItem2 {
+  export interface UnionMember1 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -339,7 +337,7 @@ export namespace MemberCreateResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: MemberCreateResponseItem2.Role | null;
+    role: UnionMember1.Role | null;
     status: 'pending';
     /**
      * Teams the invitee joins on accepting; empty for none. Null when the invitation was not created through Tembo.
@@ -347,7 +345,7 @@ export namespace MemberCreateResponse {
     teamIds: Array<string> | null;
   }
 
-  export namespace MemberCreateResponseItem2 {
+  export namespace UnionMember1 {
     export interface Role {
       id: string;
       name: string;
@@ -360,11 +358,11 @@ export interface MemberRetrieveParams {
 }
 
 export type MemberRetrieveResponse =
-  | MemberRetrieveResponse.MemberRetrieveResponseItem
-  | MemberRetrieveResponse.MemberRetrieveResponseItem2;
+  | MemberRetrieveResponse.UnionMember0
+  | MemberRetrieveResponse.UnionMember1;
 
 export namespace MemberRetrieveResponse {
-  export interface MemberRetrieveResponseItem {
+  export interface UnionMember0 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -392,18 +390,18 @@ export namespace MemberRetrieveResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: MemberRetrieveResponseItem.Role;
+    role: UnionMember0.Role;
     status: 'active';
   }
 
-  export namespace MemberRetrieveResponseItem {
+  export namespace UnionMember0 {
     export interface Role {
       id: string;
       name: string;
     }
   }
 
-  export interface MemberRetrieveResponseItem2 {
+  export interface UnionMember1 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -431,7 +429,7 @@ export namespace MemberRetrieveResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: MemberRetrieveResponseItem2.Role | null;
+    role: UnionMember1.Role | null;
     status: 'pending';
     /**
      * Teams the invitee joins on accepting; empty for none. Null when the invitation was not created through Tembo.
@@ -439,7 +437,7 @@ export namespace MemberRetrieveResponse {
     teamIds: Array<string> | null;
   }
 
-  export namespace MemberRetrieveResponseItem2 {
+  export namespace UnionMember1 {
     export interface Role {
       id: string;
       name: string;
@@ -458,12 +456,10 @@ export interface MemberUpdateParams {
   roleId?: string;
 }
 
-export type MemberUpdateResponse =
-  | MemberUpdateResponse.MemberUpdateResponseItem
-  | MemberUpdateResponse.MemberUpdateResponseItem2;
+export type MemberUpdateResponse = MemberUpdateResponse.UnionMember0 | MemberUpdateResponse.UnionMember1;
 
 export namespace MemberUpdateResponse {
-  export interface MemberUpdateResponseItem {
+  export interface UnionMember0 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -491,18 +487,18 @@ export namespace MemberUpdateResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: MemberUpdateResponseItem.Role;
+    role: UnionMember0.Role;
     status: 'active';
   }
 
-  export namespace MemberUpdateResponseItem {
+  export namespace UnionMember0 {
     export interface Role {
       id: string;
       name: string;
     }
   }
 
-  export interface MemberUpdateResponseItem2 {
+  export interface UnionMember1 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -530,7 +526,7 @@ export namespace MemberUpdateResponse {
      */
     imageUrl: string | null;
     lastName: string | null;
-    role: MemberUpdateResponseItem2.Role | null;
+    role: UnionMember1.Role | null;
     status: 'pending';
     /**
      * Teams the invitee joins on accepting; empty for none. Null when the invitation was not created through Tembo.
@@ -538,7 +534,7 @@ export namespace MemberUpdateResponse {
     teamIds: Array<string> | null;
   }
 
-  export namespace MemberUpdateResponseItem2 {
+  export namespace UnionMember1 {
     export interface Role {
       id: string;
       name: string;

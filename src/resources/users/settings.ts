@@ -48,9 +48,9 @@ export interface SettingRetrieveResponse {
   defaultSessionAudienceByWorkspace?: Record<
     string,
     Array<
-      | SettingRetrieveResponse.DefaultSessionAudienceByWorkspace
-      | SettingRetrieveResponse.DefaultSessionAudienceByWorkspace2
-      | SettingRetrieveResponse.DefaultSessionAudienceByWorkspace3
+      | SettingRetrieveResponse.UnionMember0
+      | SettingRetrieveResponse.UnionMember1
+      | SettingRetrieveResponse.UnionMember2
     >
   >;
   autoRestartVm?: boolean;
@@ -86,7 +86,7 @@ export interface SettingRetrieveResponse {
 }
 
 export namespace SettingRetrieveResponse {
-  export interface DefaultSessionAudienceByWorkspace {
+  export interface UnionMember0 {
     /**
      * One active member.
      */
@@ -98,7 +98,7 @@ export namespace SettingRetrieveResponse {
     id: string;
   }
 
-  export interface DefaultSessionAudienceByWorkspace2 {
+  export interface UnionMember1 {
     /**
      * Every member of a team.
      */
@@ -110,7 +110,7 @@ export namespace SettingRetrieveResponse {
     id: string;
   }
 
-  export interface DefaultSessionAudienceByWorkspace3 {
+  export interface UnionMember2 {
     /**
      * Everyone in the organization.
      */
@@ -235,9 +235,7 @@ export interface SettingUpdateParams {
   defaultSessionAudienceByWorkspace?: Record<
     string,
     Array<
-      | SettingUpdateParams.DefaultSessionAudienceByWorkspace
-      | SettingUpdateParams.DefaultSessionAudienceByWorkspace2
-      | SettingUpdateParams.DefaultSessionAudienceByWorkspace3
+      SettingUpdateParams.UnionMember0 | SettingUpdateParams.UnionMember1 | SettingUpdateParams.UnionMember2
     >
   >;
   /**
@@ -347,7 +345,7 @@ export interface SettingUpdateParams {
 }
 
 export namespace SettingUpdateParams {
-  export interface DefaultSessionAudienceByWorkspace {
+  export interface UnionMember0 {
     /**
      * One active member.
      */
@@ -359,7 +357,7 @@ export namespace SettingUpdateParams {
     id: string;
   }
 
-  export interface DefaultSessionAudienceByWorkspace2 {
+  export interface UnionMember1 {
     /**
      * Every member of a team.
      */
@@ -371,7 +369,7 @@ export namespace SettingUpdateParams {
     id: string;
   }
 
-  export interface DefaultSessionAudienceByWorkspace3 {
+  export interface UnionMember2 {
     /**
      * Everyone in the organization.
      */
@@ -591,9 +589,9 @@ export interface SettingUpdateResponse {
   defaultSessionAudienceByWorkspace?: Record<
     string,
     Array<
-      | SettingUpdateResponse.DefaultSessionAudienceByWorkspace
-      | SettingUpdateResponse.DefaultSessionAudienceByWorkspace2
-      | SettingUpdateResponse.DefaultSessionAudienceByWorkspace3
+      | SettingUpdateResponse.UnionMember0
+      | SettingUpdateResponse.UnionMember1
+      | SettingUpdateResponse.UnionMember2
     >
   >;
   autoRestartVm?: boolean;
@@ -629,7 +627,7 @@ export interface SettingUpdateResponse {
 }
 
 export namespace SettingUpdateResponse {
-  export interface DefaultSessionAudienceByWorkspace {
+  export interface UnionMember0 {
     /**
      * One active member.
      */
@@ -641,7 +639,7 @@ export namespace SettingUpdateResponse {
     id: string;
   }
 
-  export interface DefaultSessionAudienceByWorkspace2 {
+  export interface UnionMember1 {
     /**
      * Every member of a team.
      */
@@ -653,7 +651,7 @@ export namespace SettingUpdateResponse {
     id: string;
   }
 
-  export interface DefaultSessionAudienceByWorkspace3 {
+  export interface UnionMember2 {
     /**
      * Everyone in the organization.
      */

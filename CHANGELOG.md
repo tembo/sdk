@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.33.0](https://github.com/tembo/sdk/compare/v0.32.0...v0.33.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 1400 breaking changes to the SDK surface.
+    - namespace `AgentOptionsInput.AgentOptionsInputItem` — export only in before (breaking: removed; UnionMember0 appeared in its place, likely a rename)
+    - namespace `ArtifactCreateParams.Output` — export only in before (breaking: removed; UnionMember0, UnionMember1, UnionMember2 (and 2 more) appeared in its place, likely a rename)
+    - namespace `ArtifactCreateParams.Output2` — export only in before (breaking: removed; UnionMember2, UnionMember0, UnionMember1 (and 2 more) appeared in its place, likely a rename)
+    - …and 1397 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (2805 changes) ([7653a07](https://github.com/tembo/sdk/commit/7653a07c635f6cf4fcdb34954b3b6a4d02266439))
+
+
+### Chores
+
+* **api:** update SDK repository content ([572b3aa](https://github.com/tembo/sdk/commit/572b3aa3356ad14667d25919cebf3cac843107a8))
+* **openapi:** sync production schema for v0.2.913 ([afb7ca3](https://github.com/tembo/sdk/commit/afb7ca38ebb664c597509f291681fed036c93ab1))
+
 ## [0.32.0](https://github.com/tembo/sdk/compare/v0.31.0...v0.32.0) (2026-12-04)
 
 

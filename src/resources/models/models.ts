@@ -139,22 +139,28 @@ export namespace ModelListResponse {
 
     export interface InferenceProviderAccess {
       TemboManagedInference:
-        | InferenceProviderAccess.TemboManagedInference
-        | InferenceProviderAccess.TemboManagedInference2;
-      BYOK: InferenceProviderAccess.Byok | InferenceProviderAccess.Byok2;
-      AWSBedrock: InferenceProviderAccess.AwsBedrock | InferenceProviderAccess.AwsBedrock2;
-      GCPVertexAI: InferenceProviderAccess.GcpVertexAI | InferenceProviderAccess.GcpVertexAI2;
-      OpenRouter: InferenceProviderAccess.OpenRouter | InferenceProviderAccess.OpenRouter2;
+        | InferenceProviderAccess.TemboManagedInferenceUnionMember0
+        | InferenceProviderAccess.TemboManagedInferenceUnionMember1;
+      BYOK: InferenceProviderAccess.ByokUnionMember0 | InferenceProviderAccess.ByokUnionMember1;
+      AWSBedrock:
+        | InferenceProviderAccess.AwsBedrockUnionMember0
+        | InferenceProviderAccess.AwsBedrockUnionMember1;
+      GCPVertexAI:
+        | InferenceProviderAccess.GcpVertexAIUnionMember0
+        | InferenceProviderAccess.GcpVertexAIUnionMember1;
+      OpenRouter:
+        | InferenceProviderAccess.OpenRouterUnionMember0
+        | InferenceProviderAccess.OpenRouterUnionMember1;
     }
 
     export namespace InferenceProviderAccess {
-      export interface TemboManagedInference {
+      export interface TemboManagedInferenceUnionMember0 {
         available: true;
         unavailableCode: null;
         unavailableReason: null;
       }
 
-      export interface TemboManagedInference2 {
+      export interface TemboManagedInferenceUnionMember1 {
         available: false;
         unavailableCode:
           | 'plan_required'
@@ -167,13 +173,13 @@ export namespace ModelListResponse {
         unavailableReason: string;
       }
 
-      export interface Byok {
+      export interface ByokUnionMember0 {
         available: true;
         unavailableCode: null;
         unavailableReason: null;
       }
 
-      export interface Byok2 {
+      export interface ByokUnionMember1 {
         available: false;
         unavailableCode:
           | 'plan_required'
@@ -186,13 +192,13 @@ export namespace ModelListResponse {
         unavailableReason: string;
       }
 
-      export interface AwsBedrock {
+      export interface AwsBedrockUnionMember0 {
         available: true;
         unavailableCode: null;
         unavailableReason: null;
       }
 
-      export interface AwsBedrock2 {
+      export interface AwsBedrockUnionMember1 {
         available: false;
         unavailableCode:
           | 'plan_required'
@@ -205,13 +211,13 @@ export namespace ModelListResponse {
         unavailableReason: string;
       }
 
-      export interface GcpVertexAI {
+      export interface GcpVertexAIUnionMember0 {
         available: true;
         unavailableCode: null;
         unavailableReason: null;
       }
 
-      export interface GcpVertexAI2 {
+      export interface GcpVertexAIUnionMember1 {
         available: false;
         unavailableCode:
           | 'plan_required'
@@ -224,13 +230,13 @@ export namespace ModelListResponse {
         unavailableReason: string;
       }
 
-      export interface OpenRouter {
+      export interface OpenRouterUnionMember0 {
         available: true;
         unavailableCode: null;
         unavailableReason: null;
       }
 
-      export interface OpenRouter2 {
+      export interface OpenRouterUnionMember1 {
         available: false;
         unavailableCode:
           | 'plan_required'
@@ -305,22 +311,28 @@ export namespace ModelUpdateResponse {
 
   export interface InferenceProviderAccess {
     TemboManagedInference:
-      | InferenceProviderAccess.TemboManagedInference
-      | InferenceProviderAccess.TemboManagedInference2;
-    BYOK: InferenceProviderAccess.Byok | InferenceProviderAccess.Byok2;
-    AWSBedrock: InferenceProviderAccess.AwsBedrock | InferenceProviderAccess.AwsBedrock2;
-    GCPVertexAI: InferenceProviderAccess.GcpVertexAI | InferenceProviderAccess.GcpVertexAI2;
-    OpenRouter: InferenceProviderAccess.OpenRouter | InferenceProviderAccess.OpenRouter2;
+      | InferenceProviderAccess.TemboManagedInferenceUnionMember0
+      | InferenceProviderAccess.TemboManagedInferenceUnionMember1;
+    BYOK: InferenceProviderAccess.ByokUnionMember0 | InferenceProviderAccess.ByokUnionMember1;
+    AWSBedrock:
+      | InferenceProviderAccess.AwsBedrockUnionMember0
+      | InferenceProviderAccess.AwsBedrockUnionMember1;
+    GCPVertexAI:
+      | InferenceProviderAccess.GcpVertexAIUnionMember0
+      | InferenceProviderAccess.GcpVertexAIUnionMember1;
+    OpenRouter:
+      | InferenceProviderAccess.OpenRouterUnionMember0
+      | InferenceProviderAccess.OpenRouterUnionMember1;
   }
 
   export namespace InferenceProviderAccess {
-    export interface TemboManagedInference {
+    export interface TemboManagedInferenceUnionMember0 {
       available: true;
       unavailableCode: null;
       unavailableReason: null;
     }
 
-    export interface TemboManagedInference2 {
+    export interface TemboManagedInferenceUnionMember1 {
       available: false;
       unavailableCode:
         | 'plan_required'
@@ -333,13 +345,13 @@ export namespace ModelUpdateResponse {
       unavailableReason: string;
     }
 
-    export interface Byok {
+    export interface ByokUnionMember0 {
       available: true;
       unavailableCode: null;
       unavailableReason: null;
     }
 
-    export interface Byok2 {
+    export interface ByokUnionMember1 {
       available: false;
       unavailableCode:
         | 'plan_required'
@@ -352,13 +364,13 @@ export namespace ModelUpdateResponse {
       unavailableReason: string;
     }
 
-    export interface AwsBedrock {
+    export interface AwsBedrockUnionMember0 {
       available: true;
       unavailableCode: null;
       unavailableReason: null;
     }
 
-    export interface AwsBedrock2 {
+    export interface AwsBedrockUnionMember1 {
       available: false;
       unavailableCode:
         | 'plan_required'
@@ -371,13 +383,13 @@ export namespace ModelUpdateResponse {
       unavailableReason: string;
     }
 
-    export interface GcpVertexAI {
+    export interface GcpVertexAIUnionMember0 {
       available: true;
       unavailableCode: null;
       unavailableReason: null;
     }
 
-    export interface GcpVertexAI2 {
+    export interface GcpVertexAIUnionMember1 {
       available: false;
       unavailableCode:
         | 'plan_required'
@@ -390,13 +402,13 @@ export namespace ModelUpdateResponse {
       unavailableReason: string;
     }
 
-    export interface OpenRouter {
+    export interface OpenRouterUnionMember0 {
       available: true;
       unavailableCode: null;
       unavailableReason: null;
     }
 
-    export interface OpenRouter2 {
+    export interface OpenRouterUnionMember1 {
       available: false;
       unavailableCode:
         | 'plan_required'

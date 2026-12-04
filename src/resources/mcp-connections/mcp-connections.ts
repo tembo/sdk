@@ -259,7 +259,7 @@ export declare namespace McpConnectionCreateParams {
      * Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.
      * @maxItems 100
      */
-    share?: Array<Variant0.Share | Variant0.Share2 | Variant0.Share3>;
+    share?: Array<Variant0.UnionMember0 | Variant0.UnionMember1 | Variant0.UnionMember2>;
     /**
      * Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
      * @deprecated
@@ -268,7 +268,7 @@ export declare namespace McpConnectionCreateParams {
   }
 
   export namespace Variant0 {
-    export interface Share {
+    export interface UnionMember0 {
       /**
        * One active member.
        */
@@ -280,7 +280,7 @@ export declare namespace McpConnectionCreateParams {
       id: string;
     }
 
-    export interface Share2 {
+    export interface UnionMember1 {
       /**
        * Every member of a team.
        */
@@ -292,7 +292,7 @@ export declare namespace McpConnectionCreateParams {
       id: string;
     }
 
-    export interface Share3 {
+    export interface UnionMember2 {
       /**
        * Everyone in the organization.
        */
@@ -370,7 +370,7 @@ export declare namespace McpConnectionCreateParams {
      * Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.
      * @maxItems 100
      */
-    share?: Array<Variant1.Share | Variant1.Share2 | Variant1.Share3>;
+    share?: Array<Variant1.UnionMember0 | Variant1.UnionMember1 | Variant1.UnionMember2>;
     /**
      * Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
      * @deprecated
@@ -379,7 +379,7 @@ export declare namespace McpConnectionCreateParams {
   }
 
   export namespace Variant1 {
-    export interface Share {
+    export interface UnionMember0 {
       /**
        * One active member.
        */
@@ -391,7 +391,7 @@ export declare namespace McpConnectionCreateParams {
       id: string;
     }
 
-    export interface Share2 {
+    export interface UnionMember1 {
       /**
        * Every member of a team.
        */
@@ -403,7 +403,7 @@ export declare namespace McpConnectionCreateParams {
       id: string;
     }
 
-    export interface Share3 {
+    export interface UnionMember2 {
       /**
        * Everyone in the organization.
        */

@@ -119,10 +119,10 @@ export interface PinListResponse {
    * Accessible pinned resources in pin order.
    */
   resources: Array<
-    | PinListResponse.Resource
-    | PinListResponse.Resource2
-    | PinListResponse.Resource3
-    | PinListResponse.Resource4
+    | PinListResponse.UnionMember0
+    | PinListResponse.UnionMember1
+    | PinListResponse.UnionMember2
+    | PinListResponse.UnionMember3
   >;
   /**
    * Cursor for the next page, even when resources is empty; null at the end.
@@ -132,12 +132,12 @@ export interface PinListResponse {
 }
 
 export namespace PinListResponse {
-  export interface Resource {
+  export interface UnionMember0 {
     type: 'session';
-    resource: Resource.Resource;
+    resource: UnionMember0.Resource;
   }
 
-  export namespace Resource {
+  export namespace UnionMember0 {
     export interface Resource {
       id: string;
       title: string;
@@ -249,12 +249,12 @@ export namespace PinListResponse {
     }
   }
 
-  export interface Resource2 {
+  export interface UnionMember1 {
     type: 'pull_request';
-    resource: Resource2.Resource;
+    resource: UnionMember1.Resource;
   }
 
-  export namespace Resource2 {
+  export namespace UnionMember1 {
     export interface Resource {
       id: string;
       url: string;
@@ -285,12 +285,12 @@ export namespace PinListResponse {
     }
   }
 
-  export interface Resource3 {
+  export interface UnionMember2 {
     type: 'project';
-    resource: Resource3.Resource;
+    resource: UnionMember2.Resource;
   }
 
-  export namespace Resource3 {
+  export namespace UnionMember2 {
     export interface Resource {
       id: string;
       name: string;
@@ -324,12 +324,12 @@ export namespace PinListResponse {
     }
   }
 
-  export interface Resource4 {
+  export interface UnionMember3 {
     type: 'folder';
-    resource: Resource4.Resource;
+    resource: UnionMember3.Resource;
   }
 
-  export namespace Resource4 {
+  export namespace UnionMember3 {
     export interface Resource {
       /**
        * @format uuid
@@ -388,18 +388,18 @@ export namespace PinCreateParams {
 }
 
 export type PinCreateResponse =
-  | PinCreateResponse.PinCreateResponseItem
-  | PinCreateResponse.PinCreateResponseItem2
-  | PinCreateResponse.PinCreateResponseItem3
-  | PinCreateResponse.PinCreateResponseItem4;
+  | PinCreateResponse.UnionMember0
+  | PinCreateResponse.UnionMember1
+  | PinCreateResponse.UnionMember2
+  | PinCreateResponse.UnionMember3;
 
 export namespace PinCreateResponse {
-  export interface PinCreateResponseItem {
+  export interface UnionMember0 {
     type: 'session';
-    resource: PinCreateResponseItem.Resource;
+    resource: UnionMember0.Resource;
   }
 
-  export namespace PinCreateResponseItem {
+  export namespace UnionMember0 {
     export interface Resource {
       id: string;
       title: string;
@@ -511,12 +511,12 @@ export namespace PinCreateResponse {
     }
   }
 
-  export interface PinCreateResponseItem2 {
+  export interface UnionMember1 {
     type: 'pull_request';
-    resource: PinCreateResponseItem2.Resource;
+    resource: UnionMember1.Resource;
   }
 
-  export namespace PinCreateResponseItem2 {
+  export namespace UnionMember1 {
     export interface Resource {
       id: string;
       url: string;
@@ -547,12 +547,12 @@ export namespace PinCreateResponse {
     }
   }
 
-  export interface PinCreateResponseItem3 {
+  export interface UnionMember2 {
     type: 'project';
-    resource: PinCreateResponseItem3.Resource;
+    resource: UnionMember2.Resource;
   }
 
-  export namespace PinCreateResponseItem3 {
+  export namespace UnionMember2 {
     export interface Resource {
       id: string;
       name: string;
@@ -586,12 +586,12 @@ export namespace PinCreateResponse {
     }
   }
 
-  export interface PinCreateResponseItem4 {
+  export interface UnionMember3 {
     type: 'folder';
-    resource: PinCreateResponseItem4.Resource;
+    resource: UnionMember3.Resource;
   }
 
-  export namespace PinCreateResponseItem4 {
+  export namespace UnionMember3 {
     export interface Resource {
       /**
        * @format uuid
