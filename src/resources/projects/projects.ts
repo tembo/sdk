@@ -319,7 +319,7 @@ export namespace ProjectListResponse {
      */
     updatedAt: string;
     activeSnapshots: Array<Item.ActiveSnapshot>;
-    resourceSettings: Item.ResourceSettings | Item.ResourceSettings2 | null;
+    resourceSettings: Item.UnionMember0 | Item.UnionMember1 | null;
     /**
      * @maxLength 20000
      */
@@ -377,12 +377,12 @@ export namespace ProjectListResponse {
       builtAt: string;
     }
 
-    export interface ResourceSettings {
+    export interface UnionMember0 {
       automaticSizing: true;
-      allocation?: ResourceSettings.Allocation;
+      allocation?: UnionMember0.Allocation;
     }
 
-    export namespace ResourceSettings {
+    export namespace UnionMember0 {
       export interface Allocation {
         /**
          * @maximum 9007199254740991
@@ -414,12 +414,12 @@ export namespace ProjectListResponse {
       }
     }
 
-    export interface ResourceSettings2 {
+    export interface UnionMember1 {
       automaticSizing: false;
-      allocation?: ResourceSettings2.Allocation;
+      allocation?: UnionMember1.Allocation;
     }
 
-    export namespace ResourceSettings2 {
+    export namespace UnionMember1 {
       export interface Allocation {
         /**
          * @maximum 9007199254740991
@@ -561,7 +561,7 @@ export interface ProjectCreateParams {
   /**
    * Custom resource limits for automatic sizing. Omit to use the organization defaults.
    */
-  resourceSettings?: ProjectCreateParams.ResourceSettings | ProjectCreateParams.ResourceSettings2;
+  resourceSettings?: ProjectCreateParams.UnionMember0 | ProjectCreateParams.UnionMember1;
 }
 
 export namespace ProjectCreateParams {
@@ -580,12 +580,12 @@ export namespace ProjectCreateParams {
     timezone?: string;
   }
 
-  export interface ResourceSettings {
+  export interface UnionMember0 {
     automaticSizing: true;
-    allocation?: ResourceSettings.Allocation;
+    allocation?: UnionMember0.Allocation;
   }
 
-  export namespace ResourceSettings {
+  export namespace UnionMember0 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -617,12 +617,12 @@ export namespace ProjectCreateParams {
     }
   }
 
-  export interface ResourceSettings2 {
+  export interface UnionMember1 {
     automaticSizing: false;
-    allocation?: ResourceSettings2.Allocation;
+    allocation?: UnionMember1.Allocation;
   }
 
-  export namespace ResourceSettings2 {
+  export namespace UnionMember1 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -685,7 +685,7 @@ export namespace ProjectCreateResponse {
      */
     updatedAt: string;
     activeSnapshots: Array<Project.ActiveSnapshot>;
-    resourceSettings: Project.ResourceSettings | Project.ResourceSettings2 | null;
+    resourceSettings: Project.UnionMember0 | Project.UnionMember1 | null;
     /**
      * @maxLength 20000
      */
@@ -743,12 +743,12 @@ export namespace ProjectCreateResponse {
       builtAt: string;
     }
 
-    export interface ResourceSettings {
+    export interface UnionMember0 {
       automaticSizing: true;
-      allocation?: ResourceSettings.Allocation;
+      allocation?: UnionMember0.Allocation;
     }
 
-    export namespace ResourceSettings {
+    export namespace UnionMember0 {
       export interface Allocation {
         /**
          * @maximum 9007199254740991
@@ -780,12 +780,12 @@ export namespace ProjectCreateResponse {
       }
     }
 
-    export interface ResourceSettings2 {
+    export interface UnionMember1 {
       automaticSizing: false;
-      allocation?: ResourceSettings2.Allocation;
+      allocation?: UnionMember1.Allocation;
     }
 
-    export namespace ResourceSettings2 {
+    export namespace UnionMember1 {
       export interface Allocation {
         /**
          * @maximum 9007199254740991
@@ -864,10 +864,7 @@ export interface ProjectRetrieveResponse {
    */
   updatedAt: string;
   activeSnapshots: Array<ProjectRetrieveResponse.ActiveSnapshot>;
-  resourceSettings:
-    | ProjectRetrieveResponse.ResourceSettings
-    | ProjectRetrieveResponse.ResourceSettings2
-    | null;
+  resourceSettings: ProjectRetrieveResponse.UnionMember0 | ProjectRetrieveResponse.UnionMember1 | null;
   /**
    * @maxLength 20000
    */
@@ -925,12 +922,12 @@ export namespace ProjectRetrieveResponse {
     builtAt: string;
   }
 
-  export interface ResourceSettings {
+  export interface UnionMember0 {
     automaticSizing: true;
-    allocation?: ResourceSettings.Allocation;
+    allocation?: UnionMember0.Allocation;
   }
 
-  export namespace ResourceSettings {
+  export namespace UnionMember0 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -962,12 +959,12 @@ export namespace ProjectRetrieveResponse {
     }
   }
 
-  export interface ResourceSettings2 {
+  export interface UnionMember1 {
     automaticSizing: false;
-    allocation?: ResourceSettings2.Allocation;
+    allocation?: UnionMember1.Allocation;
   }
 
-  export namespace ResourceSettings2 {
+  export namespace UnionMember1 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -1088,7 +1085,7 @@ export interface ProjectUpdateParams {
    * Deprecated and ignored. Project builds always include skills.
    */
   includeSkills?: boolean;
-  resourceSettings?: ProjectUpdateParams.ResourceSettings | ProjectUpdateParams.ResourceSettings2;
+  resourceSettings?: ProjectUpdateParams.UnionMember0 | ProjectUpdateParams.UnionMember1;
   /**
    * Make this project the organization default with any size, or remove its default with an empty array. Sizes are otherwise ignored.
    */
@@ -1118,12 +1115,12 @@ export interface ProjectUpdateParams {
 }
 
 export namespace ProjectUpdateParams {
-  export interface ResourceSettings {
+  export interface UnionMember0 {
     automaticSizing: true;
-    allocation?: ResourceSettings.Allocation;
+    allocation?: UnionMember0.Allocation;
   }
 
-  export namespace ResourceSettings {
+  export namespace UnionMember0 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -1155,12 +1152,12 @@ export namespace ProjectUpdateParams {
     }
   }
 
-  export interface ResourceSettings2 {
+  export interface UnionMember1 {
     automaticSizing: false;
-    allocation?: ResourceSettings2.Allocation;
+    allocation?: UnionMember1.Allocation;
   }
 
-  export namespace ResourceSettings2 {
+  export namespace UnionMember1 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -1257,7 +1254,7 @@ export interface ProjectUpdateResponse {
    */
   updatedAt: string;
   activeSnapshots: Array<ProjectUpdateResponse.ActiveSnapshot>;
-  resourceSettings: ProjectUpdateResponse.ResourceSettings | ProjectUpdateResponse.ResourceSettings2 | null;
+  resourceSettings: ProjectUpdateResponse.UnionMember0 | ProjectUpdateResponse.UnionMember1 | null;
   /**
    * @maxLength 20000
    */
@@ -1315,12 +1312,12 @@ export namespace ProjectUpdateResponse {
     builtAt: string;
   }
 
-  export interface ResourceSettings {
+  export interface UnionMember0 {
     automaticSizing: true;
-    allocation?: ResourceSettings.Allocation;
+    allocation?: UnionMember0.Allocation;
   }
 
-  export namespace ResourceSettings {
+  export namespace UnionMember0 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -1352,12 +1349,12 @@ export namespace ProjectUpdateResponse {
     }
   }
 
-  export interface ResourceSettings2 {
+  export interface UnionMember1 {
     automaticSizing: false;
-    allocation?: ResourceSettings2.Allocation;
+    allocation?: UnionMember1.Allocation;
   }
 
-  export namespace ResourceSettings2 {
+  export namespace UnionMember1 {
     export interface Allocation {
       /**
        * @maximum 9007199254740991
@@ -1450,7 +1447,7 @@ export namespace ProjectDuplicateResponse {
      */
     updatedAt: string;
     activeSnapshots: Array<Project.ActiveSnapshot>;
-    resourceSettings: Project.ResourceSettings | Project.ResourceSettings2 | null;
+    resourceSettings: Project.UnionMember0 | Project.UnionMember1 | null;
     /**
      * @maxLength 20000
      */
@@ -1508,12 +1505,12 @@ export namespace ProjectDuplicateResponse {
       builtAt: string;
     }
 
-    export interface ResourceSettings {
+    export interface UnionMember0 {
       automaticSizing: true;
-      allocation?: ResourceSettings.Allocation;
+      allocation?: UnionMember0.Allocation;
     }
 
-    export namespace ResourceSettings {
+    export namespace UnionMember0 {
       export interface Allocation {
         /**
          * @maximum 9007199254740991
@@ -1545,12 +1542,12 @@ export namespace ProjectDuplicateResponse {
       }
     }
 
-    export interface ResourceSettings2 {
+    export interface UnionMember1 {
       automaticSizing: false;
-      allocation?: ResourceSettings2.Allocation;
+      allocation?: UnionMember1.Allocation;
     }
 
-    export namespace ResourceSettings2 {
+    export namespace UnionMember1 {
       export interface Allocation {
         /**
          * @maximum 9007199254740991

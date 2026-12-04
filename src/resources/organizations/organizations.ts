@@ -197,11 +197,11 @@ export interface OrganizationCreateResponse {
 }
 
 export type OrganizationRetrieveResponse =
-  | OrganizationRetrieveResponse.OrganizationRetrieveResponseItem
-  | OrganizationRetrieveResponse.OrganizationRetrieveResponseItem2;
+  | OrganizationRetrieveResponse.UnionMember0
+  | OrganizationRetrieveResponse.UnionMember1;
 
 export namespace OrganizationRetrieveResponse {
-  export interface OrganizationRetrieveResponseItem {
+  export interface UnionMember0 {
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -224,12 +224,12 @@ export namespace OrganizationRetrieveResponse {
      * @maximum 9007199254740991
      */
     memberCount: number;
-    currentMembership: OrganizationRetrieveResponseItem.CurrentMembership | null;
-    access: OrganizationRetrieveResponseItem.Access;
-    capabilities: OrganizationRetrieveResponseItem.Capabilities;
+    currentMembership: UnionMember0.CurrentMembership | null;
+    access: UnionMember0.Access;
+    capabilities: UnionMember0.Capabilities;
   }
 
-  export namespace OrganizationRetrieveResponseItem {
+  export namespace UnionMember0 {
     export interface CurrentMembership {
       userId: string;
       permissions: Array<
@@ -512,14 +512,14 @@ export namespace OrganizationRetrieveResponse {
     }
   }
 
-  export interface OrganizationRetrieveResponseItem2 {
+  export interface UnionMember1 {
     id: string;
-    currentMembership: OrganizationRetrieveResponseItem2.CurrentMembership | null;
-    access: OrganizationRetrieveResponseItem2.Access;
-    capabilities: OrganizationRetrieveResponseItem2.Capabilities;
+    currentMembership: UnionMember1.CurrentMembership | null;
+    access: UnionMember1.Access;
+    capabilities: UnionMember1.Capabilities;
   }
 
-  export namespace OrganizationRetrieveResponseItem2 {
+  export namespace UnionMember1 {
     export interface CurrentMembership {
       userId: string;
       permissions: Array<
