@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.0](https://github.com/tembo/sdk/compare/v0.31.0...v0.32.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add operation artifacts.comments.list (+3 more changes) ([084a53c](https://github.com/tembo/sdk/commit/084a53c4ccca30f55c67c5b926c9998ee5e02e76))
+* **api:** map artifact comments for SDK generation ([f9513ac](https://github.com/tembo/sdk/commit/f9513ac644401da050bbc4f567a5d19bfefe2a02))
+
 ## [0.31.0](https://github.com/tembo/sdk/compare/v0.30.1...v0.31.0) (2026-12-02)
 
 
