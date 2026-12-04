@@ -8445,6 +8445,35 @@
                             "canExecute"
                           ],
                           "additionalProperties": false
+                        },
+                        "capabilities": {
+                          "type": "object",
+                          "properties": {
+                            "features": {
+                              "type": "object",
+                              "properties": {
+                                "goldenSnapshots": {
+                                  "type": "boolean"
+                                },
+                                "teams": {
+                                  "type": "boolean"
+                                },
+                                "customRoles": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "goldenSnapshots",
+                                "teams",
+                                "customRoles"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "features"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -8456,7 +8485,8 @@
                         "logoUrl",
                         "memberCount",
                         "currentMembership",
-                        "access"
+                        "access",
+                        "capabilities"
                       ],
                       "additionalProperties": false
                     },
@@ -8772,12 +8802,42 @@
                             "canExecute"
                           ],
                           "additionalProperties": false
+                        },
+                        "capabilities": {
+                          "type": "object",
+                          "properties": {
+                            "features": {
+                              "type": "object",
+                              "properties": {
+                                "goldenSnapshots": {
+                                  "type": "boolean"
+                                },
+                                "teams": {
+                                  "type": "boolean"
+                                },
+                                "customRoles": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "goldenSnapshots",
+                                "teams",
+                                "customRoles"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "features"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "id",
                         "currentMembership",
-                        "access"
+                        "access",
+                        "capabilities"
                       ],
                       "additionalProperties": false
                     }
@@ -20083,7 +20143,7 @@
       "post": {
         "operationId": "createMcpConnection",
         "summary": "Create an MCP connection",
-        "description": "Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), or static headers and begin authorization when required; stdio commands are stored but never executed by this API.",
+        "description": "Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), static headers, or Google ID tokens (self-hosted) and begin authorization when required; stdio commands are stored but never executed by this API.",
         "tags": [
           "MCP Connections"
         ],
@@ -20173,6 +20233,13 @@
                             }
                           ]
                         },
+                        "audience": {
+                          "description": "Google ID token audience for google_id_token connections.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "authType": {
                           "anyOf": [
                             {
@@ -20180,9 +20247,10 @@
                               "enum": [
                                 "oauth",
                                 "client_credentials",
-                                "static_headers"
+                                "static_headers",
+                                "google_id_token"
                               ],
-                              "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers)."
+                              "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only)."
                             },
                             {
                               "type": "null"
@@ -20244,6 +20312,7 @@
                         "personal",
                         "createdBy",
                         "args",
+                        "audience",
                         "authType",
                         "command",
                         "createdAt",
@@ -20434,6 +20503,70 @@
                         "type": "boolean",
                         "description": "A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with."
                       },
+                      "share": {
+                        "description": "Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.",
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "user",
+                                  "description": "One active member."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "User ID of an active member."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "team",
+                                  "description": "Every member of a team."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "Team ID in this organization."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "organization",
+                                  "description": "Everyone in the organization."
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "description": "Who to share with. Each member then acts only as far as their role allows."
+                        }
+                      },
                       "visibility": {
                         "type": "string",
                         "enum": [
@@ -20465,15 +20598,23 @@
                         "format": "uri",
                         "description": "HTTP or HTTPS MCP server endpoint. Changing it requires an explicit authType, clears old credentials, and requires authorization to reconnect."
                       },
+                      "audience": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048,
+                        "pattern": "^[A-Za-z0-9._~:/?=@-]+$",
+                        "description": "Audience of the Google ID token, usually the URL the MCP server or its gateway validates. Required for google_id_token."
+                      },
                       "authType": {
                         "default": "oauth",
                         "type": "string",
                         "enum": [
                           "oauth",
                           "client_credentials",
-                          "static_headers"
+                          "static_headers",
+                          "google_id_token"
                         ],
-                        "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers)."
+                        "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only)."
                       },
                       "clientId": {
                         "description": "OAuth client ID. Required for client_credentials or pre_registered OAuth.",
@@ -20534,6 +20675,70 @@
                         "default": false,
                         "type": "boolean",
                         "description": "A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with."
+                      },
+                      "share": {
+                        "description": "Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.",
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "user",
+                                  "description": "One active member."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "User ID of an active member."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "team",
+                                  "description": "Every member of a team."
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "Team ID in this organization."
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "organization",
+                                  "description": "Everyone in the organization."
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "description": "Who to share with. Each member then acts only as far as their role allows."
+                        }
                       },
                       "visibility": {
                         "type": "string",
@@ -20638,6 +20843,13 @@
                         }
                       ]
                     },
+                    "audience": {
+                      "description": "Google ID token audience for google_id_token connections.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "authType": {
                       "anyOf": [
                         {
@@ -20645,9 +20857,10 @@
                           "enum": [
                             "oauth",
                             "client_credentials",
-                            "static_headers"
+                            "static_headers",
+                            "google_id_token"
                           ],
-                          "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers)."
+                          "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only)."
                         },
                         {
                           "type": "null"
@@ -20709,6 +20922,7 @@
                     "personal",
                     "createdBy",
                     "args",
+                    "audience",
                     "authType",
                     "command",
                     "createdAt",
@@ -20854,7 +21068,7 @@
       "patch": {
         "operationId": "updateMcpConnection",
         "summary": "Update an MCP connection",
-        "description": "Update MCP configuration, including OAuth, Client Credentials (M2M), or static-header authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.",
+        "description": "Update MCP configuration, including OAuth, Client Credentials (M2M), static-header, or Google ID token authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.",
         "tags": [
           "MCP Connections"
         ],
@@ -20930,6 +21144,13 @@
                         }
                       ]
                     },
+                    "audience": {
+                      "description": "Google ID token audience for google_id_token connections.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "authType": {
                       "anyOf": [
                         {
@@ -20937,9 +21158,10 @@
                           "enum": [
                             "oauth",
                             "client_credentials",
-                            "static_headers"
+                            "static_headers",
+                            "google_id_token"
                           ],
-                          "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers)."
+                          "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only)."
                         },
                         {
                           "type": "null"
@@ -21001,6 +21223,7 @@
                     "personal",
                     "createdBy",
                     "args",
+                    "audience",
                     "authType",
                     "command",
                     "createdAt",
@@ -21167,14 +21390,22 @@
                         "const": "remote",
                         "description": "Connection type must remain remote; transport type cannot be changed by update."
                       },
+                      "audience": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048,
+                        "pattern": "^[A-Za-z0-9._~:/?=@-]+$",
+                        "description": "Audience of the Google ID token, usually the URL the MCP server or its gateway validates. Required for google_id_token."
+                      },
                       "authType": {
                         "type": "string",
                         "enum": [
                           "oauth",
                           "client_credentials",
-                          "static_headers"
+                          "static_headers",
+                          "google_id_token"
                         ],
-                        "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers)."
+                        "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only)."
                       },
                       "clientId": {
                         "description": "OAuth client ID when replacing authentication. Requires authType; required for client_credentials or pre_registered OAuth.",
@@ -21574,6 +21805,13 @@
                             }
                           ]
                         },
+                        "audience": {
+                          "description": "Google ID token audience for google_id_token connections.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "authType": {
                           "anyOf": [
                             {
@@ -21581,9 +21819,10 @@
                               "enum": [
                                 "oauth",
                                 "client_credentials",
-                                "static_headers"
+                                "static_headers",
+                                "google_id_token"
                               ],
-                              "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers)."
+                              "description": "Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only)."
                             },
                             {
                               "type": "null"
@@ -21645,6 +21884,7 @@
                         "personal",
                         "createdBy",
                         "args",
+                        "audience",
                         "authType",
                         "command",
                         "createdAt",
@@ -23616,6 +23856,522 @@
             "required": true
           }
         ]
+      }
+    },
+    "/v1/artifacts/{artifactId}/comments": {
+      "get": {
+        "operationId": "listArtifactComments",
+        "summary": "List file output comments",
+        "description": "List review comments on a file output readable through session access or a direct grant.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List file output comments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "authorName": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "resolvedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdAt",
+                          "authorName",
+                          "content",
+                          "quote",
+                          "resolvedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or missing required organization or user information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Artifact, session, or backing asset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Artifact operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifactId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "description": "Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Maximum number of items to return in one page. Use nextCursor from the response to fetch more items."
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createArtifactComment",
+        "summary": "Comment on a file output",
+        "description": "Leave review feedback, optionally quoting selected text, on a readable file output.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Comment on a file output",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "authorName": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "resolvedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "authorName",
+                    "content",
+                    "quote",
+                    "resolvedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or missing required organization or user information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Artifact, session, or backing asset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Artifact operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifactId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/artifacts/{artifactId}/comments/{commentId}": {
+      "patch": {
+        "operationId": "updateArtifactComment",
+        "summary": "Resolve or reopen a file output comment",
+        "description": "Mark a review comment on a readable file output resolved or open.",
+        "tags": [
+          "Artifacts"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resolve or reopen a file output comment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "authorName": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "resolvedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "authorName",
+                    "content",
+                    "quote",
+                    "resolvedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or missing required organization or user information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Artifact, session, or backing asset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Artifact operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artifactId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "commentId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resolved": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "resolved"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/v1/artifacts/{artifactId}/content": {
@@ -29919,6 +30675,9 @@
                         "showArchivedSessions": {
                           "type": "boolean"
                         },
+                        "nestSubSessions": {
+                          "type": "boolean"
+                        },
                         "showActivity": {
                           "type": "boolean"
                         },
@@ -29947,6 +30706,30 @@
                           "type": "array",
                           "items": {
                             "type": "string"
+                          }
+                        },
+                        "hiddenBots": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "railItems": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "sessionFilters": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
                           }
                         }
                       },
@@ -30509,6 +31292,9 @@
                         "showArchivedSessions": {
                           "type": "boolean"
                         },
+                        "nestSubSessions": {
+                          "type": "boolean"
+                        },
                         "showActivity": {
                           "type": "boolean"
                         },
@@ -30537,6 +31323,30 @@
                           "type": "array",
                           "items": {
                             "type": "string"
+                          }
+                        },
+                        "hiddenBots": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "railItems": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "sessionFilters": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
                           }
                         }
                       },
@@ -31124,6 +31934,9 @@
                       "showArchivedSessions": {
                         "type": "boolean"
                       },
+                      "nestSubSessions": {
+                        "type": "boolean"
+                      },
                       "showActivity": {
                         "type": "boolean"
                       },
@@ -31160,6 +31973,40 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 64
+                        }
+                      },
+                      "hiddenBots": {
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "railItems": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "sessionFilters": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        "additionalProperties": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 4096
+                          }
                         }
                       }
                     },

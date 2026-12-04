@@ -324,6 +324,25 @@
             },
             "delete": "delete /v1/artifacts/{artifactId}/sharing/{shareId}"
           }
+        },
+        "comments": {
+          "methods": {
+            "list": "get /v1/artifacts/{artifactId}/comments",
+            "create": {
+              "kind": "http",
+              "endpoint": "post /v1/artifacts/{artifactId}/comments",
+              "verb": "post",
+              "path": "/v1/artifacts/{artifactId}/comments",
+              "bodyParamName": "body"
+            },
+            "update": {
+              "kind": "http",
+              "endpoint": "patch /v1/artifacts/{artifactId}/comments/{commentId}",
+              "verb": "patch",
+              "path": "/v1/artifacts/{artifactId}/comments/{commentId}",
+              "bodyParamName": "body"
+            }
+          }
         }
       }
     },
