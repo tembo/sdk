@@ -139,12 +139,13 @@ test('artifact mappings cover output downloads, sharing, and comments', () => {
   });
   const { list, create, update } = artifacts.subresources.comments.methods;
   assert.equal(list, `get ${prefix}/comments`);
-  assert.deepEqual([create, update].map(({ kind, verb, path, bodyParamName }) => [
-    kind, verb, path, bodyParamName,
-  ]), [
-    ['http', 'post', `${prefix}/comments`, 'body'],
-    ['http', 'patch', `${prefix}/comments/{commentId}`, 'body'],
-  ]);
+  assert.deepEqual(
+    [create, update].map(({ kind, verb, path, bodyParamName }) => [kind, verb, path, bodyParamName]),
+    [
+      ['http', 'post', `${prefix}/comments`, 'body'],
+      ['http', 'patch', `${prefix}/comments/{commentId}`, 'body'],
+    ],
+  );
 });
 
 test('skills marketplace mappings cover catalog reads separately from organization skills', () => {
