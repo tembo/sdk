@@ -105,6 +105,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [List shares](#list-shares-3)
     - [Share](#share-3)
     - [Remove a share](#remove-a-share-3)
+  - [`Artifacts Comments`](#artifacts-comments)
+    - [List file output comments](#list-file-output-comments)
+    - [Comment on a file output](#comment-on-a-file-output)
+    - [Resolve or reopen a file output comment](#resolve-or-reopen-a-file-output-comment)
 - [`Messages`](#messages)
   - [List messages](#list-messages)
   - [Create a message](#create-a-message)
@@ -1129,7 +1133,7 @@ const mcpConnection = await client.mcpConnections.list({
 
 ### Create an MCP connection
 
-Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), or static headers and begin authorization when required; stdio commands are stored but never executed by this API.
+Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), static headers, or Google ID tokens (self-hosted) and begin authorization when required; stdio commands are stored but never executed by this API.
 
 | Direction | Type |
 | --- | --- |
@@ -1160,7 +1164,7 @@ const mcpConnection = await client.mcpConnections.retrieve('7c9e6679-7425-40de-9
 
 ### Update an MCP connection
 
-Update MCP configuration, including OAuth, Client Credentials (M2M), or static-header authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.
+Update MCP configuration, including OAuth, Client Credentials (M2M), static-header, or Google ID token authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.
 
 | Direction | Type |
 | --- | --- |
@@ -1500,6 +1504,54 @@ Stop sharing with one person, team or the organization. Requires Write on it.
 ```ts
 const share = await client.artifacts.shares.delete('shareId', {
   artifactId: 'artifactId',
+});
+```
+
+### `Artifacts Comments`
+
+#### List file output comments
+
+List review comments on a file output readable through session access or a direct grant.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`CommentListParams`](./src/resources/artifacts/comments.ts) |
+| Response | [`CommentListResponse`](./src/resources/artifacts/comments.ts) |
+
+```ts
+const comment = await client.artifacts.comments.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  limit: 50,
+});
+```
+
+#### Comment on a file output
+
+Leave review feedback, optionally quoting selected text, on a readable file output.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`CommentCreateParams`](./src/resources/artifacts/comments.ts) |
+| Response | [`CommentCreateResponse`](./src/resources/artifacts/comments.ts) |
+
+```ts
+const comment = await client.artifacts.comments.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  content: 'x',
+});
+```
+
+#### Resolve or reopen a file output comment
+
+Mark a review comment on a readable file output resolved or open.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`CommentUpdateParams`](./src/resources/artifacts/comments.ts) |
+| Response | [`CommentUpdateResponse`](./src/resources/artifacts/comments.ts) |
+
+```ts
+const comment = await client.artifacts.comments.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  artifactId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+  resolved: false,
 });
 ```
 

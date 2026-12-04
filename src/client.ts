@@ -610,6 +610,8 @@ export class Tembo {
     const { req, url, timeout, omittedHeaders } = await this.buildRequest(options, {
       retryCount: maxRetries - retriesRemaining,
     });
+    // A streamed body (a file stream) is drained by this attempt, so it is not retried.
+    if (isOneShotBody(req.body)) retriesRemaining = 0;
 
     await this.prepareRequest(req, { url, options });
     // Checked on the headers as they will be sent, so a credential `prepareRequest` added counts;
@@ -1077,6 +1079,13 @@ export class Tembo {
     const url = this.buildURL(path!, query as Record<string, unknown>, defaultBaseURL);
     if ('timeout' in options) validatePositiveInteger('timeout', options.timeout);
     options.timeout = options.timeout ?? this.timeout;
+    // A `Response` body (an `Uploadable`) is read into a `Blob` once, so every platform can upload it
+    // and a retry can send it again.
+    if (Shims.isFetchResponse(options.body)) {
+      const signal = requestCallSignal(this.fetchOptions, options);
+      const deadline = options.timeout;
+      inputOptions.body = options.body = await readResponseBody(options.body, deadline, signal);
+    }
     const { bodyHeaders, body } = this.buildBody({ options });
     // Headers read the caller's own options, not the copy defaulted above: `X-Scalar-Timeout`
     // reports an explicit per-request timeout, and the idempotency key written back here has to
@@ -1728,9 +1737,63 @@ const isRefusedRedirect = (error: unknown): boolean =>
   error !== null &&
   (error as { [REFUSED_REDIRECT]?: true })[REFUSED_REDIRECT] === true;
 
-/** Whether a request body can be read only once, so a redirect that repeats the request cannot resend it. */
+/**
+ * The abort signal a request is sent with, resolved the way `buildRequest` spreads it: a per-call
+ * `fetchOptions.signal` wins, then the call's `signal`, then the client-wide `fetchOptions.signal`.
+ */
+const requestCallSignal = (
+  clientFetchOptions: MergedRequestInit | undefined,
+  options: FinalRequestOptions,
+): FinalRequestOptions['signal'] => {
+  const perCall = options.fetchOptions as { signal?: FinalRequestOptions['signal'] } | undefined;
+  if (perCall && 'signal' in perCall) return perCall.signal;
+  if (options.signal) return options.signal;
+  return (clientFetchOptions as { signal?: FinalRequestOptions['signal'] } | undefined)?.signal;
+};
+
+/**
+ * Reads a `Response` request body into a `Blob` under the call's timeout and signal, so a source
+ * that stalls mid-body ends the call the way a stalled request would, rather than hanging before
+ * the request is even sent.
+ */
+const readResponseBody = <B>(
+  response: { blob(): Promise<B> },
+  timeoutMillis: number | undefined,
+  signal: FinalRequestOptions['signal'],
+): Promise<B> =>
+  new Promise((resolve, reject) => {
+    // A non-positive or missing timeout means no deadline, as it does for the request itself.
+    const timer =
+      typeof timeoutMillis === 'number' && timeoutMillis > 0 && Number.isFinite(timeoutMillis)
+        ? setTimeout(
+            () => settle(() => reject(markRefusedRedirect(new Errors.APIConnectionTimeoutError()))),
+            timeoutMillis,
+          )
+        : undefined;
+    const settle = (finish: () => void) => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', onAbort);
+      finish();
+    };
+    const onAbort = () => settle(() => reject(new Errors.APIUserAbortError()));
+    if (signal?.aborted) return onAbort();
+    signal?.addEventListener('abort', onAbort, { once: true });
+    response.blob().then(
+      (blob) => settle(() => resolve(blob)),
+      (error: unknown) => settle(() => reject(error)),
+    );
+  });
+
+/**
+ * Whether a request body can be read only once: a stream, or an iterator `buildBody` streams. The
+ * attempt that sends it drains it, so neither a redirect that repeats the request nor a retry can
+ * send it again.
+ */
 const isOneShotBody = (body: unknown): boolean =>
   !!(
     ((globalThis as any).ReadableStream && body instanceof (globalThis as any).ReadableStream) ||
-    (typeof body === 'object' && body !== null && Symbol.asyncIterator in body)
+    (typeof body === 'object' &&
+      body !== null &&
+      (Symbol.asyncIterator in body ||
+        (Symbol.iterator in body && 'next' in body && typeof body.next === 'function')))
   );

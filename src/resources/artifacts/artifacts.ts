@@ -15,9 +15,20 @@ import {
   type ShareCreateParams,
   type ShareDeleteParams,
 } from './shares';
+import * as CommentsAPI from './comments';
+import {
+  Comments,
+  type CommentListResponse,
+  type CommentCreateResponse,
+  type CommentUpdateResponse,
+  type CommentListParams,
+  type CommentCreateParams,
+  type CommentUpdateParams,
+} from './comments';
 
 export class Artifacts extends APIResource {
   shares: SharesAPI.Shares = new SharesAPI.Shares(this._client);
+  comments: CommentsAPI.Comments = new CommentsAPI.Comments(this._client);
 
   /**
    * List organization artifacts with optional session and type filters.
@@ -748,6 +759,7 @@ export interface ArtifactCreateDownloadResponse {
   ticket: string;
 }
 Artifacts.Shares = Shares;
+Artifacts.Comments = Comments;
 
 export declare namespace Artifacts {
   export {
@@ -772,5 +784,15 @@ export declare namespace Artifacts {
     type ShareListParams as ShareListParams,
     type ShareCreateParams as ShareCreateParams,
     type ShareDeleteParams as ShareDeleteParams,
+  };
+
+  export {
+    Comments as Comments,
+    type CommentListResponse as CommentListResponse,
+    type CommentCreateResponse as CommentCreateResponse,
+    type CommentUpdateResponse as CommentUpdateResponse,
+    type CommentListParams as CommentListParams,
+    type CommentCreateParams as CommentCreateParams,
+    type CommentUpdateParams as CommentUpdateParams,
   };
 }
