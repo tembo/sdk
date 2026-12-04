@@ -3,10 +3,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import Tembo, { AuthenticationError, BadRequestError } from '../dist/esm/index.js';
+import { validateCoverage } from '../scripts/schema-contract.mjs';
 
 const require = createRequire(import.meta.url);
 const schema = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
-const manifest = JSON.parse(readFileSync(new URL('../scalar-sdk.manifest.json', import.meta.url)));
 const config = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 const allowPendingScalarMappings = process.env.ALLOW_PENDING_SCALAR_MAPPINGS === 'true';
@@ -35,59 +35,28 @@ function mockClient(response = { data: [], nextCursor: null }, status = 200, opt
   return { client, requests };
 }
 
-test('manifest and configured methods satisfy the branch contract', () => {
-  const methods = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace']);
-  const expected = Object.entries(schema.paths)
-    .flatMap(([path, item]) =>
-      path.startsWith('/v1/')
-        ? Object.keys(item)
-            .filter((method) => methods.has(method))
-            .map((method) => `${method.toUpperCase()} ${path}`)
-        : [],
-    )
-    .sort();
-  assert.ok(expected.length > 0);
-  const generated = manifest.operations.map((operation) => `${operation.method} ${operation.path}`).sort();
-  const endpoints = [];
-  function collect(resources) {
-    for (const resource of Object.values(resources)) {
-      for (const method of Object.values(resource.methods ?? {})) {
-        const endpoint = typeof method === 'string' ? method : method.endpoint;
-        const [verb, ...path] = endpoint.split(' ');
-        endpoints.push(`${verb.toUpperCase()} ${path.join(' ')}`);
-      }
-      collect(resource.subresources ?? {});
-    }
-  }
-  collect(config.resources);
-  assert.equal(new Set(endpoints).size, endpoints.length, 'Scalar resource mappings must be unique');
-  if (allowPendingScalarMappings) {
-    // Scalar delivers generated code only after a build is promoted, so on scalar-next the
-    // manifest may lag the snapshot, but only by operations the pending mappings add or remove.
-    const configured = new Set(endpoints);
-    const lagging = new Set(generated);
-    for (const operation of expected.filter((operation) => !lagging.has(operation))) {
-      assert.ok(configured.has(operation), `Not generated and not mapped: ${operation}`);
-    }
-    for (const operation of generated.filter((operation) => !expected.includes(operation))) {
-      assert.ok(!configured.has(operation), `Removed from the schema but still mapped: ${operation}`);
-    }
-  } else {
-    assert.deepEqual(generated, expected);
-    assert.deepEqual(endpoints.sort(), expected);
-  }
+test('every public operation is mapped to a generated client method', {
+  skip: allowPendingScalarMappings,
+}, () => {
+  validateCoverage(schema, config);
   const { client } = mockClient();
-  // The TypeScript emitter upper-cases a `Url` word that the manifest keeps camel-cased
-  // (`retrieveAssetUrl` is emitted as `retrieveAssetURL`).
-  const emittedName = (name) => name.replace(/Url(?=[A-Z]|$)/g, 'URL');
-  for (const operation of manifest.operations) {
-    const resource = operation.publicResource.split('.').reduce((value, key) => value[key], client);
-    assert.equal(
-      typeof (resource[operation.publicOperation] ?? resource[emittedName(operation.publicOperation)]),
-      'function',
-      `${operation.publicResource}.${operation.publicOperation}`,
-    );
+  const camelCase = (name) => name.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
+
+  function checkResources(resources, parent, parentName) {
+    for (const [name, resource] of Object.entries(resources)) {
+      const property = camelCase(name);
+      const generated = parent?.[property];
+      const resourceName = parentName ? `${parentName}.${property}` : property;
+      for (const method of Object.keys(resource.methods ?? {})) {
+        // The TypeScript emitter capitalizes URL in generated method names.
+        const methodName = camelCase(method).replace(/Url(?=[A-Z]|$)/g, 'URL');
+        assert.equal(typeof generated?.[methodName], 'function', `${resourceName}.${methodName}`);
+      }
+      checkResources(resource.subresources ?? {}, generated, resourceName);
+    }
   }
+
+  checkResources(config.resources, client, '');
 });
 
 test('ESM and CommonJS entry points load with generated version metadata', async () => {
@@ -105,6 +74,17 @@ test('production default URL, bearer authentication and pagination query are ser
   assert.equal(requests[0].url, 'https://api.tembo.io/v1/models?limit=2');
   assert.equal(requests[0].headers.get('authorization'), 'Bearer test-key');
   assert.equal(requests[0].method, 'GET');
+});
+
+test('session listing serializes both Bot filter values and omits the unset filter', async () => {
+  const { client, requests } = mockClient();
+  await client.sessions.list({ startedByBot: true });
+  await client.sessions.list({ startedByBot: false });
+  await client.sessions.list();
+  assert.deepEqual(
+    requests.map(({ url }) => new URL(url).searchParams.get('startedByBot')),
+    ['true', 'false', null],
+  );
 });
 
 test('automation instructions and message richContent remain objects on the wire', async () => {
