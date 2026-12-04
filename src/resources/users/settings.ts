@@ -145,10 +145,14 @@ export namespace SettingRetrieveResponse {
     sessionSortBy?: 'manual' | 'createdAt' | 'updatedAt';
     sessionOrganization?: 'list' | 'project';
     showArchivedSessions?: boolean;
+    nestSubSessions?: boolean;
     showActivity?: boolean;
     width?: number;
     rightSidebar?: Record<string, AppSidebarPreferences.RightSidebar>;
     botOrder?: Array<string>;
+    hiddenBots?: Array<string>;
+    railItems?: Array<string>;
+    sessionFilters?: Record<string, Array<string>>;
   }
 
   export namespace AppSidebarPreferences {
@@ -421,6 +425,7 @@ export namespace SettingUpdateParams {
     sessionSortBy?: 'manual' | 'createdAt' | 'updatedAt';
     sessionOrganization?: 'list' | 'project';
     showArchivedSessions?: boolean;
+    nestSubSessions?: boolean;
     showActivity?: boolean;
     /**
      * @minimum 0
@@ -432,6 +437,15 @@ export namespace SettingUpdateParams {
      * @maxItems 500
      */
     botOrder?: Array<string>;
+    /**
+     * @maxItems 500
+     */
+    hiddenBots?: Array<string>;
+    /**
+     * @maxItems 50
+     */
+    railItems?: Array<string>;
+    sessionFilters?: Record<string, Array<string>>;
   }
 
   export namespace AppSidebarPreferences {
@@ -674,10 +688,14 @@ export namespace SettingUpdateResponse {
     sessionSortBy?: 'manual' | 'createdAt' | 'updatedAt';
     sessionOrganization?: 'list' | 'project';
     showArchivedSessions?: boolean;
+    nestSubSessions?: boolean;
     showActivity?: boolean;
     width?: number;
     rightSidebar?: Record<string, AppSidebarPreferences.RightSidebar>;
     botOrder?: Array<string>;
+    hiddenBots?: Array<string>;
+    railItems?: Array<string>;
+    sessionFilters?: Record<string, Array<string>>;
   }
 
   export namespace AppSidebarPreferences {

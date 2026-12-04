@@ -226,6 +226,7 @@ export namespace OrganizationRetrieveResponse {
     memberCount: number;
     currentMembership: OrganizationRetrieveResponseItem.CurrentMembership | null;
     access: OrganizationRetrieveResponseItem.Access;
+    capabilities: OrganizationRetrieveResponseItem.Capabilities;
   }
 
   export namespace OrganizationRetrieveResponseItem {
@@ -497,12 +498,25 @@ export namespace OrganizationRetrieveResponse {
       state: 'blocked' | 'trial' | 'paid';
       canExecute: boolean;
     }
+
+    export interface Capabilities {
+      features: Capabilities.Features;
+    }
+
+    export namespace Capabilities {
+      export interface Features {
+        goldenSnapshots: boolean;
+        teams: boolean;
+        customRoles: boolean;
+      }
+    }
   }
 
   export interface OrganizationRetrieveResponseItem2 {
     id: string;
     currentMembership: OrganizationRetrieveResponseItem2.CurrentMembership | null;
     access: OrganizationRetrieveResponseItem2.Access;
+    capabilities: OrganizationRetrieveResponseItem2.Capabilities;
   }
 
   export namespace OrganizationRetrieveResponseItem2 {
@@ -773,6 +787,18 @@ export namespace OrganizationRetrieveResponse {
     export interface Access {
       state: 'blocked' | 'trial' | 'paid';
       canExecute: boolean;
+    }
+
+    export interface Capabilities {
+      features: Capabilities.Features;
+    }
+
+    export namespace Capabilities {
+      export interface Features {
+        goldenSnapshots: boolean;
+        teams: boolean;
+        customRoles: boolean;
+      }
     }
   }
 }

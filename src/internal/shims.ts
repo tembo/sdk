@@ -56,6 +56,25 @@ export function ReadableStreamFrom<T>(iterable: Iterable<T> | AsyncIterable<T>):
 }
 
 /**
+ * Whether a request body is a `fetch` `Response`, one of the `Uploadable`s a raw upload accepts.
+ *
+ * Told apart by shape rather than `instanceof`, so a response from a `fetch` polyfill or another realm
+ * counts too. `status` is what keeps a `Request`, which has every other member, out. Stricter than
+ * `toFile`'s `isResponseLike` on purpose: that one only needs `url` and `blob()` to name and read a
+ * file, while this one decides what the client sends as the request body.
+ */
+export function isFetchResponse(value: unknown): value is { blob(): Promise<Blob> } {
+  if (value === null || typeof value !== 'object') return false;
+  const candidate = value as { blob?: unknown; bodyUsed?: unknown; status?: unknown };
+  return (
+    typeof candidate.blob === 'function' &&
+    typeof candidate.bodyUsed === 'boolean' &&
+    typeof candidate.status === 'number' &&
+    'body' in value
+  );
+}
+
+/**
  * Most browsers don't yet have async iterable support for ReadableStream,
  * and Node has a very different way of reading bytes from its "ReadableStream".
  *
