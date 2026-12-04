@@ -23,3 +23,12 @@ export type {
   ShareDeleteParams,
   ShareDeleteResponse,
 } from './shares';
+export { Comments } from './comments';
+export type {
+  CommentListParams,
+  CommentListResponse,
+  CommentCreateParams,
+  CommentCreateResponse,
+  CommentUpdateParams,
+  CommentUpdateResponse,
+} from './comments';

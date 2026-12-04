@@ -40,7 +40,7 @@ export class McpConnections extends APIResource {
   }
 
   /**
-   * Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), or static headers and begin authorization when required; stdio commands are stored but never executed by this API.
+   * Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), static headers, or Google ID tokens (self-hosted) and begin authorization when required; stdio commands are stored but never executed by this API.
    *
    * @param {McpConnectionCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -78,7 +78,7 @@ export class McpConnections extends APIResource {
   }
 
   /**
-   * Update MCP configuration, including OAuth, Client Credentials (M2M), or static-header authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.
+   * Update MCP configuration, including OAuth, Client Credentials (M2M), static-header, or Google ID token authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.
    *
    * @param {string} mcpConnectionID
    * @param {McpConnectionUpdateParams} body - The request body to send.
@@ -256,10 +256,48 @@ export declare namespace McpConnectionCreateParams {
      */
     personal?: boolean;
     /**
+     * Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.
+     * @maxItems 100
+     */
+    share?: Array<Variant0.Share | Variant0.Share2 | Variant0.Share3>;
+    /**
      * Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
      * @deprecated
      */
     visibility?: 'shared' | 'personal';
+  }
+
+  export namespace Variant0 {
+    export interface Share {
+      /**
+       * One active member.
+       */
+      type: 'user';
+      /**
+       * User ID of an active member.
+       * @minLength 1
+       */
+      id: string;
+    }
+
+    export interface Share2 {
+      /**
+       * Every member of a team.
+       */
+      type: 'team';
+      /**
+       * Team ID in this organization.
+       * @minLength 1
+       */
+      id: string;
+    }
+
+    export interface Share3 {
+      /**
+       * Everyone in the organization.
+       */
+      type: 'organization';
+    }
   }
 
   export interface Variant1 {
@@ -275,10 +313,17 @@ export declare namespace McpConnectionCreateParams {
      */
     serverUrl: string;
     /**
-     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+     * Audience of the Google ID token, usually the URL the MCP server or its gateway validates. Required for google_id_token.
+     * @minLength 1
+     * @maxLength 2048
+     * @pattern ^[A-Za-z0-9._~:/?=@-]+$
+     */
+    audience?: string;
+    /**
+     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
      * @default oauth
      */
-    authType?: 'oauth' | 'client_credentials' | 'static_headers';
+    authType?: 'oauth' | 'client_credentials' | 'static_headers' | 'google_id_token';
     /**
      * OAuth client ID. Required for client_credentials or pre_registered OAuth.
      * @minLength 1
@@ -322,10 +367,48 @@ export declare namespace McpConnectionCreateParams {
      */
     personal?: boolean;
     /**
+     * Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.
+     * @maxItems 100
+     */
+    share?: Array<Variant1.Share | Variant1.Share2 | Variant1.Share3>;
+    /**
      * Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
      * @deprecated
      */
     visibility?: 'shared' | 'personal';
+  }
+
+  export namespace Variant1 {
+    export interface Share {
+      /**
+       * One active member.
+       */
+      type: 'user';
+      /**
+       * User ID of an active member.
+       * @minLength 1
+       */
+      id: string;
+    }
+
+    export interface Share2 {
+      /**
+       * Every member of a team.
+       */
+      type: 'team';
+      /**
+       * Team ID in this organization.
+       * @minLength 1
+       */
+      id: string;
+    }
+
+    export interface Share3 {
+      /**
+       * Everyone in the organization.
+       */
+      type: 'organization';
+    }
   }
 }
 
@@ -363,9 +446,13 @@ export namespace McpConnectionCreateResponse {
      */
     args: Array<string> | null;
     /**
-     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+     * Google ID token audience for google_id_token connections.
      */
-    authType: 'oauth' | 'client_credentials' | 'static_headers' | null;
+    audience: string | null;
+    /**
+     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
+     */
+    authType: 'oauth' | 'client_credentials' | 'static_headers' | 'google_id_token' | null;
     command: string | null;
     /**
      * @format date-time
@@ -416,9 +503,13 @@ export interface McpConnectionRetrieveResponse {
    */
   args: Array<string> | null;
   /**
-   * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+   * Google ID token audience for google_id_token connections.
    */
-  authType: 'oauth' | 'client_credentials' | 'static_headers' | null;
+  audience: string | null;
+  /**
+   * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
+   */
+  authType: 'oauth' | 'client_credentials' | 'static_headers' | 'google_id_token' | null;
   command: string | null;
   /**
    * @format date-time
@@ -465,9 +556,16 @@ export declare namespace McpConnectionUpdateParams {
      */
     serverUrl?: string;
     /**
-     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+     * Audience of the Google ID token, usually the URL the MCP server or its gateway validates. Required for google_id_token.
+     * @minLength 1
+     * @maxLength 2048
+     * @pattern ^[A-Za-z0-9._~:/?=@-]+$
      */
-    authType?: 'oauth' | 'client_credentials' | 'static_headers';
+    audience?: string;
+    /**
+     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
+     */
+    authType?: 'oauth' | 'client_credentials' | 'static_headers' | 'google_id_token';
     /**
      * OAuth client ID when replacing authentication. Requires authType; required for client_credentials or pre_registered OAuth.
      * @minLength 1
@@ -550,9 +648,13 @@ export interface McpConnectionUpdateResponse {
    */
   args: Array<string> | null;
   /**
-   * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+   * Google ID token audience for google_id_token connections.
    */
-  authType: 'oauth' | 'client_credentials' | 'static_headers' | null;
+  audience: string | null;
+  /**
+   * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
+   */
+  authType: 'oauth' | 'client_credentials' | 'static_headers' | 'google_id_token' | null;
   command: string | null;
   /**
    * @format date-time
@@ -620,9 +722,13 @@ export namespace McpConnectionAuthorizeResponse {
      */
     args: Array<string> | null;
     /**
-     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+     * Google ID token audience for google_id_token connections.
      */
-    authType: 'oauth' | 'client_credentials' | 'static_headers' | null;
+    audience: string | null;
+    /**
+     * Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
+     */
+    authType: 'oauth' | 'client_credentials' | 'static_headers' | 'google_id_token' | null;
     command: string | null;
     /**
      * @format date-time

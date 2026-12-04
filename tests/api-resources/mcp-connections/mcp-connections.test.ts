@@ -56,6 +56,12 @@ describe.concurrent('resource mcpConnections', () => {
         env: {},
         type: 'stdio',
         personal: false,
+        share: [
+          {
+            type: 'user',
+            id: 'x',
+          },
+        ],
         visibility: 'shared',
       });
     },
@@ -87,6 +93,7 @@ describe.concurrent('resource mcpConnections', () => {
         name: 'x',
         serverUrl: 'https://example.com',
         type: 'remote',
+        audience: 'x',
         authType: 'oauth',
         clientId: 'x',
         clientSecret: 'x',
