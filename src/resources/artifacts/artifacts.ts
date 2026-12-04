@@ -344,11 +344,11 @@ export interface ArtifactCreateParams {
    * Artifact content or a reference to an uploaded asset. The type field selects the required fields.
    */
   output:
-    | ArtifactCreateParams.Output
-    | ArtifactCreateParams.Output2
-    | ArtifactCreateParams.Output3
-    | ArtifactCreateParams.Output4
-    | ArtifactCreateParams.Output5;
+    | ArtifactCreateParams.UnionMember0
+    | ArtifactCreateParams.UnionMember1
+    | ArtifactCreateParams.UnionMember2
+    | ArtifactCreateParams.UnionMember3
+    | ArtifactCreateParams.UnionMember4;
   /**
    * Session to attach the artifact to.
    * @format uuid
@@ -392,7 +392,7 @@ export interface ArtifactCreateParams {
 }
 
 export namespace ArtifactCreateParams {
-  export interface Output {
+  export interface UnionMember0 {
     type: 'html';
     /**
      * Complete self-contained HTML document. Inline CSS and JavaScript are allowed. Do not depend on external network assets. Must be at most 5242880 bytes after UTF-8 encoding.
@@ -407,7 +407,7 @@ export namespace ArtifactCreateParams {
     fileName?: string;
   }
 
-  export interface Output2 {
+  export interface UnionMember1 {
     type: 'markdown';
     /**
      * Markdown content for a readable report, checklist, walkthrough, or notes artifact. Must be at most 5242880 bytes after UTF-8 encoding.
@@ -422,7 +422,7 @@ export namespace ArtifactCreateParams {
     fileName?: string;
   }
 
-  export interface Output3 {
+  export interface UnionMember2 {
     type: 'json';
     /**
      * JSON text for structured data, diagnostics, or machine-readable findings. Send the JSON as a string, not as an object. Must be at most 5242880 bytes after UTF-8 encoding.
@@ -437,7 +437,7 @@ export namespace ArtifactCreateParams {
     fileName?: string;
   }
 
-  export interface Output4 {
+  export interface UnionMember3 {
     type: 'csv';
     /**
      * CSV content for audits, tables, inventories, reports, and spreadsheet-friendly exports. Must be at most 5242880 bytes after UTF-8 encoding.
@@ -452,7 +452,7 @@ export namespace ArtifactCreateParams {
     fileName?: string;
   }
 
-  export interface Output5 {
+  export interface UnionMember4 {
     type: 'asset';
     /**
      * ID of an existing uploaded Tembo asset.

@@ -415,6 +415,10 @@ export interface SessionListParams {
    */
   botId?: string;
   /**
+   * Filter by whether a Bot started the session.
+   */
+  startedByBot?: boolean;
+  /**
    * Filter by creator IDs, supplied as a comma-separated list.
    */
   createdBy?: Array<string>;
@@ -834,7 +838,7 @@ export interface SessionCreateParams {
    * @maxItems 100
    */
   sharedWith?: Array<
-    SessionCreateParams.SharedWith | SessionCreateParams.SharedWith2 | SessionCreateParams.SharedWith3
+    SessionCreateParams.UnionMember0 | SessionCreateParams.UnionMember1 | SessionCreateParams.UnionMember2
   >;
   /**
    * Also share the new session with this team, in the same transaction that creates it.
@@ -876,7 +880,7 @@ export namespace SessionCreateParams {
     }
   }
 
-  export interface SharedWith {
+  export interface UnionMember0 {
     /**
      * One active member.
      */
@@ -888,7 +892,7 @@ export namespace SessionCreateParams {
     id: string;
   }
 
-  export interface SharedWith2 {
+  export interface UnionMember1 {
     /**
      * Every member of a team.
      */
@@ -900,7 +904,7 @@ export namespace SessionCreateParams {
     id: string;
   }
 
-  export interface SharedWith3 {
+  export interface UnionMember2 {
     /**
      * Everyone in the organization.
      */

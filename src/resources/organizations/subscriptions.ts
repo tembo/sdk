@@ -493,18 +493,18 @@ export namespace SubscriptionRetrieveResponse {
     export namespace Account {
       export interface Usage {
         rateLimits: Array<
-          | Usage.RateLimit
-          | Usage.RateLimit2
-          | Usage.RateLimit3
-          | Usage.RateLimit4
-          | Usage.RateLimit5
-          | Usage.RateLimit6
+          | Usage.UnionMember0
+          | Usage.UnionMember1
+          | Usage.UnionMember2
+          | Usage.UnionMember3
+          | Usage.UnionMember4
+          | Usage.UnionMember5
         >;
         rateLimitResetCredits: Usage.RateLimitResetCredits | null;
       }
 
       export namespace Usage {
-        export interface RateLimit {
+        export interface UnionMember0 {
           key: 'five_hour';
           label: '5-hour limit';
           detail: null;
@@ -519,7 +519,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit2 {
+        export interface UnionMember1 {
           key: 'seven_day';
           label: 'Weekly limit';
           detail: null;
@@ -534,7 +534,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit3 {
+        export interface UnionMember2 {
           key: 'seven_day_oauth_apps';
           label: 'Weekly limit · OAuth apps';
           detail: null;
@@ -549,7 +549,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit4 {
+        export interface UnionMember3 {
           key: 'seven_day_opus';
           label: 'Weekly limit · Opus';
           detail: null;
@@ -564,7 +564,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit5 {
+        export interface UnionMember4 {
           key: 'seven_day_sonnet';
           label: 'Weekly limit · Sonnet';
           detail: null;
@@ -579,7 +579,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit6 {
+        export interface UnionMember5 {
           key: 'seven_day_cowork';
           label: 'Weekly limit · Cowork';
           detail: null;
@@ -612,18 +612,18 @@ export namespace SubscriptionRetrieveResponse {
 
     export interface Usage {
       rateLimits: Array<
-        | Usage.RateLimit
-        | Usage.RateLimit2
-        | Usage.RateLimit3
-        | Usage.RateLimit4
-        | Usage.RateLimit5
-        | Usage.RateLimit6
+        | Usage.UnionMember0
+        | Usage.UnionMember1
+        | Usage.UnionMember2
+        | Usage.UnionMember3
+        | Usage.UnionMember4
+        | Usage.UnionMember5
       >;
       rateLimitResetCredits: Usage.RateLimitResetCredits | null;
     }
 
     export namespace Usage {
-      export interface RateLimit {
+      export interface UnionMember0 {
         key: 'five_hour';
         label: '5-hour limit';
         detail: null;
@@ -638,7 +638,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit2 {
+      export interface UnionMember1 {
         key: 'seven_day';
         label: 'Weekly limit';
         detail: null;
@@ -653,7 +653,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit3 {
+      export interface UnionMember2 {
         key: 'seven_day_oauth_apps';
         label: 'Weekly limit · OAuth apps';
         detail: null;
@@ -668,7 +668,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit4 {
+      export interface UnionMember3 {
         key: 'seven_day_opus';
         label: 'Weekly limit · Opus';
         detail: null;
@@ -683,7 +683,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit5 {
+      export interface UnionMember4 {
         key: 'seven_day_sonnet';
         label: 'Weekly limit · Sonnet';
         detail: null;
@@ -698,7 +698,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit6 {
+      export interface UnionMember5 {
         key: 'seven_day_cowork';
         label: 'Weekly limit · Cowork';
         detail: null;
@@ -754,11 +754,11 @@ export namespace SubscriptionRetrieveResponse {
 
     export namespace Account {
       export interface Usage {
-        rateLimits: Array<Usage.RateLimit | Usage.RateLimit2 | Usage.RateLimit3>;
+        rateLimits: Array<Usage.UnionMember0 | Usage.UnionMember1 | Usage.UnionMember2>;
       }
 
       export namespace Usage {
-        export interface RateLimit {
+        export interface UnionMember0 {
           key: 'weekly';
           label: 'Weekly limit';
           detail: string | null;
@@ -773,7 +773,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit2 {
+        export interface UnionMember1 {
           key: 'monthly';
           label: 'Monthly limit';
           detail: string | null;
@@ -788,7 +788,7 @@ export namespace SubscriptionRetrieveResponse {
           resetsAt: number | null;
         }
 
-        export interface RateLimit3 {
+        export interface UnionMember2 {
           key: 'credits';
           label: 'Credit usage';
           detail: string | null;
@@ -812,11 +812,11 @@ export namespace SubscriptionRetrieveResponse {
     }
 
     export interface Usage {
-      rateLimits: Array<Usage.RateLimit | Usage.RateLimit2 | Usage.RateLimit3>;
+      rateLimits: Array<Usage.UnionMember0 | Usage.UnionMember1 | Usage.UnionMember2>;
     }
 
     export namespace Usage {
-      export interface RateLimit {
+      export interface UnionMember0 {
         key: 'weekly';
         label: 'Weekly limit';
         detail: string | null;
@@ -831,7 +831,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit2 {
+      export interface UnionMember1 {
         key: 'monthly';
         label: 'Monthly limit';
         detail: string | null;
@@ -846,7 +846,7 @@ export namespace SubscriptionRetrieveResponse {
         resetsAt: number | null;
       }
 
-      export interface RateLimit3 {
+      export interface UnionMember2 {
         key: 'credits';
         label: 'Credit usage';
         detail: string | null;

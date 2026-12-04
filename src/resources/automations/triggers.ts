@@ -243,11 +243,11 @@ export namespace TriggerListResponse {
       | TemplatesAPI.SentryIssueCreatedFilters
       | TemplatesAPI.SlackMessageReactionAddedFilters
       | TemplatesAPI.SlackMessageSentInChannelFilters
-      | Item.Filters
-      | Item.Filters2
-      | Item.Filters3
-      | Item.Filters4
-      | Item.Filters5
+      | Item.UnionMember45
+      | Item.UnionMember46
+      | Item.UnionMember47
+      | Item.UnionMember48
+      | Item.UnionMember49
       | TemplatesAPI.EmptyTriggerFilters;
   }
 
@@ -529,7 +529,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface Filters {
+    export interface UnionMember45 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -541,7 +541,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface Filters2 {
+    export interface UnionMember46 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -557,7 +557,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface Filters3 {
+    export interface UnionMember47 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -573,7 +573,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface Filters4 {
+    export interface UnionMember48 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -593,7 +593,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface Filters5 {
+    export interface UnionMember49 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -727,11 +727,11 @@ export interface TriggerCreateResponse {
     | TemplatesAPI.SentryIssueCreatedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerCreateResponse.Filters
-    | TriggerCreateResponse.Filters2
-    | TriggerCreateResponse.Filters3
-    | TriggerCreateResponse.Filters4
-    | TriggerCreateResponse.Filters5
+    | TriggerCreateResponse.UnionMember45
+    | TriggerCreateResponse.UnionMember46
+    | TriggerCreateResponse.UnionMember47
+    | TriggerCreateResponse.UnionMember48
+    | TriggerCreateResponse.UnionMember49
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1006,7 +1006,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters {
+  export interface UnionMember45 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1018,7 +1018,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters2 {
+  export interface UnionMember46 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1034,7 +1034,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters3 {
+  export interface UnionMember47 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1050,7 +1050,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters4 {
+  export interface UnionMember48 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1070,7 +1070,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters5 {
+  export interface UnionMember49 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1186,11 +1186,11 @@ export interface TriggerRetrieveResponse {
     | TemplatesAPI.SentryIssueCreatedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerRetrieveResponse.Filters
-    | TriggerRetrieveResponse.Filters2
-    | TriggerRetrieveResponse.Filters3
-    | TriggerRetrieveResponse.Filters4
-    | TriggerRetrieveResponse.Filters5
+    | TriggerRetrieveResponse.UnionMember45
+    | TriggerRetrieveResponse.UnionMember46
+    | TriggerRetrieveResponse.UnionMember47
+    | TriggerRetrieveResponse.UnionMember48
+    | TriggerRetrieveResponse.UnionMember49
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1465,7 +1465,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters {
+  export interface UnionMember45 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1477,7 +1477,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters2 {
+  export interface UnionMember46 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1493,7 +1493,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters3 {
+  export interface UnionMember47 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1509,7 +1509,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters4 {
+  export interface UnionMember48 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1529,7 +1529,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters5 {
+  export interface UnionMember49 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1662,11 +1662,11 @@ export interface TriggerUpdateResponse {
     | TemplatesAPI.SentryIssueCreatedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerUpdateResponse.Filters
-    | TriggerUpdateResponse.Filters2
-    | TriggerUpdateResponse.Filters3
-    | TriggerUpdateResponse.Filters4
-    | TriggerUpdateResponse.Filters5
+    | TriggerUpdateResponse.UnionMember45
+    | TriggerUpdateResponse.UnionMember46
+    | TriggerUpdateResponse.UnionMember47
+    | TriggerUpdateResponse.UnionMember48
+    | TriggerUpdateResponse.UnionMember49
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1941,7 +1941,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters {
+  export interface UnionMember45 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1953,7 +1953,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters2 {
+  export interface UnionMember46 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1969,7 +1969,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters3 {
+  export interface UnionMember47 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1985,7 +1985,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters4 {
+  export interface UnionMember48 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2005,7 +2005,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface Filters5 {
+  export interface UnionMember49 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */

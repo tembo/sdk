@@ -58,7 +58,7 @@ export namespace RuntimeListResponse {
     requiresApiKey: boolean;
     hasApiKey: boolean;
     runCapabilities: Item.RunCapabilities;
-    availability: Item.Availability | Item.Availability2;
+    availability: Item.UnionMember0 | Item.UnionMember1;
     compatibleModels: Array<Item.CompatibleModel>;
   }
 
@@ -73,11 +73,11 @@ export namespace RuntimeListResponse {
       ultracodeModels: Array<string>;
     }
 
-    export interface Availability {
+    export interface UnionMember0 {
       status: 'available';
     }
 
-    export interface Availability2 {
+    export interface UnionMember1 {
       status: 'unavailable';
       code: 'plan_required' | 'missing_credentials';
       reason: string;
@@ -98,15 +98,15 @@ export namespace RuntimeListResponse {
       isDefault: boolean;
       isPlatformDefault: boolean;
       reasoningLevels: Array<string>;
-      availability: CompatibleModel.Availability | CompatibleModel.Availability2;
+      availability: CompatibleModel.UnionMember0 | CompatibleModel.UnionMember1;
     }
 
     export namespace CompatibleModel {
-      export interface Availability {
+      export interface UnionMember0 {
         status: 'available';
       }
 
-      export interface Availability2 {
+      export interface UnionMember1 {
         status: 'unavailable';
         code:
           | 'model_disabled'

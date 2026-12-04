@@ -139,11 +139,11 @@ export interface ShareCreateParams {
   /**
    * Body param
    */
-  body: ShareCreateParams.Body | ShareCreateParams.Body2 | ShareCreateParams.Body3;
+  body: ShareCreateParams.UnionMember0 | ShareCreateParams.UnionMember1 | ShareCreateParams.UnionMember2;
 }
 
 export namespace ShareCreateParams {
-  export interface Body {
+  export interface UnionMember0 {
     /**
      * One active member.
      */
@@ -155,7 +155,7 @@ export namespace ShareCreateParams {
     id: string;
   }
 
-  export interface Body2 {
+  export interface UnionMember1 {
     /**
      * Every member of a team.
      */
@@ -167,7 +167,7 @@ export namespace ShareCreateParams {
     id: string;
   }
 
-  export interface Body3 {
+  export interface UnionMember2 {
     /**
      * Everyone in the organization.
      */
