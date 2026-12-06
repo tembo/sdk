@@ -284,6 +284,12 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 - [`Live`](#live)
   - [Authorize a live connection](#authorize-a-live-connection)
   - [Live resource subscriptions](#live-resource-subscriptions)
+- [`Budgets`](#budgets)
+  - [List budgets](#list-budgets)
+  - [Create a budget](#create-a-budget)
+  - [Read a budget with current usage](#read-a-budget-with-current-usage)
+  - [Update a budget](#update-a-budget)
+  - [Delete a budget](#delete-a-budget)
 
 ## Setup
 
@@ -1073,7 +1079,7 @@ const setting = await client.organizations.settings.retrieve('organizationId');
 
 #### Update organization settings
 
-Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.
+Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.
 
 | Direction | Type |
 | --- | --- |
@@ -3592,4 +3598,75 @@ try {
 } finally {
   connection.close();
 }
+```
+
+## `Budgets`
+
+### List budgets
+
+List budgets. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetListResponse`](./src/resources/budgets.ts) |
+
+```ts
+const budget = await client.budgets.list();
+```
+
+### Create a budget
+
+Create a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BudgetCreateParams`](./src/resources/budgets.ts) |
+| Response | [`BudgetCreateResponse`](./src/resources/budgets.ts) |
+
+```ts
+const budget = await client.budgets.create({
+  target: {
+    scope: 'workspace',
+  },
+  amount: 0,
+});
+```
+
+### Read a budget with current usage
+
+Read a budget with current usage. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetRetrieveResponse`](./src/resources/budgets.ts) |
+
+```ts
+const budget = await client.budgets.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### Update a budget
+
+Update a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BudgetUpdateParams`](./src/resources/budgets.ts) |
+| Response | [`BudgetUpdateResponse`](./src/resources/budgets.ts) |
+
+```ts
+const budget = await client.budgets.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  amount: 0,
+});
+```
+
+### Delete a budget
+
+Delete a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetDeleteResponse`](./src/resources/budgets.ts) |
+
+```ts
+const budget = await client.budgets.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 ```

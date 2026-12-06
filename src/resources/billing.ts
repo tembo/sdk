@@ -352,7 +352,32 @@ export namespace BillingListUsageResponse {
      * @minimum 0
      */
     totalCredits: number;
+    /**
+     * Inference paid directly to the workspace's own provider (BYOK, AWS Bedrock, Vertex AI or OpenRouter) at list price. Not billed by Tembo and not included in totalCredits.
+     * @minimum 0
+     */
+    providerInferenceCredits: number;
+    /**
+     * Subscription accounts that served inference in this session. Subscriptions are not billed per token, so usage is reported as tokens rather than cost.
+     * @maxItems 100
+     */
+    subscriptionInference: Array<UnionMember0.SubscriptionInference>;
     type: 'session';
+  }
+
+  export namespace UnionMember0 {
+    export interface SubscriptionInference {
+      subscription: 'chatgpt' | 'claude' | 'supergrok';
+      /**
+       * Email of the subscription account, when the provider shares it.
+       */
+      account: string | null;
+      /**
+       * @maximum 9007199254740991
+       * @exclusiveMinimum 0
+       */
+      tokens: number;
+    }
   }
 
   export interface UnionMember1 {

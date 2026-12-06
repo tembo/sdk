@@ -130,7 +130,7 @@ export namespace RoleListResponse {
     color: string;
     isDefault: boolean;
     /**
-     * @maxItems 258
+     * @maxItems 260
      */
     permissions: Array<
       | 'organization:audit_log:read'
@@ -167,6 +167,8 @@ export namespace RoleListResponse {
       | 'organization:logo:write'
       | 'organization:slack_connect:read'
       | 'organization:slack_connect:write'
+      | 'budget:read'
+      | 'budget:write'
       | 'billing:read'
       | 'billing:write'
       | 'billing:trial:read'
@@ -408,7 +410,7 @@ export interface RoleCreateParams {
    */
   name: string;
   /**
-   * @maxItems 258
+   * @maxItems 260
    */
   permissions: Array<
     | 'organization:audit_log:read'
@@ -445,6 +447,8 @@ export interface RoleCreateParams {
     | 'organization:logo:write'
     | 'organization:slack_connect:read'
     | 'organization:slack_connect:write'
+    | 'budget:read'
+    | 'budget:write'
     | 'billing:read'
     | 'billing:write'
     | 'billing:trial:read'
@@ -714,7 +718,7 @@ export interface RoleRetrieveResponse {
   color: string;
   isDefault: boolean;
   /**
-   * @maxItems 258
+   * @maxItems 260
    */
   permissions: Array<
     | 'organization:audit_log:read'
@@ -751,6 +755,8 @@ export interface RoleRetrieveResponse {
     | 'organization:logo:write'
     | 'organization:slack_connect:read'
     | 'organization:slack_connect:write'
+    | 'budget:read'
+    | 'budget:write'
     | 'billing:read'
     | 'billing:write'
     | 'billing:trial:read'
@@ -1029,7 +1035,7 @@ export interface RoleUpdateParams {
   color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
   /**
    * Body param
-   * @maxItems 258
+   * @maxItems 260
    */
   permissions?: Array<
     | 'organization:audit_log:read'
@@ -1066,6 +1072,8 @@ export interface RoleUpdateParams {
     | 'organization:logo:write'
     | 'organization:slack_connect:read'
     | 'organization:slack_connect:write'
+    | 'budget:read'
+    | 'budget:write'
     | 'billing:read'
     | 'billing:write'
     | 'billing:trial:read'

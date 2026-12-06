@@ -486,6 +486,10 @@ export interface SessionListParams {
    */
   parentSessionId?: string;
   /**
+   * Filter sessions created by any of these sessions, supplied as a comma-separated list.
+   */
+  parentSessionIds?: Array<string>;
+  /**
    * Filter by participant IDs, supplied as a comma-separated list.
    */
   participant?: Array<string>;

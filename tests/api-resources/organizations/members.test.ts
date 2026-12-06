@@ -27,6 +27,7 @@ describe.concurrent('resource members', () => {
         limit: 50,
         search: 'search',
         status: 'active',
+        userIds: ['userId'],
       });
     },
   );
