@@ -267,6 +267,8 @@ export namespace OrganizationRetrieveResponse {
         | 'organization:logo:write'
         | 'organization:slack_connect:read'
         | 'organization:slack_connect:write'
+        | 'budget:read'
+        | 'budget:write'
         | 'billing:read'
         | 'billing:write'
         | 'billing:trial:read'
@@ -508,6 +510,7 @@ export namespace OrganizationRetrieveResponse {
         goldenSnapshots: boolean;
         teams: boolean;
         customRoles: boolean;
+        budgets: boolean;
       }
     }
   }
@@ -557,6 +560,8 @@ export namespace OrganizationRetrieveResponse {
         | 'organization:logo:write'
         | 'organization:slack_connect:read'
         | 'organization:slack_connect:write'
+        | 'budget:read'
+        | 'budget:write'
         | 'billing:read'
         | 'billing:write'
         | 'billing:trial:read'
@@ -798,6 +803,7 @@ export namespace OrganizationRetrieveResponse {
         goldenSnapshots: boolean;
         teams: boolean;
         customRoles: boolean;
+        budgets: boolean;
       }
     }
   }

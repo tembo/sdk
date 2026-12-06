@@ -23,7 +23,7 @@ export class Settings extends APIResource {
   }
 
   /**
-   * Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.
+   * Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.
    *
    * @param {string} organizationID
    * @param {SettingUpdateParams} body - The request body to send.
@@ -126,7 +126,7 @@ export namespace SettingRetrieveResponse {
      */
     draftPrs?: boolean;
     /**
-     * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+     * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced. Writes replace the whole policy, require `mode`, and should send the `revision` they were based on.
      */
     egressPolicy?: Settings.EgressPolicy;
     /**
@@ -245,6 +245,16 @@ export namespace SettingRetrieveResponse {
        * @maxItems 200
        */
       rules: Array<EgressPolicy.Rule>;
+      /**
+       * Increments on every write. Send it back as `revision` to detect concurrent changes.
+       * @minimum 0
+       * @maximum 9007199254740991
+       */
+      revision: number;
+      /**
+       * Stored entries that no longer pass validation and are ignored. Saving the policy removes them.
+       */
+      droppedEntries: Array<EgressPolicy.DroppedEntry>;
     }
 
     export namespace EgressPolicy {
@@ -260,6 +270,12 @@ export namespace SettingRetrieveResponse {
          * @maxItems 32
          */
         ports?: Array<number>;
+      }
+
+      export interface DroppedEntry {
+        kind: 'rule' | 'preset' | 'setting';
+        value: string;
+        reason: string;
       }
     }
   }
@@ -340,9 +356,6 @@ export interface SettingUpdateParams {
    * Create agent pull requests as drafts by default.
    */
   draftPrs?: boolean;
-  /**
-   * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
-   */
   egressPolicy?: SettingUpdateParams.EgressPolicy;
   /**
    * Enable handling of CodeRabbit bot feedback.
@@ -469,10 +482,9 @@ export interface SettingUpdateParams {
 export namespace SettingUpdateParams {
   export interface EgressPolicy {
     /**
-     * `restricted` denies outbound traffic not allowed below.
-     * @default unrestricted
+     * Required. `restricted` denies outbound traffic not allowed below; `unrestricted` allows everything.
      */
-    mode?: 'unrestricted' | 'restricted';
+    mode: 'unrestricted' | 'restricted';
     /**
      * Built-in host lists to allow.
      * @default []
@@ -491,6 +503,12 @@ export namespace SettingUpdateParams {
      * @maxItems 200
      */
     rules?: Array<EgressPolicy.Rule>;
+    /**
+     * The policy revision this change is based on, from a previous read. If the stored policy has changed since, the write fails with 409.
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+    revision?: number;
   }
 
   export namespace EgressPolicy {
@@ -562,7 +580,7 @@ export namespace SettingUpdateResponse {
      */
     draftPrs?: boolean;
     /**
-     * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+     * Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced. Writes replace the whole policy, require `mode`, and should send the `revision` they were based on.
      */
     egressPolicy?: Settings.EgressPolicy;
     /**
@@ -681,6 +699,16 @@ export namespace SettingUpdateResponse {
        * @maxItems 200
        */
       rules: Array<EgressPolicy.Rule>;
+      /**
+       * Increments on every write. Send it back as `revision` to detect concurrent changes.
+       * @minimum 0
+       * @maximum 9007199254740991
+       */
+      revision: number;
+      /**
+       * Stored entries that no longer pass validation and are ignored. Saving the policy removes them.
+       */
+      droppedEntries: Array<EgressPolicy.DroppedEntry>;
     }
 
     export namespace EgressPolicy {
@@ -696,6 +724,12 @@ export namespace SettingUpdateResponse {
          * @maxItems 32
          */
         ports?: Array<number>;
+      }
+
+      export interface DroppedEntry {
+        kind: 'rule' | 'preset' | 'setting';
+        value: string;
+        reason: string;
       }
     }
   }

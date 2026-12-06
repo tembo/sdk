@@ -158,6 +158,10 @@ export interface MemberListParams {
    * @default active
    */
   status?: 'active' | 'pending';
+  /**
+   * Only the active members with these user IDs, supplied as a comma-separated list of up to 100.
+   */
+  userIds?: Array<string>;
 }
 
 export interface MemberListResponse {

@@ -23,6 +23,7 @@ export {
   Billing,
   Folders,
   Live,
+  Budgets,
 } from './resources/index';
 export type {
   APIKeyListParams,
@@ -209,4 +210,11 @@ export type {
   FolderDeleteResponse,
   LiveAuthorizeResponse,
   LiveConnectParams,
+  BudgetListResponse,
+  BudgetCreateParams,
+  BudgetCreateResponse,
+  BudgetRetrieveResponse,
+  BudgetUpdateParams,
+  BudgetUpdateResponse,
+  BudgetDeleteResponse,
 } from './resources/index';

@@ -266,6 +266,16 @@ import {
   type FolderUpdateParams,
 } from './resources/folders';
 import { Live, type LiveAuthorizeResponse, type LiveConnectParams } from './resources/live/live';
+import {
+  Budgets,
+  type BudgetListResponse,
+  type BudgetCreateResponse,
+  type BudgetRetrieveResponse,
+  type BudgetUpdateResponse,
+  type BudgetDeleteResponse,
+  type BudgetCreateParams,
+  type BudgetUpdateParams,
+} from './resources/budgets';
 
 export type AuthTokenProvider = () => string | Promise<string>;
 
@@ -1335,6 +1345,7 @@ export class Tembo {
   billing: Billing = new Billing(this);
   folders: Folders = new Folders(this);
   live: Live = new Live(this);
+  budgets: Budgets = new Budgets(this);
 }
 
 Tembo.APIKeys = APIKeys;
@@ -1359,6 +1370,7 @@ Tembo.Integrations = Integrations;
 Tembo.Billing = Billing;
 Tembo.Folders = Folders;
 Tembo.Live = Live;
+Tembo.Budgets = Budgets;
 
 export declare namespace Tembo {
   export type RequestOptions = Opts.RequestOptions;
@@ -1632,6 +1644,17 @@ export declare namespace Tembo {
     Live as Live,
     type LiveAuthorizeResponse as LiveAuthorizeResponse,
     type LiveConnectParams as LiveConnectParams,
+  };
+
+  export {
+    Budgets as Budgets,
+    type BudgetListResponse as BudgetListResponse,
+    type BudgetCreateResponse as BudgetCreateResponse,
+    type BudgetRetrieveResponse as BudgetRetrieveResponse,
+    type BudgetUpdateResponse as BudgetUpdateResponse,
+    type BudgetDeleteResponse as BudgetDeleteResponse,
+    type BudgetCreateParams as BudgetCreateParams,
+    type BudgetUpdateParams as BudgetUpdateParams,
   };
 }
 
