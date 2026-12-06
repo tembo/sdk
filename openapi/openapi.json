@@ -8186,6 +8186,8 @@
                                       "organization:logo:write",
                                       "organization:slack_connect:read",
                                       "organization:slack_connect:write",
+                                      "budget:read",
+                                      "budget:write",
                                       "billing:read",
                                       "billing:write",
                                       "billing:trial:read",
@@ -8460,12 +8462,16 @@
                                 },
                                 "customRoles": {
                                   "type": "boolean"
+                                },
+                                "budgets": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
                                 "goldenSnapshots",
                                 "teams",
-                                "customRoles"
+                                "customRoles",
+                                "budgets"
                               ],
                               "additionalProperties": false
                             }
@@ -8543,6 +8549,8 @@
                                       "organization:logo:write",
                                       "organization:slack_connect:read",
                                       "organization:slack_connect:write",
+                                      "budget:read",
+                                      "budget:write",
                                       "billing:read",
                                       "billing:write",
                                       "billing:trial:read",
@@ -8817,12 +8825,16 @@
                                 },
                                 "customRoles": {
                                   "type": "boolean"
+                                },
+                                "budgets": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
                                 "goldenSnapshots",
                                 "teams",
-                                "customRoles"
+                                "customRoles",
+                                "budgets"
                               ],
                               "additionalProperties": false
                             }
@@ -9774,6 +9786,19 @@
               ]
             },
             "description": "List active members or pending invitations."
+          },
+          {
+            "in": "query",
+            "name": "userIds",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            "description": "Only the active members with these user IDs, supplied as a comma-separated list of up to 100."
           }
         ]
       },
@@ -12873,16 +12898,55 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "revision": {
+                              "default": 0,
+                              "description": "Increments on every write. Send it back as `revision` to detect concurrent changes.",
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "droppedEntries": {
+                              "default": [],
+                              "description": "Stored entries that no longer pass validation and are ignored. Saving the policy removes them.",
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "rule",
+                                      "preset",
+                                      "setting"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "value",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
                             "mode",
                             "presets",
                             "allowIntegrationHosts",
-                            "rules"
+                            "rules",
+                            "revision",
+                            "droppedEntries"
                           ],
                           "additionalProperties": false,
-                          "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced."
+                          "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced. Writes replace the whole policy, require `mode`, and should send the `revision` they were based on."
                         },
                         "enableCoderabbitBot": {
                           "type": "boolean",
@@ -13119,7 +13183,7 @@
       "patch": {
         "operationId": "updateOrganizationSettings",
         "summary": "Update organization settings",
-        "description": "Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.",
+        "description": "Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.",
         "tags": [
           "Organizations"
         ],
@@ -13267,16 +13331,55 @@
                                 ],
                                 "additionalProperties": false
                               }
+                            },
+                            "revision": {
+                              "default": 0,
+                              "description": "Increments on every write. Send it back as `revision` to detect concurrent changes.",
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "droppedEntries": {
+                              "default": [],
+                              "description": "Stored entries that no longer pass validation and are ignored. Saving the policy removes them.",
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "rule",
+                                      "preset",
+                                      "setting"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "reason": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "value",
+                                  "reason"
+                                ],
+                                "additionalProperties": false
+                              }
                             }
                           },
                           "required": [
                             "mode",
                             "presets",
                             "allowIntegrationHosts",
-                            "rules"
+                            "rules",
+                            "revision",
+                            "droppedEntries"
                           ],
                           "additionalProperties": false,
-                          "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced."
+                          "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced. Writes replace the whole policy, require `mode`, and should send the `revision` they were based on."
                         },
                         "enableCoderabbitBot": {
                           "type": "boolean",
@@ -13442,7 +13545,7 @@
             }
           },
           "409": {
-            "description": "Organization operation conflicts with existing state",
+            "description": "The egress policy changed since the `egressPolicy.revision` sent with this update",
             "content": {
               "application/json": {
                 "schema": {
@@ -13609,13 +13712,12 @@
                     "type": "object",
                     "properties": {
                       "mode": {
-                        "default": "unrestricted",
-                        "description": "`restricted` denies outbound traffic not allowed below.",
                         "type": "string",
                         "enum": [
                           "unrestricted",
                           "restricted"
-                        ]
+                        ],
+                        "description": "Required. `restricted` denies outbound traffic not allowed below; `unrestricted` allows everything."
                       },
                       "presets": {
                         "default": [],
@@ -13671,10 +13773,18 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "revision": {
+                        "description": "The policy revision this change is based on, from a previous read. If the stored policy has changed since, the write fails with 409.",
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
                       }
                     },
-                    "additionalProperties": false,
-                    "description": "Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced."
+                    "required": [
+                      "mode"
+                    ],
+                    "additionalProperties": false
                   },
                   "enableCoderabbitBot": {
                     "type": "boolean",
@@ -16603,7 +16713,7 @@
                         "type": "boolean"
                       },
                       "permissions": {
-                        "maxItems": 258,
+                        "maxItems": 260,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -16642,6 +16752,8 @@
                             "organization:logo:write",
                             "organization:slack_connect:read",
                             "organization:slack_connect:write",
+                            "budget:read",
+                            "budget:write",
                             "billing:read",
                             "billing:write",
                             "billing:trial:read",
@@ -17177,7 +17289,7 @@
                     ]
                   },
                   "permissions": {
-                    "maxItems": 258,
+                    "maxItems": 260,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -17216,6 +17328,8 @@
                         "organization:logo:write",
                         "organization:slack_connect:read",
                         "organization:slack_connect:write",
+                        "budget:read",
+                        "budget:write",
                         "billing:read",
                         "billing:write",
                         "billing:trial:read",
@@ -17507,7 +17621,7 @@
                       "type": "boolean"
                     },
                     "permissions": {
-                      "maxItems": 258,
+                      "maxItems": 260,
                       "type": "array",
                       "items": {
                         "type": "string",
@@ -17546,6 +17660,8 @@
                           "organization:logo:write",
                           "organization:slack_connect:read",
                           "organization:slack_connect:write",
+                          "budget:read",
+                          "budget:write",
                           "billing:read",
                           "billing:write",
                           "billing:trial:read",
@@ -18086,7 +18202,7 @@
                     ]
                   },
                   "permissions": {
-                    "maxItems": 258,
+                    "maxItems": 260,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -18125,6 +18241,8 @@
                         "organization:logo:write",
                         "organization:slack_connect:read",
                         "organization:slack_connect:write",
+                        "budget:read",
+                        "budget:write",
                         "billing:read",
                         "billing:write",
                         "billing:trial:read",
@@ -30714,6 +30832,15 @@
                             "type": "string"
                           }
                         },
+                        "pinnedBots": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "showPinnedBots": {
+                          "type": "boolean"
+                        },
                         "railItems": {
                           "type": "array",
                           "items": {
@@ -31330,6 +31457,15 @@
                           "items": {
                             "type": "string"
                           }
+                        },
+                        "pinnedBots": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "showPinnedBots": {
+                          "type": "boolean"
                         },
                         "railItems": {
                           "type": "array",
@@ -31983,6 +32119,18 @@
                           "minLength": 1,
                           "maxLength": 64
                         }
+                      },
+                      "pinnedBots": {
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "showPinnedBots": {
+                        "type": "boolean"
                       },
                       "railItems": {
                         "maxItems": 50,
@@ -37233,6 +37381,20 @@
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
             },
             "description": "Filter sessions created by this session."
+          },
+          {
+            "in": "query",
+            "name": "parentSessionIds",
+            "schema": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "description": "Filter sessions created by any of these sessions, supplied as a comma-separated list."
           },
           {
             "in": "query",
@@ -73241,6 +73403,47 @@
                                 "type": "number",
                                 "minimum": 0
                               },
+                              "providerInferenceCredits": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "Inference paid directly to the workspace's own provider (BYOK, AWS Bedrock, Vertex AI or OpenRouter) at list price. Not billed by Tembo and not included in totalCredits."
+                              },
+                              "subscriptionInference": {
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "subscription": {
+                                      "type": "string",
+                                      "enum": [
+                                        "chatgpt",
+                                        "claude",
+                                        "supergrok"
+                                      ]
+                                    },
+                                    "account": {
+                                      "description": "Email of the subscription account, when the provider shares it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "tokens": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "subscription",
+                                    "account",
+                                    "tokens"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "description": "Subscription accounts that served inference in this session. Subscriptions are not billed per token, so usage is reported as tokens rather than cost."
+                              },
                               "type": {
                                 "type": "string",
                                 "const": "session"
@@ -73256,6 +73459,8 @@
                               "cloudDeviceCredits",
                               "computeCredits",
                               "totalCredits",
+                              "providerInferenceCredits",
+                              "subscriptionInference",
                               "type"
                             ],
                             "additionalProperties": false
@@ -73646,6 +73851,660 @@
               }
             },
             "description": "Filter by the agents that created sessions, supplied as a comma-separated list of agent IDs."
+          }
+        ]
+      }
+    },
+    "/v1/budgets": {
+      "get": {
+        "operationId": "listBudgets",
+        "summary": "List budgets",
+        "tags": [
+          "Budgets"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "description": "List budgets. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.",
+        "responses": {
+          "200": {
+            "description": "List budgets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "scope": {
+                            "type": "string",
+                            "enum": [
+                              "workspace",
+                              "individual",
+                              "team",
+                              "automation"
+                            ]
+                          },
+                          "userId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "teamId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "automationId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "amount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2147483647,
+                            "description": "Monthly budget amount for metered usage."
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "scope",
+                          "userId",
+                          "teamId",
+                          "automationId",
+                          "amount",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Permission required"
+          },
+          "404": {
+            "description": "Scope target not found"
+          },
+          "409": {
+            "description": "Scope already has a budget"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createBudget",
+        "summary": "Create a budget",
+        "tags": [
+          "Budgets"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "description": "Create a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.",
+        "responses": {
+          "201": {
+            "description": "Create a budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "workspace",
+                        "individual",
+                        "team",
+                        "automation"
+                      ]
+                    },
+                    "userId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "teamId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "automationId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647,
+                      "description": "Monthly budget amount for metered usage."
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "scope",
+                    "userId",
+                    "teamId",
+                    "automationId",
+                    "amount",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Permission required"
+          },
+          "404": {
+            "description": "Scope target not found"
+          },
+          "409": {
+            "description": "Scope already has a budget"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "type": "string",
+                            "const": "workspace"
+                          }
+                        },
+                        "required": [
+                          "scope"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "type": "string",
+                            "const": "individual"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "scope",
+                          "userId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "type": "string",
+                            "const": "team"
+                          },
+                          "teamId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "required": [
+                          "scope",
+                          "teamId"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "type": "string",
+                            "const": "automation"
+                          },
+                          "automationId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "required": [
+                          "scope",
+                          "automationId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647,
+                    "description": "Monthly budget amount for metered usage."
+                  }
+                },
+                "required": [
+                  "target",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/budgets/{budgetId}": {
+      "get": {
+        "operationId": "getBudget",
+        "summary": "Read a budget with current usage",
+        "tags": [
+          "Budgets"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "description": "Read a budget with current usage. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.",
+        "responses": {
+          "200": {
+            "description": "Read a budget with current usage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "workspace",
+                        "individual",
+                        "team",
+                        "automation"
+                      ]
+                    },
+                    "userId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "teamId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "automationId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647,
+                      "description": "Monthly budget amount for metered usage."
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "used": {
+                      "type": "number"
+                    },
+                    "remaining": {
+                      "type": "number"
+                    },
+                    "exhausted": {
+                      "type": "boolean"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "eligible",
+                        "exhausted"
+                      ]
+                    },
+                    "cycle": {
+                      "type": "object",
+                      "properties": {
+                        "start": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "end": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        }
+                      },
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "scope",
+                    "userId",
+                    "teamId",
+                    "automationId",
+                    "amount",
+                    "createdAt",
+                    "updatedAt",
+                    "used",
+                    "remaining",
+                    "exhausted",
+                    "state",
+                    "cycle"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Permission required"
+          },
+          "404": {
+            "description": "Scope target not found"
+          },
+          "409": {
+            "description": "Scope already has a budget"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "budgetId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateBudget",
+        "summary": "Update a budget",
+        "tags": [
+          "Budgets"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "description": "Update a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.",
+        "responses": {
+          "200": {
+            "description": "Update a budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "workspace",
+                        "individual",
+                        "team",
+                        "automation"
+                      ]
+                    },
+                    "userId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "teamId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "automationId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647,
+                      "description": "Monthly budget amount for metered usage."
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "scope",
+                    "userId",
+                    "teamId",
+                    "automationId",
+                    "amount",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Permission required"
+          },
+          "404": {
+            "description": "Scope target not found"
+          },
+          "409": {
+            "description": "Scope already has a budget"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "budgetId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647,
+                    "description": "Monthly budget amount for metered usage."
+                  }
+                },
+                "required": [
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteBudget",
+        "summary": "Delete a budget",
+        "tags": [
+          "Budgets"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "description": "Delete a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.",
+        "responses": {
+          "200": {
+            "description": "Delete a budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Permission required"
+          },
+          "404": {
+            "description": "Scope target not found"
+          },
+          "409": {
+            "description": "Scope already has a budget"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "budgetId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
           }
         ]
       }

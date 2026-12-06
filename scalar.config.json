@@ -943,6 +943,27 @@
         "list_usage": "get /v1/billing/usage"
       }
     },
+    "budgets": {
+      "methods": {
+        "list": "get /v1/budgets",
+        "create": {
+          "kind": "http",
+          "endpoint": "post /v1/budgets",
+          "verb": "post",
+          "path": "/v1/budgets",
+          "bodyParamName": "body"
+        },
+        "retrieve": "get /v1/budgets/{budgetId}",
+        "update": {
+          "kind": "http",
+          "endpoint": "patch /v1/budgets/{budgetId}",
+          "verb": "patch",
+          "path": "/v1/budgets/{budgetId}",
+          "bodyParamName": "body"
+        },
+        "delete": "delete /v1/budgets/{budgetId}"
+      }
+    },
     "folders": {
       "methods": {
         "list": "get /v1/folders",
