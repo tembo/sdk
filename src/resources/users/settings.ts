@@ -151,6 +151,8 @@ export namespace SettingRetrieveResponse {
     rightSidebar?: Record<string, AppSidebarPreferences.RightSidebar>;
     botOrder?: Array<string>;
     hiddenBots?: Array<string>;
+    pinnedBots?: Array<string>;
+    showPinnedBots?: boolean;
     railItems?: Array<string>;
     sessionFilters?: Record<string, Array<string>>;
   }
@@ -440,6 +442,11 @@ export namespace SettingUpdateParams {
      */
     hiddenBots?: Array<string>;
     /**
+     * @maxItems 500
+     */
+    pinnedBots?: Array<string>;
+    showPinnedBots?: boolean;
+    /**
      * @maxItems 50
      */
     railItems?: Array<string>;
@@ -692,6 +699,8 @@ export namespace SettingUpdateResponse {
     rightSidebar?: Record<string, AppSidebarPreferences.RightSidebar>;
     botOrder?: Array<string>;
     hiddenBots?: Array<string>;
+    pinnedBots?: Array<string>;
+    showPinnedBots?: boolean;
     railItems?: Array<string>;
     sessionFilters?: Record<string, Array<string>>;
   }

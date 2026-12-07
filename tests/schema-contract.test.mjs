@@ -71,6 +71,28 @@ test('SDK mappings cover current manually reviewed operations', () => {
   assert.equal(sdkConfig.resources.sessions.methods.fork.bodyParamName, 'body');
 });
 
+test('budget mappings cover the deployed operations and preserve write bodies', () => {
+  const sdkConfig = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
+  const schema = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
+  const { budgets } = sdkConfig.resources;
+  const collection = '/v1/budgets';
+  const item = '/v1/budgets/{budgetId}';
+  validateCoverage(
+    { paths: { [collection]: schema.paths[collection], [item]: schema.paths[item] } },
+    { resources: { budgets } },
+  );
+  for (const [method, verb, path] of [
+    ['create', 'post', collection],
+    ['update', 'patch', item],
+  ]) {
+    const mapping = budgets.methods[method];
+    assert.ok(schema.paths[path][verb].requestBody.content['application/json']);
+    assert.equal(mapping.verb, verb);
+    assert.equal(mapping.path, path);
+    assert.equal(mapping.bodyParamName, 'body');
+  }
+});
+
 test('subscription mappings cover user and organization reads without removed reset routes', () => {
   const sdkConfig = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
   for (const { resourceName, identifier } of [

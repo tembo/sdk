@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.34.0](https://github.com/tembo/sdk/compare/v0.33.0...v0.34.0) (2026-12-06)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 15 breaking changes to the SDK surface.
+    - enum-values `GET /v1/organizations/{p}→|OrganizationRetrieveResponse.UnionMember0.currentMembership.permissions[]` — values differ — only after: [budget:read, budget:write], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/organizations/{p}→|OrganizationRetrieveResponse.UnionMember1.currentMembership.permissions[]` — values differ — only after: [budget:read, budget:write], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/organizations/{p}/roles→[].permissions[]` — values differ — only after: [budget:read, budget:write], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - …and 12 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** map budgets and refresh SDK schema ([b85ebc4](https://github.com/tembo/sdk/commit/b85ebc49177f774ea73cda6a2a3b276e0b67a88d))
+* **api:** update SDK surface (91 changes) ([9b17fb1](https://github.com/tembo/sdk/commit/9b17fb16adb9a056a3b033520706b99d5f6ccdb7))
+
 ## [0.33.0](https://github.com/tembo/sdk/compare/v0.32.0...v0.33.0) (2026-12-04)
 
 
