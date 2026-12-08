@@ -1,6 +1,6 @@
 {
   "name": "@tembo-io/sdk",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "description": "Manage automations, sessions, repositories, and organization resources with the Tembo API.",
   "author": "Tembo SDK",
   "repository": {

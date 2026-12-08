@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.35.0](https://github.com/tembo/sdk/compare/v0.34.0...v0.35.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 46 breaking changes to the SDK surface.
+    - enum-values `GET /v1/billing/usage→.items[]|BillingListUsageResponse.UnionMember0.subscriptionInference[].subscription` — values differ — only after: [antigravity], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/integrations/providers→.items[].integrationType` — values differ — only after: [clerk], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/integrations/triggers→.items[].integrationType` — values differ — only after: [clerk], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - …and 43 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (109 changes) ([97d8ad1](https://github.com/tembo/sdk/commit/97d8ad132bf5e85e3020a3848de818b69027a3ed))
+
+
+### Chores
+
+* **api:** sync SDK schema with production ([f1f63e0](https://github.com/tembo/sdk/commit/f1f63e036b2d9c4d6d6461f3df7c9a21abc7e43c))
+
 ## [0.34.0](https://github.com/tembo/sdk/compare/v0.33.0...v0.34.0) (2026-12-06)
 
 
