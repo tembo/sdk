@@ -265,7 +265,7 @@ export namespace SettingRetrieveResponse {
          */
         host: string;
         /**
-         * Allowed TCP ports. Defaults to 443 and 80.
+         * Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
          * @minItems 1
          * @maxItems 32
          */
@@ -519,7 +519,7 @@ export namespace SettingUpdateParams {
        */
       host: string;
       /**
-       * Allowed TCP ports. Defaults to 443 and 80.
+       * Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
        * @minItems 1
        * @maxItems 32
        */
@@ -719,7 +719,7 @@ export namespace SettingUpdateResponse {
          */
         host: string;
         /**
-         * Allowed TCP ports. Defaults to 443 and 80.
+         * Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
          * @minItems 1
          * @maxItems 32
          */

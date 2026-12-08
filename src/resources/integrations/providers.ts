@@ -124,7 +124,8 @@ export namespace ProviderListResponse {
       | 'hubspot'
       | 'openconnect'
       | 'tailscale'
-      | 'sazabi';
+      | 'sazabi'
+      | 'clerk';
     isOAuth: boolean;
     /**
      * @maxLength 500

@@ -130,7 +130,8 @@ export namespace TriggerListResponse {
       | 'hubspot'
       | 'openconnect'
       | 'tailscale'
-      | 'sazabi';
+      | 'sazabi'
+      | 'clerk';
     /**
      * @maxItems 100
      */
@@ -253,7 +254,8 @@ export interface TriggerRetrieveResponse {
     | 'hubspot'
     | 'openconnect'
     | 'tailscale'
-    | 'sazabi';
+    | 'sazabi'
+    | 'clerk';
   defaultFilters: Record<string, boolean | string | Array<string>>;
   filters?: TriggerRetrieveResponse.Filters;
 }
