@@ -832,7 +832,7 @@ export interface SessionCreateParams {
   /**
    * Coding agent to start in a terminal session.
    */
-  startupAgent?: 'claudeCode' | 'codex' | 'opencode' | 'pi' | 'amp' | 'cursor';
+  startupAgent?: 'claudeCode' | 'codex' | 'opencode' | 'pi' | 'amp' | 'cursor' | 'antigravity';
   /**
    * Who starts with access: private, or shared with the workspace (public). Defaults by session source; change it later by sharing.
    */

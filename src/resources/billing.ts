@@ -367,7 +367,7 @@ export namespace BillingListUsageResponse {
 
   export namespace UnionMember0 {
     export interface SubscriptionInference {
-      subscription: 'chatgpt' | 'claude' | 'supergrok';
+      subscription: 'chatgpt' | 'claude' | 'supergrok' | 'antigravity';
       /**
        * Email of the subscription account, when the provider shares it.
        */

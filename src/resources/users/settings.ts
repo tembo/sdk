@@ -153,6 +153,7 @@ export namespace SettingRetrieveResponse {
     hiddenBots?: Array<string>;
     pinnedBots?: Array<string>;
     showPinnedBots?: boolean;
+    botFoldersByWorkspace?: Record<string, Array<AppSidebarPreferences.BotFoldersByWorkspace>>;
     railItems?: Array<string>;
     sessionFilters?: Record<string, Array<string>>;
   }
@@ -161,6 +162,13 @@ export namespace SettingRetrieveResponse {
     export interface RightSidebar {
       open?: boolean;
       width?: string;
+    }
+
+    export interface BotFoldersByWorkspace {
+      id: string;
+      name: string;
+      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      botIds: Array<string>;
     }
   }
 
@@ -446,6 +454,7 @@ export namespace SettingUpdateParams {
      */
     pinnedBots?: Array<string>;
     showPinnedBots?: boolean;
+    botFoldersByWorkspace?: Record<string, Array<AppSidebarPreferences.BotFoldersByWorkspace>>;
     /**
      * @maxItems 50
      */
@@ -460,6 +469,24 @@ export namespace SettingUpdateParams {
        * @maxLength 255
        */
       width?: string;
+    }
+
+    export interface BotFoldersByWorkspace {
+      /**
+       * @minLength 1
+       * @maxLength 64
+       */
+      id: string;
+      /**
+       * @minLength 1
+       * @maxLength 100
+       */
+      name: string;
+      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      /**
+       * @maxItems 500
+       */
+      botIds: Array<string>;
     }
   }
 
@@ -701,6 +728,7 @@ export namespace SettingUpdateResponse {
     hiddenBots?: Array<string>;
     pinnedBots?: Array<string>;
     showPinnedBots?: boolean;
+    botFoldersByWorkspace?: Record<string, Array<AppSidebarPreferences.BotFoldersByWorkspace>>;
     railItems?: Array<string>;
     sessionFilters?: Record<string, Array<string>>;
   }
@@ -709,6 +737,13 @@ export namespace SettingUpdateResponse {
     export interface RightSidebar {
       open?: boolean;
       width?: string;
+    }
+
+    export interface BotFoldersByWorkspace {
+      id: string;
+      name: string;
+      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      botIds: Array<string>;
     }
   }
 

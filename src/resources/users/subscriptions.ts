@@ -27,6 +27,10 @@ export interface SubscriptionRetrieveResponse {
   chatgpt: SubscriptionRetrieveResponse.Chatgpt;
   claude: SubscriptionRetrieveResponse.Claude;
   supergrok: SubscriptionRetrieveResponse.Supergrok;
+  /**
+   * Personal Antigravity accounts, used only by the Antigravity runtime. Workspaces cannot connect Antigravity, and usage is not reported.
+   */
+  antigravity: SubscriptionRetrieveResponse.Antigravity;
 }
 
 export namespace SubscriptionRetrieveResponse {
@@ -866,6 +870,29 @@ export namespace SubscriptionRetrieveResponse {
       code: 'reconnectRequired' | 'rateLimited' | 'unavailable';
       message: string;
       retryAfter: string | null;
+    }
+  }
+
+  export interface Antigravity {
+    connected: boolean;
+    reconnectRequired: boolean;
+    accounts: Array<Antigravity.Account>;
+  }
+
+  export namespace Antigravity {
+    export interface Account {
+      /**
+       * Connected account, when an owner has several for one provider.
+       * @minimum 0
+       * @maximum 9007199254740991
+       */
+      slot: number;
+      /**
+       * Email of the provider account, when the provider shares it.
+       */
+      email: string | null;
+      connected: boolean;
+      reconnectRequired: boolean;
     }
   }
 }
