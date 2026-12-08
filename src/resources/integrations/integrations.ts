@@ -344,7 +344,7 @@ export interface IntegrationListParams {
   /**
    * Filter provider types, supplied as a comma-separated list.
    * @minItems 1
-   * @maxItems 19
+   * @maxItems 20
    */
   type?: Array<string>;
   /**
@@ -436,7 +436,8 @@ export type IntegrationCreateParams =
   | IntegrationCreateParams.Variant4
   | IntegrationCreateParams.Variant5
   | IntegrationCreateParams.Variant6
-  | IntegrationCreateParams.Variant7;
+  | IntegrationCreateParams.Variant7
+  | IntegrationCreateParams.Variant8;
 
 export declare namespace IntegrationCreateParams {
   export interface Variant0 {
@@ -478,6 +479,19 @@ export declare namespace IntegrationCreateParams {
 
   export interface Variant2 {
     /**
+     * Signing secret Clerk shows for the webhook endpoint (starts with whsec_).
+     * @maxLength 4096
+     * @pattern ^whsec_\S+$
+     */
+    signingSecret: string;
+    /**
+     * Create a Clerk integration for automation triggers.
+     */
+    type: 'clerk';
+  }
+
+  export interface Variant3 {
+    /**
      * GitLab access token used to connect the integration.
      * @minLength 1
      * @maxLength 65536
@@ -489,7 +503,7 @@ export declare namespace IntegrationCreateParams {
     type: 'gitlab';
   }
 
-  export interface Variant3 {
+  export interface Variant4 {
     /**
      * VPN gateway hostname or URL for OpenConnect.
      * @minLength 1
@@ -524,7 +538,7 @@ export declare namespace IntegrationCreateParams {
     username: string;
   }
 
-  export interface Variant4 {
+  export interface Variant5 {
     /**
      * PostgreSQL connection URI, including credentials. Stored as secret configuration.
      * @minLength 1
@@ -548,7 +562,7 @@ export declare namespace IntegrationCreateParams {
     caCertificate?: string;
   }
 
-  export interface Variant5 {
+  export interface Variant6 {
     /**
      * Signing secret Sazabi shows when you create the webhook endpoint.
      * @minLength 1
@@ -561,7 +575,7 @@ export declare namespace IntegrationCreateParams {
     type: 'sazabi';
   }
 
-  export interface Variant6 {
+  export interface Variant7 {
     /**
      * Snyk service-account client ID.
      * @minLength 1
@@ -592,7 +606,7 @@ export declare namespace IntegrationCreateParams {
     organizationName?: string;
   }
 
-  export interface Variant7 {
+  export interface Variant8 {
     /**
      * Display name for the Tailscale connection.
      * @minLength 1

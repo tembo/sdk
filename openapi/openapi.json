@@ -12882,7 +12882,7 @@
                                     "description": "Hostname, `*.example.com` wildcard, or public CIDR."
                                   },
                                   "ports": {
-                                    "description": "Allowed TCP ports. Defaults to 443 and 80.",
+                                    "description": "Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.",
                                     "minItems": 1,
                                     "maxItems": 32,
                                     "type": "array",
@@ -13315,7 +13315,7 @@
                                     "description": "Hostname, `*.example.com` wildcard, or public CIDR."
                                   },
                                   "ports": {
-                                    "description": "Allowed TCP ports. Defaults to 443 and 80.",
+                                    "description": "Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.",
                                     "minItems": 1,
                                     "maxItems": 32,
                                     "type": "array",
@@ -13757,7 +13757,7 @@
                               "description": "Hostname, `*.example.com` wildcard, or public CIDR."
                             },
                             "ports": {
-                              "description": "Allowed TCP ports. Defaults to 443 and 80.",
+                              "description": "Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.",
                               "minItems": 1,
                               "maxItems": 32,
                               "type": "array",
@@ -16511,12 +16511,65 @@
                         "usageError"
                       ],
                       "additionalProperties": false
+                    },
+                    "antigravity": {
+                      "type": "object",
+                      "properties": {
+                        "connected": {
+                          "type": "boolean"
+                        },
+                        "reconnectRequired": {
+                          "type": "boolean"
+                        },
+                        "accounts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slot": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Connected account, when an owner has several for one provider."
+                              },
+                              "email": {
+                                "description": "Email of the provider account, when the provider shares it.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "connected": {
+                                "type": "boolean"
+                              },
+                              "reconnectRequired": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "slot",
+                              "email",
+                              "connected",
+                              "reconnectRequired"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "connected",
+                        "reconnectRequired",
+                        "accounts"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Personal Antigravity accounts, used only by the Antigravity runtime. Workspaces cannot connect Antigravity, and usage is not reported."
                     }
                   },
                   "required": [
                     "chatgpt",
                     "claude",
-                    "supergrok"
+                    "supergrok",
+                    "antigravity"
                   ],
                   "additionalProperties": false
                 }
@@ -29531,7 +29584,8 @@
                               "cursor",
                               "amp",
                               "fx",
-                              "pi"
+                              "pi",
+                              "antigravity"
                             ]
                           },
                           "displayName": {
@@ -29756,7 +29810,8 @@
                             "cursor",
                             "amp",
                             "fx",
-                            "pi"
+                            "pi",
+                            "antigravity"
                           ]
                         },
                         {
@@ -29807,7 +29862,8 @@
                 "cursor",
                 "amp",
                 "fx",
-                "pi"
+                "pi",
+                "antigravity"
               ]
             },
             "description": "Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages."
@@ -30841,6 +30897,53 @@
                         "showPinnedBots": {
                           "type": "boolean"
                         },
+                        "botFoldersByWorkspace": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "enum": [
+                                    "neutral",
+                                    "red",
+                                    "orange",
+                                    "yellow",
+                                    "green",
+                                    "teal",
+                                    "blue",
+                                    "purple",
+                                    "pink"
+                                  ]
+                                },
+                                "botIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "botIds"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
                         "railItems": {
                           "type": "array",
                           "items": {
@@ -31466,6 +31569,53 @@
                         },
                         "showPinnedBots": {
                           "type": "boolean"
+                        },
+                        "botFoldersByWorkspace": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "enum": [
+                                    "neutral",
+                                    "red",
+                                    "orange",
+                                    "yellow",
+                                    "green",
+                                    "teal",
+                                    "blue",
+                                    "purple",
+                                    "pink"
+                                  ]
+                                },
+                                "botIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "botIds"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
                         },
                         "railItems": {
                           "type": "array",
@@ -32131,6 +32281,63 @@
                       },
                       "showPinnedBots": {
                         "type": "boolean"
+                      },
+                      "botFoldersByWorkspace": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        "additionalProperties": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                              },
+                              "color": {
+                                "type": "string",
+                                "enum": [
+                                  "neutral",
+                                  "red",
+                                  "orange",
+                                  "yellow",
+                                  "green",
+                                  "teal",
+                                  "blue",
+                                  "purple",
+                                  "pink"
+                                ]
+                              },
+                              "botIds": {
+                                "maxItems": 500,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "color",
+                              "botIds"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
                       },
                       "railItems": {
                         "maxItems": 50,
@@ -35215,12 +35422,65 @@
                         "usageError"
                       ],
                       "additionalProperties": false
+                    },
+                    "antigravity": {
+                      "type": "object",
+                      "properties": {
+                        "connected": {
+                          "type": "boolean"
+                        },
+                        "reconnectRequired": {
+                          "type": "boolean"
+                        },
+                        "accounts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slot": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Connected account, when an owner has several for one provider."
+                              },
+                              "email": {
+                                "description": "Email of the provider account, when the provider shares it.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "connected": {
+                                "type": "boolean"
+                              },
+                              "reconnectRequired": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "slot",
+                              "email",
+                              "connected",
+                              "reconnectRequired"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "connected",
+                        "reconnectRequired",
+                        "accounts"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Personal Antigravity accounts, used only by the Antigravity runtime. Workspaces cannot connect Antigravity, and usage is not reported."
                     }
                   },
                   "required": [
                     "chatgpt",
                     "claude",
-                    "supergrok"
+                    "supergrok",
+                    "antigravity"
                   ],
                   "additionalProperties": false
                 }
@@ -38561,7 +38821,8 @@
                       "opencode",
                       "pi",
                       "amp",
-                      "cursor"
+                      "cursor",
+                      "antigravity"
                     ]
                   },
                   "visibility": {
@@ -66794,7 +67055,7 @@
             "name": "type",
             "schema": {
               "minItems": 1,
-              "maxItems": 19,
+              "maxItems": 20,
               "type": "array",
               "items": {
                 "type": "string",
@@ -67188,6 +67449,27 @@
                     "required": [
                       "projectId",
                       "serviceAccountJson",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "signingSecret": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^whsec_\\S+$",
+                        "description": "Signing secret Clerk shows for the webhook endpoint (starts with whsec_)."
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "clerk",
+                        "description": "Create a Clerk integration for automation triggers."
+                      }
+                    },
+                    "required": [
+                      "signingSecret",
                       "type"
                     ],
                     "additionalProperties": false
@@ -67921,7 +68203,8 @@
                           "hubspot",
                           "openconnect",
                           "tailscale",
-                          "sazabi"
+                          "sazabi",
+                          "clerk"
                         ]
                       },
                       "additionalProperties": {
@@ -67979,7 +68262,8 @@
                               "hubspot",
                               "openconnect",
                               "tailscale",
-                              "sazabi"
+                              "sazabi",
+                              "clerk"
                             ]
                           },
                           "isOAuth": {
@@ -68299,7 +68583,8 @@
                               "hubspot",
                               "openconnect",
                               "tailscale",
-                              "sazabi"
+                              "sazabi",
+                              "clerk"
                             ]
                           },
                           "triggers": {
@@ -68834,7 +69119,8 @@
                         "hubspot",
                         "openconnect",
                         "tailscale",
-                        "sazabi"
+                        "sazabi",
+                        "clerk"
                       ]
                     },
                     "defaultFilters": {
@@ -73419,7 +73705,8 @@
                                       "enum": [
                                         "chatgpt",
                                         "claude",
-                                        "supergrok"
+                                        "supergrok",
+                                        "antigravity"
                                       ]
                                     },
                                     "account": {

@@ -31,7 +31,7 @@ export interface RuntimeListParams {
   /**
    * Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages.
    */
-  cursor?: 'claudeCode' | 'codex' | 'opencode' | 'cursor' | 'amp' | 'fx' | 'pi';
+  cursor?: 'claudeCode' | 'codex' | 'opencode' | 'cursor' | 'amp' | 'fx' | 'pi' | 'antigravity';
   /**
    * Maximum number of items to return in one page. Use nextCursor from the response to fetch more items.
    * @default 50
@@ -43,12 +43,12 @@ export interface RuntimeListParams {
 
 export interface RuntimeListResponse {
   items: Array<RuntimeListResponse.Item>;
-  nextCursor: 'claudeCode' | 'codex' | 'opencode' | 'cursor' | 'amp' | 'fx' | 'pi' | null;
+  nextCursor: 'claudeCode' | 'codex' | 'opencode' | 'cursor' | 'amp' | 'fx' | 'pi' | 'antigravity' | null;
 }
 
 export namespace RuntimeListResponse {
   export interface Item {
-    name: 'claudeCode' | 'codex' | 'opencode' | 'cursor' | 'amp' | 'fx' | 'pi';
+    name: 'claudeCode' | 'codex' | 'opencode' | 'cursor' | 'amp' | 'fx' | 'pi' | 'antigravity';
     displayName: string;
     /**
      * @minLength 1
