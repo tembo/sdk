@@ -244,6 +244,7 @@ export namespace PinListResponse {
         isCompleted: boolean;
         isFailed: boolean;
         inProgress: boolean;
+        needsInput: boolean;
         current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
       }
     }
@@ -337,7 +338,27 @@ export namespace PinListResponse {
        */
       id: string;
       name: string;
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'red'
+        | 'orange'
+        | 'amber'
+        | 'lime'
+        | 'green'
+        | 'emerald'
+        | 'teal'
+        | 'sky'
+        | 'blue'
+        | 'indigo'
+        | 'violet'
+        | 'purple'
+        | 'magenta'
+        | 'pink'
+        | 'brown'
+        | 'olive'
+        | 'slate'
+        | 'graphite'
+        | 'neutral'
+        | 'yellow';
     }
   }
 }
@@ -506,6 +527,7 @@ export namespace PinCreateResponse {
         isCompleted: boolean;
         isFailed: boolean;
         inProgress: boolean;
+        needsInput: boolean;
         current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
       }
     }
@@ -599,7 +621,27 @@ export namespace PinCreateResponse {
        */
       id: string;
       name: string;
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'red'
+        | 'orange'
+        | 'amber'
+        | 'lime'
+        | 'green'
+        | 'emerald'
+        | 'teal'
+        | 'sky'
+        | 'blue'
+        | 'indigo'
+        | 'violet'
+        | 'purple'
+        | 'magenta'
+        | 'pink'
+        | 'brown'
+        | 'olive'
+        | 'slate'
+        | 'graphite'
+        | 'neutral'
+        | 'yellow';
     }
   }
 }

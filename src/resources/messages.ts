@@ -440,6 +440,16 @@ export namespace MessageListResponse {
      * @maxLength 100
      */
     source: string | null;
+    /**
+     * The session whose agent sent this message, when another session's agent sent it.
+     * @format uuid
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+    sourceSessionId: string | null;
+    /**
+     * The Bot that sent this message on its owner's behalf, if any.
+     */
+    bot: Item.Bot | null;
   }
 
   export namespace Item {
@@ -453,6 +463,15 @@ export namespace MessageListResponse {
        * @maxLength 100000
        */
       arguments?: string;
+    }
+
+    export interface Bot {
+      /**
+       * @format uuid
+       * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+       */
+      id: string;
+      name: string;
     }
   }
 }
@@ -595,6 +614,16 @@ export namespace MessageCreateResponse {
      * @maxLength 100
      */
     source: string | null;
+    /**
+     * The session whose agent sent this message, when another session's agent sent it.
+     * @format uuid
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+    sourceSessionId: string | null;
+    /**
+     * The Bot that sent this message on its owner's behalf, if any.
+     */
+    bot: Message.Bot | null;
     isQueued: boolean;
   }
 
@@ -609,6 +638,15 @@ export namespace MessageCreateResponse {
        * @maxLength 100000
        */
       arguments?: string;
+    }
+
+    export interface Bot {
+      /**
+       * @format uuid
+       * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+       */
+      id: string;
+      name: string;
     }
   }
 
@@ -673,6 +711,16 @@ export interface MessageRetrieveResponse {
    * @maxLength 100
    */
   source: string | null;
+  /**
+   * The session whose agent sent this message, when another session's agent sent it.
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  sourceSessionId: string | null;
+  /**
+   * The Bot that sent this message on its owner's behalf, if any.
+   */
+  bot: MessageRetrieveResponse.Bot | null;
 }
 
 export namespace MessageRetrieveResponse {
@@ -686,6 +734,15 @@ export namespace MessageRetrieveResponse {
      * @maxLength 100000
      */
     arguments?: string;
+  }
+
+  export interface Bot {
+    /**
+     * @format uuid
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+    id: string;
+    name: string;
   }
 }
 
@@ -753,6 +810,16 @@ export interface MessageUpdateResponse {
    * @maxLength 100
    */
   source: string | null;
+  /**
+   * The session whose agent sent this message, when another session's agent sent it.
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  sourceSessionId: string | null;
+  /**
+   * The Bot that sent this message on its owner's behalf, if any.
+   */
+  bot: MessageUpdateResponse.Bot | null;
 }
 
 export namespace MessageUpdateResponse {
@@ -766,6 +833,15 @@ export namespace MessageUpdateResponse {
      * @maxLength 100000
      */
     arguments?: string;
+  }
+
+  export interface Bot {
+    /**
+     * @format uuid
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+    id: string;
+    name: string;
   }
 }
 

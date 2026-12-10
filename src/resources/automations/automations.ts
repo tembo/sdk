@@ -442,6 +442,10 @@ export interface AutomationCreateParams {
    */
   agentOptions?: AgentOptionsInput;
   /**
+   * Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+   */
+  inferenceSource?: 'personal' | 'organization' | 'api_key' | 'tembo_inference' | null;
+  /**
    * Workspace VM size used for automation runs.
    */
   sandboxSize?: 'nano' | 'micro' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra' | null;
@@ -611,6 +615,10 @@ export interface AutomationCreateResponse {
    */
   agentOptions: AgentOptionsInput;
   /**
+   * Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+   */
+  inferenceSource: 'personal' | 'organization' | 'api_key' | 'tembo_inference' | null;
+  /**
    * Selected MCP server identifiers, including built-in server keys.
    * @maxItems 100
    */
@@ -743,6 +751,10 @@ export interface AutomationRetrieveResponse {
    */
   agentOptions: AgentOptionsInput;
   /**
+   * Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+   */
+  inferenceSource: 'personal' | 'organization' | 'api_key' | 'tembo_inference' | null;
+  /**
    * Selected MCP server identifiers, including built-in server keys.
    * @maxItems 100
    */
@@ -856,6 +868,10 @@ export interface AutomationUpdateParams {
    */
   agentOptions?: AgentOptionsInput;
   /**
+   * Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+   */
+  inferenceSource?: 'personal' | 'organization' | 'api_key' | 'tembo_inference' | null;
+  /**
    * Replace the user-managed persistent automation state.
    */
   userState?: AutomationState;
@@ -953,6 +969,10 @@ export interface AutomationUpdateResponse {
    * Execution settings for the selected agent runtime, including provider-specific options.
    */
   agentOptions: AgentOptionsInput;
+  /**
+   * Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+   */
+  inferenceSource: 'personal' | 'organization' | 'api_key' | 'tembo_inference' | null;
   /**
    * Selected MCP server identifiers, including built-in server keys.
    * @maxItems 100

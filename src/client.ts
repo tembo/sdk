@@ -15,7 +15,9 @@ import {
   formatRequestDetails,
   loggerFor,
   parseLogLevel,
+  redactErrorBody,
   redactHeaders,
+  redactQuery,
   redactUrl,
   type LogLevel,
   type Logger,
@@ -761,7 +763,7 @@ export class Tembo {
       );
       releaseDeadline();
       const errJSON = safeJSON(errText) as any;
-      const errMessage = errJSON ? undefined : errText;
+      const errMessage = errJSON ? undefined : redactErrorBody(errText, MAX_ERROR_BODY_BYTES);
 
       loggerFor(this).debug(
         `[${requestLogID}] response error (${retryMessage})`,
@@ -1287,7 +1289,7 @@ export class Tembo {
     optionName: string,
     value: string | AuthTokenProvider | null | undefined,
   ): Promise<string | undefined> {
-    if (value == null) return undefined;
+    if (value == null || value === '') return undefined;
     const token = typeof value === 'function' ? await value() : value;
     if (!token) throw new Errors.TemboError(`Expected '${optionName}' to resolve to a non-empty string.`);
     return token;
@@ -1297,7 +1299,7 @@ export class Tembo {
     optionName: string,
     value: string | AuthTokenProvider | null | undefined,
   ): string | undefined {
-    if (value == null) return undefined;
+    if (value == null || value === '') return undefined;
     const token = typeof value === 'function' ? value() : value;
     if (typeof token !== 'string' || !token)
       throw new Errors.TemboError(`Expected '${optionName}' to resolve to a non-empty string.`);
@@ -1679,7 +1681,8 @@ const SECRET_CLIENT_FIELDS: readonly string[] = ['apiKey'];
 /**
  * One field of the client (or of its stored options) as a printed client shows it. Credentials are
  * masked outright; header bags go through the log redaction, which knows every header this SDK
- * authenticates with; a base URL loses any userinfo or query credential it carries.
+ * authenticates with; a base URL loses any userinfo or query credential it carries, and a default
+ * query its credential values.
  */
 const redactClientField = (key: string, value: unknown): unknown => {
   if (value === null || value === undefined) return value;
@@ -1696,6 +1699,7 @@ const redactClientField = (key: string, value: unknown): unknown => {
     return Object.fromEntries(Object.entries(value).map(([name, field]) => [name, redactValue(name, field)]));
   }
   if (typeof value !== 'object') return value;
+  if (key === 'defaultQuery' && !Array.isArray(value)) return redactQuery(value);
   if (key === 'fetchOptions') {
     const { headers: _headers, ...rest } = value as Record<string, unknown>;
     return _headers === undefined ? rest : { ...rest, headers: '***' };

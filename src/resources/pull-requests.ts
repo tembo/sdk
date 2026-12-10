@@ -73,6 +73,14 @@ export interface PullRequestListParams {
    */
   excludeAuthorIds?: Array<string>;
   /**
+   * Exclude approved pull requests by these comma-separated provider:identifier author values.
+   */
+  excludeApprovedAuthorIds?: Array<string>;
+  /**
+   * When true, exclude draft pull requests.
+   */
+  excludeDrafts?: boolean;
+  /**
    * Exclude pull requests from the named organization within the caller access scope.
    * @minLength 1
    */
