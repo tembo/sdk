@@ -23,7 +23,7 @@ export class Settings extends APIResource {
   }
 
   /**
-   * Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.
+   * Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.
    *
    * @param {string} organizationID
    * @param {SettingUpdateParams} body - The request body to send.
@@ -158,7 +158,7 @@ export namespace SettingRetrieveResponse {
      */
     experimentalMcp?: boolean;
     /**
-     * Use the API key or Tembo inference when every connected subscription is out of usage.
+     * Use the API key or Tembo inference when every connected subscription is out of usage, and Tembo inference when the API key is out of quota.
      */
     fallbackToApiOnSubscriptionLimit?: boolean;
     /**
@@ -201,6 +201,10 @@ export namespace SettingRetrieveResponse {
      */
     pullRequestInsightsEnabled?: boolean;
     /**
+     * Require every session and automation to run in a project.
+     */
+    requireProject?: boolean;
+    /**
      * Sign agent-created commits when signing credentials are configured.
      */
     shouldSignCommits?: boolean;
@@ -237,7 +241,7 @@ export namespace SettingRetrieveResponse {
         'github' | 'gitlab' | 'bitbucket' | 'npm' | 'pypi' | 'nix' | 'docker' | 'anthropic' | 'openai'
       >;
       /**
-       * Allow the organization's MCP and git integration hosts.
+       * Allow the hosts of the organization's connected git providers. MCP server hosts need a rule.
        */
       allowIntegrationHosts: boolean;
       /**
@@ -356,7 +360,6 @@ export interface SettingUpdateParams {
    * Create agent pull requests as drafts by default.
    */
   draftPrs?: boolean;
-  egressPolicy?: SettingUpdateParams.EgressPolicy;
   /**
    * Enable handling of CodeRabbit bot feedback.
    */
@@ -456,6 +459,10 @@ export interface SettingUpdateParams {
    */
   pullRequestInsightsEnabled?: boolean;
   /**
+   * Require every session and automation to run in a project.
+   */
+  requireProject?: boolean;
+  /**
    * Sign agent-created commits when signing credentials are configured.
    */
   shouldSignCommits?: boolean;
@@ -477,55 +484,6 @@ export interface SettingUpdateParams {
    * Enable or disable the organization weekly report.
    */
   weeklyReportEnabled?: boolean;
-}
-
-export namespace SettingUpdateParams {
-  export interface EgressPolicy {
-    /**
-     * Required. `restricted` denies outbound traffic not allowed below; `unrestricted` allows everything.
-     */
-    mode: 'unrestricted' | 'restricted';
-    /**
-     * Built-in host lists to allow.
-     * @default []
-     */
-    presets?: Array<
-      'github' | 'gitlab' | 'bitbucket' | 'npm' | 'pypi' | 'nix' | 'docker' | 'anthropic' | 'openai'
-    >;
-    /**
-     * Allow the organization's MCP and git integration hosts.
-     * @default true
-     */
-    allowIntegrationHosts?: boolean;
-    /**
-     * Custom allowed hosts.
-     * @default []
-     * @maxItems 200
-     */
-    rules?: Array<EgressPolicy.Rule>;
-    /**
-     * The policy revision this change is based on, from a previous read. If the stored policy has changed since, the write fails with 409.
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-    revision?: number;
-  }
-
-  export namespace EgressPolicy {
-    export interface Rule {
-      /**
-       * Hostname, `*.example.com` wildcard, or public CIDR.
-       * @maxLength 260
-       */
-      host: string;
-      /**
-       * Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
-       * @minItems 1
-       * @maxItems 32
-       */
-      ports?: Array<number>;
-    }
-  }
 }
 
 export interface SettingUpdateResponse {
@@ -612,7 +570,7 @@ export namespace SettingUpdateResponse {
      */
     experimentalMcp?: boolean;
     /**
-     * Use the API key or Tembo inference when every connected subscription is out of usage.
+     * Use the API key or Tembo inference when every connected subscription is out of usage, and Tembo inference when the API key is out of quota.
      */
     fallbackToApiOnSubscriptionLimit?: boolean;
     /**
@@ -655,6 +613,10 @@ export namespace SettingUpdateResponse {
      */
     pullRequestInsightsEnabled?: boolean;
     /**
+     * Require every session and automation to run in a project.
+     */
+    requireProject?: boolean;
+    /**
      * Sign agent-created commits when signing credentials are configured.
      */
     shouldSignCommits?: boolean;
@@ -691,7 +653,7 @@ export namespace SettingUpdateResponse {
         'github' | 'gitlab' | 'bitbucket' | 'npm' | 'pypi' | 'nix' | 'docker' | 'anthropic' | 'openai'
       >;
       /**
-       * Allow the organization's MCP and git integration hosts.
+       * Allow the hosts of the organization's connected git providers. MCP server hosts need a rule.
        */
       allowIntegrationHosts: boolean;
       /**

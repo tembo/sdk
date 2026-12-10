@@ -239,6 +239,10 @@ export interface ContentRevisionRestoreResponse {
    */
   agentOptions: AutomationsAPI.AgentOptionsInput;
   /**
+   * Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+   */
+  inferenceSource: 'personal' | 'organization' | 'api_key' | 'tembo_inference' | null;
+  /**
    * Selected MCP server identifiers, including built-in server keys.
    * @maxItems 100
    */

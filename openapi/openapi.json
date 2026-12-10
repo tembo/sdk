@@ -3486,7 +3486,7 @@
       "get": {
         "operationId": "retrieveMcpAuthContext",
         "summary": "Get the authenticated principal",
-        "description": "Return the credential identity. Agent credentials require X-Agent-Org-Id.",
+        "description": "Return the credential identity.",
         "tags": [
           "Authentication"
         ],
@@ -12865,7 +12865,7 @@
                             },
                             "allowIntegrationHosts": {
                               "default": true,
-                              "description": "Allow the organization's MCP and git integration hosts.",
+                              "description": "Allow the hosts of the organization's connected git providers. MCP server hosts need a rule.",
                               "type": "boolean"
                             },
                             "rules": {
@@ -12978,7 +12978,7 @@
                         },
                         "fallbackToApiOnSubscriptionLimit": {
                           "type": "boolean",
-                          "description": "Use the API key or Tembo inference when every connected subscription is out of usage."
+                          "description": "Use the API key or Tembo inference when every connected subscription is out of usage, and Tembo inference when the API key is out of quota."
                         },
                         "featureMentionAuthor": {
                           "type": "boolean",
@@ -13018,6 +13018,10 @@
                         "pullRequestInsightsEnabled": {
                           "type": "boolean",
                           "description": "Enable or disable pull request contribution insight collection."
+                        },
+                        "requireProject": {
+                          "type": "boolean",
+                          "description": "Require every session and automation to run in a project."
                         },
                         "shouldSignCommits": {
                           "type": "boolean",
@@ -13183,7 +13187,7 @@
       "patch": {
         "operationId": "updateOrganizationSettings",
         "summary": "Update organization settings",
-        "description": "Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.",
+        "description": "Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.",
         "tags": [
           "Organizations"
         ],
@@ -13298,7 +13302,7 @@
                             },
                             "allowIntegrationHosts": {
                               "default": true,
-                              "description": "Allow the organization's MCP and git integration hosts.",
+                              "description": "Allow the hosts of the organization's connected git providers. MCP server hosts need a rule.",
                               "type": "boolean"
                             },
                             "rules": {
@@ -13411,7 +13415,7 @@
                         },
                         "fallbackToApiOnSubscriptionLimit": {
                           "type": "boolean",
-                          "description": "Use the API key or Tembo inference when every connected subscription is out of usage."
+                          "description": "Use the API key or Tembo inference when every connected subscription is out of usage, and Tembo inference when the API key is out of quota."
                         },
                         "featureMentionAuthor": {
                           "type": "boolean",
@@ -13451,6 +13455,10 @@
                         "pullRequestInsightsEnabled": {
                           "type": "boolean",
                           "description": "Enable or disable pull request contribution insight collection."
+                        },
+                        "requireProject": {
+                          "type": "boolean",
+                          "description": "Require every session and automation to run in a project."
                         },
                         "shouldSignCommits": {
                           "type": "boolean",
@@ -13545,7 +13553,7 @@
             }
           },
           "409": {
-            "description": "The egress policy changed since the `egressPolicy.revision` sent with this update",
+            "description": "Organization operation conflicts with existing state",
             "content": {
               "application/json": {
                 "schema": {
@@ -13708,84 +13716,6 @@
                     "type": "boolean",
                     "description": "Create agent pull requests as drafts by default."
                   },
-                  "egressPolicy": {
-                    "type": "object",
-                    "properties": {
-                      "mode": {
-                        "type": "string",
-                        "enum": [
-                          "unrestricted",
-                          "restricted"
-                        ],
-                        "description": "Required. `restricted` denies outbound traffic not allowed below; `unrestricted` allows everything."
-                      },
-                      "presets": {
-                        "default": [],
-                        "description": "Built-in host lists to allow.",
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "enum": [
-                            "github",
-                            "gitlab",
-                            "bitbucket",
-                            "npm",
-                            "pypi",
-                            "nix",
-                            "docker",
-                            "anthropic",
-                            "openai"
-                          ]
-                        }
-                      },
-                      "allowIntegrationHosts": {
-                        "default": true,
-                        "description": "Allow the organization's MCP and git integration hosts.",
-                        "type": "boolean"
-                      },
-                      "rules": {
-                        "default": [],
-                        "description": "Custom allowed hosts.",
-                        "maxItems": 200,
-                        "type": "array",
-                        "items": {
-                          "type": "object",
-                          "properties": {
-                            "host": {
-                              "type": "string",
-                              "maxLength": 260,
-                              "description": "Hostname, `*.example.com` wildcard, or public CIDR."
-                            },
-                            "ports": {
-                              "description": "Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.",
-                              "minItems": 1,
-                              "maxItems": 32,
-                              "type": "array",
-                              "items": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 65535
-                              }
-                            }
-                          },
-                          "required": [
-                            "host"
-                          ],
-                          "additionalProperties": false
-                        }
-                      },
-                      "revision": {
-                        "description": "The policy revision this change is based on, from a previous read. If the stored policy has changed since, the write fails with 409.",
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 9007199254740991
-                      }
-                    },
-                    "required": [
-                      "mode"
-                    ],
-                    "additionalProperties": false
-                  },
                   "enableCoderabbitBot": {
                     "type": "boolean",
                     "description": "Enable handling of CodeRabbit bot feedback."
@@ -13883,6 +13813,10 @@
                   "pullRequestInsightsEnabled": {
                     "type": "boolean",
                     "description": "Enable or disable pull request contribution insight collection."
+                  },
+                  "requireProject": {
+                    "type": "boolean",
+                    "description": "Require every session and automation to run in a project."
                   },
                   "shouldSignCommits": {
                     "type": "boolean",
@@ -26378,6 +26312,45 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "sourceSessionId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The session whose agent sent this message, when another session's agent sent it."
+                          },
+                          "bot": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The Bot that sent this message on its owner's behalf, if any."
                           }
                         },
                         "required": [
@@ -26396,7 +26369,9 @@
                           "updatedAt",
                           "richContent",
                           "slashCommand",
-                          "source"
+                          "source",
+                          "sourceSessionId",
+                          "bot"
                         ],
                         "additionalProperties": false
                       }
@@ -26776,6 +26751,45 @@
                             }
                           ]
                         },
+                        "sourceSessionId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The session whose agent sent this message, when another session's agent sent it."
+                        },
+                        "bot": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The Bot that sent this message on its owner's behalf, if any."
+                        },
                         "isQueued": {
                           "type": "boolean"
                         }
@@ -26797,6 +26811,8 @@
                         "richContent",
                         "slashCommand",
                         "source",
+                        "sourceSessionId",
+                        "bot",
                         "isQueued"
                       ],
                       "additionalProperties": false
@@ -27177,6 +27193,45 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "sourceSessionId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The session whose agent sent this message, when another session's agent sent it."
+                    },
+                    "bot": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The Bot that sent this message on its owner's behalf, if any."
                     }
                   },
                   "required": [
@@ -27195,7 +27250,9 @@
                     "updatedAt",
                     "richContent",
                     "slashCommand",
-                    "source"
+                    "source",
+                    "sourceSessionId",
+                    "bot"
                   ],
                   "additionalProperties": false
                 }
@@ -27453,6 +27510,45 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "sourceSessionId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The session whose agent sent this message, when another session's agent sent it."
+                    },
+                    "bot": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The Bot that sent this message on its owner's behalf, if any."
                     }
                   },
                   "required": [
@@ -27471,7 +27567,9 @@
                     "updatedAt",
                     "richContent",
                     "slashCommand",
-                    "source"
+                    "source",
+                    "sourceSessionId",
+                    "bot"
                   ],
                   "additionalProperties": false
                 }
@@ -30916,15 +31014,26 @@
                                 "color": {
                                   "type": "string",
                                   "enum": [
-                                    "neutral",
                                     "red",
                                     "orange",
-                                    "yellow",
+                                    "amber",
+                                    "lime",
                                     "green",
+                                    "emerald",
                                     "teal",
+                                    "sky",
                                     "blue",
+                                    "indigo",
+                                    "violet",
                                     "purple",
-                                    "pink"
+                                    "magenta",
+                                    "pink",
+                                    "brown",
+                                    "olive",
+                                    "slate",
+                                    "graphite",
+                                    "neutral",
+                                    "yellow"
                                   ]
                                 },
                                 "botIds": {
@@ -31198,6 +31307,10 @@
                       ]
                     },
                     "customSystemPrompt": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "botInstructions": {
                       "type": "string",
                       "maxLength": 4096
                     },
@@ -31589,15 +31702,26 @@
                                 "color": {
                                   "type": "string",
                                   "enum": [
-                                    "neutral",
                                     "red",
                                     "orange",
-                                    "yellow",
+                                    "amber",
+                                    "lime",
                                     "green",
+                                    "emerald",
                                     "teal",
+                                    "sky",
                                     "blue",
+                                    "indigo",
+                                    "violet",
                                     "purple",
-                                    "pink"
+                                    "magenta",
+                                    "pink",
+                                    "brown",
+                                    "olive",
+                                    "slate",
+                                    "graphite",
+                                    "neutral",
+                                    "yellow"
                                   ]
                                 },
                                 "botIds": {
@@ -31871,6 +31995,10 @@
                       ]
                     },
                     "customSystemPrompt": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "botInstructions": {
                       "type": "string",
                       "maxLength": 4096
                     },
@@ -32308,15 +32436,26 @@
                               "color": {
                                 "type": "string",
                                 "enum": [
-                                  "neutral",
                                   "red",
                                   "orange",
-                                  "yellow",
+                                  "amber",
+                                  "lime",
                                   "green",
+                                  "emerald",
                                   "teal",
+                                  "sky",
                                   "blue",
+                                  "indigo",
+                                  "violet",
                                   "purple",
-                                  "pink"
+                                  "magenta",
+                                  "pink",
+                                  "brown",
+                                  "olive",
+                                  "slate",
+                                  "graphite",
+                                  "neutral",
+                                  "yellow"
                                 ]
                               },
                               "botIds": {
@@ -32653,6 +32792,11 @@
                   },
                   "customSystemPrompt": {
                     "description": "Personal system instructions supplied to agents.",
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "botInstructions": {
+                    "description": "Instructions supplied to every Bot the user owns. Sessions do not get them.",
                     "type": "string",
                     "maxLength": 4096
                   },
@@ -37292,6 +37436,9 @@
                               },
                               "inProgress": {
                                 "type": "boolean"
+                              },
+                              "needsInput": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -37299,7 +37446,8 @@
                               "isCancelled",
                               "isCompleted",
                               "isFailed",
-                              "inProgress"
+                              "inProgress",
+                              "needsInput"
                             ],
                             "additionalProperties": false
                           }
@@ -37631,6 +37779,14 @@
               "type": "boolean"
             },
             "description": "Filter by whether a session is in one of the authenticated user's sidebar folders."
+          },
+          {
+            "in": "query",
+            "name": "needsInput",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Only sessions whose running agent turn is blocked on a question for the user."
           },
           {
             "in": "query",
@@ -38491,6 +38647,9 @@
                         },
                         "inProgress": {
                           "type": "boolean"
+                        },
+                        "needsInput": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -38498,7 +38657,8 @@
                         "isCancelled",
                         "isCompleted",
                         "isFailed",
-                        "inProgress"
+                        "inProgress",
+                        "needsInput"
                       ],
                       "additionalProperties": false
                     }
@@ -39617,6 +39777,9 @@
                         },
                         "inProgress": {
                           "type": "boolean"
+                        },
+                        "needsInput": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -39624,7 +39787,8 @@
                         "isCancelled",
                         "isCompleted",
                         "isFailed",
-                        "inProgress"
+                        "inProgress",
+                        "needsInput"
                       ],
                       "additionalProperties": false
                     }
@@ -40537,6 +40701,9 @@
                         },
                         "inProgress": {
                           "type": "boolean"
+                        },
+                        "needsInput": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -40544,7 +40711,8 @@
                         "isCancelled",
                         "isCompleted",
                         "isFailed",
-                        "inProgress"
+                        "inProgress",
+                        "needsInput"
                       ],
                       "additionalProperties": false
                     }
@@ -41498,6 +41666,9 @@
                         },
                         "inProgress": {
                           "type": "boolean"
+                        },
+                        "needsInput": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -41505,7 +41676,8 @@
                         "isCancelled",
                         "isCompleted",
                         "isFailed",
-                        "inProgress"
+                        "inProgress",
+                        "needsInput"
                       ],
                       "additionalProperties": false
                     }
@@ -42387,6 +42559,9 @@
                         },
                         "inProgress": {
                           "type": "boolean"
+                        },
+                        "needsInput": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -42394,7 +42569,8 @@
                         "isCancelled",
                         "isCompleted",
                         "isFailed",
-                        "inProgress"
+                        "inProgress",
+                        "needsInput"
                       ],
                       "additionalProperties": false
                     }
@@ -43775,6 +43951,9 @@
                         },
                         "inProgress": {
                           "type": "boolean"
+                        },
+                        "needsInput": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -43782,7 +43961,8 @@
                         "isCancelled",
                         "isCompleted",
                         "isFailed",
-                        "inProgress"
+                        "inProgress",
+                        "needsInput"
                       ],
                       "additionalProperties": false
                     }
@@ -44449,6 +44629,19 @@
               "maximum": 100
             },
             "description": "Maximum number of items to return in one page. Use nextCursor from the response to fetch more items."
+          },
+          {
+            "in": "query",
+            "name": "excludeEventTypes",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "description": "Omit these event types from the event collection, supplied as comma-separated values."
           },
           {
             "in": "query",
@@ -45989,6 +46182,9 @@
                                       },
                                       "inProgress": {
                                         "type": "boolean"
+                                      },
+                                      "needsInput": {
+                                        "type": "boolean"
                                       }
                                     },
                                     "required": [
@@ -45996,7 +46192,8 @@
                                       "isCancelled",
                                       "isCompleted",
                                       "isFailed",
-                                      "inProgress"
+                                      "inProgress",
+                                      "needsInput"
                                     ],
                                     "additionalProperties": false
                                   },
@@ -46257,15 +46454,26 @@
                                   "color": {
                                     "type": "string",
                                     "enum": [
-                                      "neutral",
                                       "red",
                                       "orange",
-                                      "yellow",
+                                      "amber",
+                                      "lime",
                                       "green",
+                                      "emerald",
                                       "teal",
+                                      "sky",
                                       "blue",
+                                      "indigo",
+                                      "violet",
                                       "purple",
-                                      "pink"
+                                      "magenta",
+                                      "pink",
+                                      "brown",
+                                      "olive",
+                                      "slate",
+                                      "graphite",
+                                      "neutral",
+                                      "yellow"
                                     ]
                                   }
                                 },
@@ -46696,6 +46904,9 @@
                                 },
                                 "inProgress": {
                                   "type": "boolean"
+                                },
+                                "needsInput": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -46703,7 +46914,8 @@
                                 "isCancelled",
                                 "isCompleted",
                                 "isFailed",
-                                "inProgress"
+                                "inProgress",
+                                "needsInput"
                               ],
                               "additionalProperties": false
                             },
@@ -46964,15 +47176,26 @@
                             "color": {
                               "type": "string",
                               "enum": [
-                                "neutral",
                                 "red",
                                 "orange",
-                                "yellow",
+                                "amber",
+                                "lime",
                                 "green",
+                                "emerald",
                                 "teal",
+                                "sky",
                                 "blue",
+                                "indigo",
+                                "violet",
                                 "purple",
-                                "pink"
+                                "magenta",
+                                "pink",
+                                "brown",
+                                "olive",
+                                "slate",
+                                "graphite",
+                                "neutral",
+                                "yellow"
                               ]
                             }
                           },
@@ -47492,17 +47715,28 @@
                           "color": {
                             "type": "string",
                             "enum": [
-                              "neutral",
                               "red",
                               "orange",
-                              "yellow",
+                              "amber",
+                              "lime",
                               "green",
+                              "emerald",
                               "teal",
+                              "sky",
                               "blue",
+                              "indigo",
+                              "violet",
                               "purple",
-                              "pink"
+                              "magenta",
+                              "pink",
+                              "brown",
+                              "olive",
+                              "slate",
+                              "graphite",
+                              "neutral",
+                              "yellow"
                             ],
-                            "description": "Folder icon color, from the same palette as project icons."
+                            "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
                           },
                           "createdAt": {
                             "type": "string",
@@ -47625,17 +47859,28 @@
                     "color": {
                       "type": "string",
                       "enum": [
-                        "neutral",
                         "red",
                         "orange",
-                        "yellow",
+                        "amber",
+                        "lime",
                         "green",
+                        "emerald",
                         "teal",
+                        "sky",
                         "blue",
+                        "indigo",
+                        "violet",
                         "purple",
-                        "pink"
+                        "magenta",
+                        "pink",
+                        "brown",
+                        "olive",
+                        "slate",
+                        "graphite",
+                        "neutral",
+                        "yellow"
                       ],
-                      "description": "Folder icon color, from the same palette as project icons."
+                      "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
                     },
                     "createdAt": {
                       "type": "string",
@@ -47732,18 +47977,29 @@
                     "description": "Folder name shown in the sidebar."
                   },
                   "color": {
-                    "description": "Folder icon color. Defaults to neutral.",
+                    "description": "Folder icon color. Defaults to slate.",
                     "type": "string",
                     "enum": [
-                      "neutral",
                       "red",
                       "orange",
-                      "yellow",
+                      "amber",
+                      "lime",
                       "green",
+                      "emerald",
                       "teal",
+                      "sky",
                       "blue",
+                      "indigo",
+                      "violet",
                       "purple",
-                      "pink"
+                      "magenta",
+                      "pink",
+                      "brown",
+                      "olive",
+                      "slate",
+                      "graphite",
+                      "neutral",
+                      "yellow"
                     ]
                   }
                 },
@@ -47789,17 +48045,28 @@
                     "color": {
                       "type": "string",
                       "enum": [
-                        "neutral",
                         "red",
                         "orange",
-                        "yellow",
+                        "amber",
+                        "lime",
                         "green",
+                        "emerald",
                         "teal",
+                        "sky",
                         "blue",
+                        "indigo",
+                        "violet",
                         "purple",
-                        "pink"
+                        "magenta",
+                        "pink",
+                        "brown",
+                        "olive",
+                        "slate",
+                        "graphite",
+                        "neutral",
+                        "yellow"
                       ],
-                      "description": "Folder icon color, from the same palette as project icons."
+                      "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
                     },
                     "createdAt": {
                       "type": "string",
@@ -47910,17 +48177,28 @@
                   "color": {
                     "type": "string",
                     "enum": [
-                      "neutral",
                       "red",
                       "orange",
-                      "yellow",
+                      "amber",
+                      "lime",
                       "green",
+                      "emerald",
                       "teal",
+                      "sky",
                       "blue",
+                      "indigo",
+                      "violet",
                       "purple",
-                      "pink"
+                      "magenta",
+                      "pink",
+                      "brown",
+                      "olive",
+                      "slate",
+                      "graphite",
+                      "neutral",
+                      "yellow"
                     ],
-                    "description": "Folder icon color, from the same palette as project icons."
+                    "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
                   },
                   "placement": {
                     "description": "Where to put this folder in your sidebar folder list. Pinned folders are ordered with updatePin instead.",
@@ -48327,7 +48605,7 @@
               "minLength": 1,
               "maxLength": 200
             },
-            "description": "Search names, descriptions and content, ranked by relevance."
+            "description": "Keywords to search names, descriptions and content, ranked by relevance. A memory matches any keyword, so include synonyms and related terms, e.g. \"deploy release rollout\"."
           }
         ]
       },
@@ -57986,6 +58264,27 @@
           },
           {
             "in": "query",
+            "name": "excludeApprovedAuthorIds",
+            "schema": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "Exclude approved pull requests by these comma-separated provider:identifier author values."
+          },
+          {
+            "in": "query",
+            "name": "excludeDrafts",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "When true, exclude draft pull requests."
+          },
+          {
+            "in": "query",
             "name": "excludeOrganizationName",
             "schema": {
               "type": "string",
@@ -59895,6 +60194,23 @@
                     "agentOptions": {
                       "$ref": "#/components/schemas/AgentOptionsInput"
                     },
+                    "inferenceSource": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "personal",
+                            "organization",
+                            "api_key",
+                            "tembo_inference"
+                          ],
+                          "description": "Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "mcpServers": {
                       "maxItems": 100,
                       "type": "array",
@@ -60063,6 +60379,7 @@
                     "instructions",
                     "agent",
                     "agentOptions",
+                    "inferenceSource",
                     "mcpServers",
                     "userState",
                     "codeRepositories",
@@ -60192,6 +60509,23 @@
                   "agentOptions": {
                     "description": "Automation-specific runtime options, such as reasoning effort.",
                     "$ref": "#/components/schemas/AgentOptionsInput"
+                  },
+                  "inferenceSource": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "personal",
+                          "organization",
+                          "api_key",
+                          "tembo_inference"
+                        ],
+                        "description": "Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "sandboxSize": {
                     "description": "Workspace VM size used for automation runs.",
@@ -61175,6 +61509,23 @@
                     "agentOptions": {
                       "$ref": "#/components/schemas/AgentOptionsInput"
                     },
+                    "inferenceSource": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "personal",
+                            "organization",
+                            "api_key",
+                            "tembo_inference"
+                          ],
+                          "description": "Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "mcpServers": {
                       "maxItems": 100,
                       "type": "array",
@@ -61343,6 +61694,7 @@
                     "instructions",
                     "agent",
                     "agentOptions",
+                    "inferenceSource",
                     "mcpServers",
                     "userState",
                     "codeRepositories",
@@ -61625,6 +61977,23 @@
                     "agentOptions": {
                       "$ref": "#/components/schemas/AgentOptionsInput"
                     },
+                    "inferenceSource": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "personal",
+                            "organization",
+                            "api_key",
+                            "tembo_inference"
+                          ],
+                          "description": "Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "mcpServers": {
                       "maxItems": 100,
                       "type": "array",
@@ -61793,6 +62162,7 @@
                     "instructions",
                     "agent",
                     "agentOptions",
+                    "inferenceSource",
                     "mcpServers",
                     "userState",
                     "codeRepositories",
@@ -61968,6 +62338,23 @@
                   "agentOptions": {
                     "description": "Change agent-specific runtime options, such as reasoning effort.",
                     "$ref": "#/components/schemas/AgentOptionsInput"
+                  },
+                  "inferenceSource": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "personal",
+                          "organization",
+                          "api_key",
+                          "tembo_inference"
+                        ],
+                        "description": "Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "userState": {
                     "description": "Replace the user-managed persistent automation state.",
@@ -62779,6 +63166,23 @@
                     "agentOptions": {
                       "$ref": "#/components/schemas/AgentOptionsInput"
                     },
+                    "inferenceSource": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "personal",
+                            "organization",
+                            "api_key",
+                            "tembo_inference"
+                          ],
+                          "description": "Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "mcpServers": {
                       "maxItems": 100,
                       "type": "array",
@@ -62947,6 +63351,7 @@
                     "instructions",
                     "agent",
                     "agentOptions",
+                    "inferenceSource",
                     "mcpServers",
                     "userState",
                     "codeRepositories",

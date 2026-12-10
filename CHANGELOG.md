@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.36.0](https://github.com/tembo/sdk/compare/v0.35.0...v0.36.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 46 breaking changes to the SDK surface.
+    - enum-values `GET /v1/folders→.items[].color` — values differ — only after: [amber, brown, emerald, graphite, indigo, lime, magenta, olive], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/pins→.resources[]|PinListResponse.UnionMember3.resource.color` — values differ — only after: [amber, brown, emerald, graphite, indigo, lime, magenta, olive], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/users/{p}/settings→.appSidebarPreferences.botFoldersByWorkspace{}[].color` — values differ — only after: [amber, brown, emerald, graphite, indigo, lime, magenta, olive], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - …and 43 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (82 changes) ([f10b775](https://github.com/tembo/sdk/commit/f10b775c48da46a2484a6818335709c98c4669bb))
+
+
+### Chores
+
+* **sdk:** refresh public OpenAPI for v0.2.918 ([5417861](https://github.com/tembo/sdk/commit/5417861d6c84b845daa1fde3026cbb2535bf8004))
+
 ## [0.35.0](https://github.com/tembo/sdk/compare/v0.34.0...v0.35.0) (2026-12-08)
 
 

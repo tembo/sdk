@@ -480,6 +480,10 @@ export interface SessionListParams {
    */
   inFolder?: boolean;
   /**
+   * Only sessions whose running agent turn is blocked on a question for the user.
+   */
+  needsInput?: boolean;
+  /**
    * Filter sessions created by this session.
    * @format uuid
    * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -744,6 +748,7 @@ export namespace SessionListResponse {
       isCompleted: boolean;
       isFailed: boolean;
       inProgress: boolean;
+      needsInput: boolean;
       current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
     }
   }
@@ -1198,6 +1203,7 @@ export namespace SessionCreateResponse {
     isCompleted: boolean;
     isFailed: boolean;
     inProgress: boolean;
+    needsInput: boolean;
     current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
   }
 }
@@ -1482,6 +1488,7 @@ export namespace SessionRetrieveResponse {
     isCompleted: boolean;
     isFailed: boolean;
     inProgress: boolean;
+    needsInput: boolean;
     current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
   }
 }
@@ -1881,6 +1888,7 @@ export namespace SessionUpdateResponse {
     isCompleted: boolean;
     isFailed: boolean;
     inProgress: boolean;
+    needsInput: boolean;
     current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
   }
 }
@@ -2194,6 +2202,7 @@ export namespace SessionForkResponse {
     isCompleted: boolean;
     isFailed: boolean;
     inProgress: boolean;
+    needsInput: boolean;
     current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
   }
 }
@@ -2526,6 +2535,7 @@ export namespace SessionImportResponse {
     isCompleted: boolean;
     isFailed: boolean;
     inProgress: boolean;
+    needsInput: boolean;
     current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
   }
 }
@@ -2576,6 +2586,7 @@ export namespace SessionStopResponse {
     isCompleted: boolean;
     isFailed: boolean;
     inProgress: boolean;
+    needsInput: boolean;
     current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
   }
 }
@@ -2592,6 +2603,10 @@ export interface SessionListEventsParams {
    * @maximum 100
    */
   limit?: number;
+  /**
+   * Omit these event types from the event collection, supplied as comma-separated values.
+   */
+  excludeEventTypes?: Array<string>;
   /**
    * Filter by message ID, or "null" for session-level events.
    */
