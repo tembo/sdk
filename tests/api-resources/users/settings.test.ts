@@ -52,6 +52,7 @@ describe.concurrent('resource settings', () => {
         defaultFastMode: false,
         followUpBehavior: 'queue',
         customSystemPrompt: '',
+        botInstructions: '',
         fallbackToApiOnSubscriptionLimit: false,
       });
     },

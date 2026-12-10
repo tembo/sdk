@@ -82,6 +82,10 @@ export interface SettingRetrieveResponse {
    * @maxLength 4096
    */
   customSystemPrompt?: string;
+  /**
+   * @maxLength 4096
+   */
+  botInstructions?: string;
   fallbackToApiOnSubscriptionLimit?: boolean;
 }
 
@@ -167,7 +171,27 @@ export namespace SettingRetrieveResponse {
     export interface BotFoldersByWorkspace {
       id: string;
       name: string;
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'red'
+        | 'orange'
+        | 'amber'
+        | 'lime'
+        | 'green'
+        | 'emerald'
+        | 'teal'
+        | 'sky'
+        | 'blue'
+        | 'indigo'
+        | 'violet'
+        | 'purple'
+        | 'magenta'
+        | 'pink'
+        | 'brown'
+        | 'olive'
+        | 'slate'
+        | 'graphite'
+        | 'neutral'
+        | 'yellow';
       botIds: Array<string>;
     }
   }
@@ -349,6 +373,11 @@ export interface SettingUpdateParams {
    */
   customSystemPrompt?: string;
   /**
+   * Instructions supplied to every Bot the user owns. Sessions do not get them.
+   * @maxLength 4096
+   */
+  botInstructions?: string;
+  /**
    * Use the API key or Tembo inference when your subscriptions run out. Overrides the organization setting; null uses the organization setting.
    */
   fallbackToApiOnSubscriptionLimit?: boolean | null;
@@ -482,7 +511,27 @@ export namespace SettingUpdateParams {
        * @maxLength 100
        */
       name: string;
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'red'
+        | 'orange'
+        | 'amber'
+        | 'lime'
+        | 'green'
+        | 'emerald'
+        | 'teal'
+        | 'sky'
+        | 'blue'
+        | 'indigo'
+        | 'violet'
+        | 'purple'
+        | 'magenta'
+        | 'pink'
+        | 'brown'
+        | 'olive'
+        | 'slate'
+        | 'graphite'
+        | 'neutral'
+        | 'yellow';
       /**
        * @maxItems 500
        */
@@ -657,6 +706,10 @@ export interface SettingUpdateResponse {
    * @maxLength 4096
    */
   customSystemPrompt?: string;
+  /**
+   * @maxLength 4096
+   */
+  botInstructions?: string;
   fallbackToApiOnSubscriptionLimit?: boolean;
 }
 
@@ -742,7 +795,27 @@ export namespace SettingUpdateResponse {
     export interface BotFoldersByWorkspace {
       id: string;
       name: string;
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'red'
+        | 'orange'
+        | 'amber'
+        | 'lime'
+        | 'green'
+        | 'emerald'
+        | 'teal'
+        | 'sky'
+        | 'blue'
+        | 'indigo'
+        | 'violet'
+        | 'purple'
+        | 'magenta'
+        | 'pink'
+        | 'brown'
+        | 'olive'
+        | 'slate'
+        | 'graphite'
+        | 'neutral'
+        | 'yellow';
       botIds: Array<string>;
     }
   }

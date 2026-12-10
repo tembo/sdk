@@ -126,7 +126,7 @@ export interface MemoryListParams {
   limit?: number;
   type?: 'user' | 'feedback' | 'project' | 'reference';
   /**
-   * Search names, descriptions and content, ranked by relevance.
+   * Keywords to search names, descriptions and content, ranked by relevance. A memory matches any keyword, so include synonyms and related terms, e.g. "deploy release rollout".
    * @minLength 1
    * @maxLength 200
    */

@@ -41,6 +41,7 @@ describe.concurrent('resource sessions', () => {
         includeArchived: true,
         includeTotal: false,
         inFolder: true,
+        needsInput: true,
         parentSessionId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
         parentSessionIds: ['7c9e6679-7425-40de-944b-e07fc1f90ae7'],
         participant: ['participant'],
@@ -193,6 +194,7 @@ describe.concurrent('resource sessions', () => {
       const session = await client.sessions.listEvents('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
         cursor: 'cursor',
         limit: 50,
+        excludeEventTypes: ['excludeEventType'],
         messageId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
         after: 'after',
       });
