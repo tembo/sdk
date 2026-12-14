@@ -138,8 +138,9 @@ test('publishing uses the Scalar release workflow and trusted publishing', () =>
   const workflow = readFileSync(new URL('../.github/workflows/release-please.yml', import.meta.url), 'utf8');
   assert.match(workflow, /^  publish:/m);
   assert.match(workflow, /id-token: write/);
-  assert.match(workflow, /needs\.release-please\.outputs\.release_created == 'true'/);
-  assert.match(workflow, /ref: \$\{\{ needs\.release-please\.outputs\.tag_name \}\}/);
+  assert.match(workflow, /release:\s*types: \[published\]/);
+  assert.match(workflow, /needs\.release\.outputs\.tag_name != ''/);
+  assert.match(workflow, /ref: \$\{\{ needs\.release\.outputs\.tag_name \}\}/);
   assert.match(workflow, /npm install -g npm@11/);
   assert.doesNotMatch(workflow, /secrets\.NPM_TOKEN/);
 });
