@@ -8,9 +8,9 @@ This SDK is configured with the `manual` versioning policy.
 
 ## Branches and releases
 
-This repository follows a three-branch flow, managed by the Scalar platform together
-with the generated workflows (which need only the default `GITHUB_TOKEN` — no extra
-token required):
+This repository follows a three-branch flow, managed by the Scalar platform (through the
+Scalar GitHub app) together with the generated workflows (which need only the default
+`GITHUB_TOKEN` — no extra token required):
 
 - **`scalar-generated`** — pristine generator output. Pushed by the Scalar platform; do
   not commit here.
@@ -23,9 +23,11 @@ token required):
 
 Release PRs are opened by the Scalar platform from `scalar-next` against the default
 branch — so the PR diff shows the full pending release — and are versioned from
-[Conventional Commits](https://www.conventionalcommits.org). Merging a release PR tags the
-release, publishes it, and syncs the version bump and changelog back to `scalar-next`.
-Pre-1.0, breaking changes bump the minor version.
+[Conventional Commits](https://www.conventionalcommits.org). When a release PR merges, the
+Scalar platform creates the release tag and GitHub Release with the Scalar GitHub app and
+merges the version bump and changelog back into `scalar-next`; publishing that GitHub
+Release starts the release workflow, which publishes it. Pre-1.0, breaking changes bump the
+minor version.
 
 ### Choosing an exact version
 
@@ -71,9 +73,21 @@ different fixes:
 ### Repository prerequisites
 
 - Branch protection on `scalar-next` and the default branch must allow the Scalar
-  platform and the `github-actions` bot to push (or be left unprotected); the default
-  branch only ever advances by merging release PRs, and `scalar-next` receives each
-  released state back from the release workflow.
+  platform to push (or be left unprotected); the default branch only ever advances by
+  merging release PRs, and `scalar-next` receives each released state back from the
+  Scalar platform.
+- **If a ruleset restricts creating tags** (a `v*` tag rule with "Restrict creations", for
+  example), **add the Scalar GitHub app to that ruleset's bypass list.** The Scalar
+  platform creates every release tag with the app, and a ruleset that blocks it holds the
+  release back: the release PR stays merged, but no tag, GitHub Release, or publish
+  follows. Once the app is allowed through, the platform cuts the release on the next push
+  to `scalar-next` or the default branch.
+- **The release workflow runs at the release tag.** A GitHub environment the publish job
+  uses has to admit `v*` tags: "Protected branches only" never admits a tag, so choose
+  "Selected branches and tags" and add a `v*` tag rule. And a published release starts every
+  workflow in the tagged commit that runs on `release` or on a tag push, so remove any such
+  workflow left over from a previous release setup, or it publishes each release a second
+  time.
 - **`scalar-next` must not enable "Require linear history."** The Scalar platform merges each
   regeneration into it, and merges a resolved conflict back the same way; the release sync
   adds another merge whenever a release PR is squash- or rebase-merged. That setting rejects
@@ -82,9 +96,9 @@ different fixes:
   permissions and never create pull requests.
 - If this package publishes through OIDC trusted publishing (for example PyPI or npm),
   register the trusted publisher on the registry against the **`release-please.yml`**
-  workflow filename. Merging a release PR publishes from the `publish` job inside that
-  same workflow run (checked out at the released tag), so the automated path's OIDC
-  claims name that file — and, because nothing is dispatched, releasing works from any
+  workflow filename. Each release publishes from the `publish` job inside that workflow,
+  which runs at the release tag, so the automated path's OIDC claims name that file —
+  and, because nothing is dispatched, releasing works from any
   release branch, not only the repository default branch. `sdk-release.yml` exists for
   manual re-publishes at an existing tag; register it as an additional trusted publisher
   only if you use it. If the publish job is configured with a deployment environment,

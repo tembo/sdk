@@ -26866,6 +26866,25 @@
               }
             }
           },
+          "402": {
+            "description": "The workspace is out of credits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
           "403": {
             "description": "Creating a message requires credentials associated with a user.",
             "content": {

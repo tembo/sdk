@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.36.1](https://github.com/tembo/sdk/compare/v0.36.0...v0.36.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **sdk:** verify Scalar-managed npm release workflow ([8306a7f](https://github.com/tembo/sdk/commit/8306a7f0f1f01cdc0cbf70442fc990c44fa612d2))
+
+
+### Chores
+
+* **api:** update generated SDK content ([def8c7c](https://github.com/tembo/sdk/commit/def8c7c55df18afc1e81dfe0151fffcdc8287b21))
+* **sdk:** refresh public OpenAPI for v0.2.922 ([433c6a4](https://github.com/tembo/sdk/commit/433c6a41a90195504829341bdb4aa25f8b34575c))
+
 ## [0.36.0](https://github.com/tembo/sdk/compare/v0.35.0...v0.36.0) (2026-12-10)
 
 
