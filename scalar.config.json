@@ -999,6 +999,140 @@
           "path": "/v1/live"
         }
       }
+    },
+    "bots": {
+      "methods": {
+        "list": "get /v1/bots",
+        "create": {
+          "kind": "http",
+          "endpoint": "post /v1/bots",
+          "verb": "post",
+          "path": "/v1/bots",
+          "bodyParamName": "body"
+        },
+        "retrieve": "get /v1/bots/{botId}",
+        "update": {
+          "kind": "http",
+          "endpoint": "patch /v1/bots/{botId}",
+          "verb": "patch",
+          "path": "/v1/bots/{botId}",
+          "bodyParamName": "body"
+        },
+        "delete": "delete /v1/bots/{botId}",
+        "stop": "post /v1/bots/{botId}/stop"
+      },
+      "subresources": {
+        "models": {
+          "methods": {
+            "list": "get /v1/bots/models"
+          }
+        },
+        "messages": {
+          "methods": {
+            "list": "get /v1/bots/{botId}/messages",
+            "create": {
+              "kind": "http",
+              "endpoint": "post /v1/bots/{botId}/messages",
+              "verb": "post",
+              "path": "/v1/bots/{botId}/messages",
+              "bodyParamName": "body"
+            }
+          }
+        },
+        "exchanges": {
+          "methods": {
+            "list": "get /v1/bots/{botId}/exchanges/{peerId}"
+          }
+        },
+        "routines": {
+          "methods": {
+            "list": "get /v1/bots/{botId}/routines",
+            "create": {
+              "kind": "http",
+              "endpoint": "post /v1/bots/{botId}/routines",
+              "verb": "post",
+              "path": "/v1/bots/{botId}/routines",
+              "bodyParamName": "body"
+            },
+            "update": {
+              "kind": "http",
+              "endpoint": "patch /v1/bots/{botId}/routines/{routineId}",
+              "verb": "patch",
+              "path": "/v1/bots/{botId}/routines/{routineId}",
+              "bodyParamName": "body"
+            },
+            "delete": "delete /v1/bots/{botId}/routines/{routineId}"
+          }
+        },
+        "icon": {
+          "methods": {
+            "retrieve": "get /v1/bots/{botId}/icon",
+            "update": {
+              "kind": "http",
+              "endpoint": "put /v1/bots/{botId}/icon",
+              "verb": "put",
+              "path": "/v1/bots/{botId}/icon",
+              "bodyParamName": "body"
+            },
+            "delete": "delete /v1/bots/{botId}/icon"
+          }
+        },
+        "shares": {
+          "methods": {
+            "list": "get /v1/bots/{botId}/sharing",
+            "create": {
+              "kind": "http",
+              "endpoint": "post /v1/bots/{botId}/sharing",
+              "verb": "post",
+              "path": "/v1/bots/{botId}/sharing",
+              "bodyParamName": "body"
+            },
+            "delete": "delete /v1/bots/{botId}/sharing/{shareId}"
+          }
+        },
+        "mcp_requests": {
+          "methods": {
+            "list": "get /v1/bots/{botId}/mcp-requests",
+            "enable": "post /v1/bots/{botId}/mcp-requests/{requestId}/enable",
+            "remove": "post /v1/bots/{botId}/mcp-requests/{requestId}/remove",
+            "connect": {
+              "kind": "http",
+              "endpoint": "post /v1/bots/{botId}/mcp-requests/{requestId}/connect",
+              "verb": "post",
+              "path": "/v1/bots/{botId}/mcp-requests/{requestId}/connect",
+              "bodyParamName": "body"
+            },
+            "dismiss": "post /v1/bots/{botId}/mcp-requests/{requestId}/dismiss"
+          }
+        },
+        "slack": {
+          "methods": {
+            "retrieve": "get /v1/bots/{botId}/slack",
+            "create": {
+              "kind": "http",
+              "endpoint": "post /v1/bots/{botId}/slack",
+              "verb": "post",
+              "path": "/v1/bots/{botId}/slack",
+              "bodyParamName": "body"
+            },
+            "delete": "delete /v1/bots/{botId}/slack",
+            "connect_configuration": {
+              "kind": "http",
+              "endpoint": "put /v1/bots/slack/app-configuration",
+              "verb": "put",
+              "path": "/v1/bots/slack/app-configuration",
+              "bodyParamName": "body"
+            },
+            "complete_install": {
+              "kind": "http",
+              "endpoint": "post /v1/bots/slack/install",
+              "verb": "post",
+              "path": "/v1/bots/slack/install",
+              "bodyParamName": "body"
+            }
+          }
+        }
+      }
     }
   },
   "targets": {
@@ -1018,7 +1152,9 @@
   "environments": {
     "production": "https://api.tembo.io"
   },
-  "environmentOrder": ["production"],
+  "environmentOrder": [
+    "production"
+  ],
   "clientSettings": {
     "opts": {
       "apiKey": {
