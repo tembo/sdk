@@ -46,6 +46,13 @@ import {
   type ShareCreateParams,
   type ShareDeleteParams,
 } from './shares';
+import * as McpServersAPI from './mcp-servers/mcp-servers';
+import {
+  McpServers,
+  type McpServerListResponse,
+  type McpServerRemoveResponse,
+  type McpServerRemoveParams,
+} from './mcp-servers/mcp-servers';
 import * as McpRequestsAPI from './mcp-requests';
 import {
   McpRequests,
@@ -79,6 +86,7 @@ export class Bots extends APIResource {
   routines: RoutinesAPI.Routines = new RoutinesAPI.Routines(this._client);
   icon: IconAPI.Icon = new IconAPI.Icon(this._client);
   shares: SharesAPI.Shares = new SharesAPI.Shares(this._client);
+  mcpServers: McpServersAPI.McpServers = new McpServersAPI.McpServers(this._client);
   mcpRequests: McpRequestsAPI.McpRequests = new McpRequestsAPI.McpRequests(this._client);
   slack: SlackAPI.Slack = new SlackAPI.Slack(this._client);
 
@@ -284,6 +292,10 @@ export namespace BotListResponse {
     export interface RunningSession {
       id: string;
       title: string;
+      /**
+       * Whether the session is paused on questions for a person.
+       */
+      needsInput: boolean;
     }
   }
 }
@@ -682,6 +694,7 @@ Bots.Exchanges = Exchanges;
 Bots.Routines = Routines;
 Bots.Icon = Icon;
 Bots.Shares = Shares;
+Bots.McpServers = McpServers;
 Bots.McpRequests = McpRequests;
 Bots.Slack = Slack;
 
@@ -746,6 +759,13 @@ export declare namespace Bots {
     type ShareListParams as ShareListParams,
     type ShareCreateParams as ShareCreateParams,
     type ShareDeleteParams as ShareDeleteParams,
+  };
+
+  export {
+    McpServers as McpServers,
+    type McpServerListResponse as McpServerListResponse,
+    type McpServerRemoveResponse as McpServerRemoveResponse,
+    type McpServerRemoveParams as McpServerRemoveParams,
   };
 
   export {

@@ -260,16 +260,6 @@ import {
   type BillingListUsageParams,
 } from './resources/billing';
 import {
-  Folders,
-  type FolderListResponse,
-  type FolderCreateResponse,
-  type FolderUpdateResponse,
-  type FolderDeleteResponse,
-  type FolderCreateParams,
-  type FolderUpdateParams,
-} from './resources/folders';
-import { Live, type LiveAuthorizeResponse, type LiveConnectParams } from './resources/live/live';
-import {
   Budgets,
   type BudgetListResponse,
   type BudgetCreateResponse,
@@ -279,6 +269,16 @@ import {
   type BudgetCreateParams,
   type BudgetUpdateParams,
 } from './resources/budgets';
+import {
+  Folders,
+  type FolderListResponse,
+  type FolderCreateResponse,
+  type FolderUpdateResponse,
+  type FolderDeleteResponse,
+  type FolderCreateParams,
+  type FolderUpdateParams,
+} from './resources/folders';
+import { Live, type LiveAuthorizeResponse, type LiveConnectParams } from './resources/live/live';
 import {
   Bots,
   type BotListResponse,
@@ -1358,9 +1358,9 @@ export class Tembo {
   repositories: Repositories = new Repositories(this);
   integrations: Integrations = new Integrations(this);
   billing: Billing = new Billing(this);
+  budgets: Budgets = new Budgets(this);
   folders: Folders = new Folders(this);
   live: Live = new Live(this);
-  budgets: Budgets = new Budgets(this);
   bots: Bots = new Bots(this);
 }
 
@@ -1384,9 +1384,9 @@ Tembo.Automations = Automations;
 Tembo.Repositories = Repositories;
 Tembo.Integrations = Integrations;
 Tembo.Billing = Billing;
+Tembo.Budgets = Budgets;
 Tembo.Folders = Folders;
 Tembo.Live = Live;
-Tembo.Budgets = Budgets;
 Tembo.Bots = Bots;
 
 export declare namespace Tembo {
@@ -1649,6 +1649,17 @@ export declare namespace Tembo {
   };
 
   export {
+    Budgets as Budgets,
+    type BudgetListResponse as BudgetListResponse,
+    type BudgetCreateResponse as BudgetCreateResponse,
+    type BudgetRetrieveResponse as BudgetRetrieveResponse,
+    type BudgetUpdateResponse as BudgetUpdateResponse,
+    type BudgetDeleteResponse as BudgetDeleteResponse,
+    type BudgetCreateParams as BudgetCreateParams,
+    type BudgetUpdateParams as BudgetUpdateParams,
+  };
+
+  export {
     Folders as Folders,
     type FolderListResponse as FolderListResponse,
     type FolderCreateResponse as FolderCreateResponse,
@@ -1662,17 +1673,6 @@ export declare namespace Tembo {
     Live as Live,
     type LiveAuthorizeResponse as LiveAuthorizeResponse,
     type LiveConnectParams as LiveConnectParams,
-  };
-
-  export {
-    Budgets as Budgets,
-    type BudgetListResponse as BudgetListResponse,
-    type BudgetCreateResponse as BudgetCreateResponse,
-    type BudgetRetrieveResponse as BudgetRetrieveResponse,
-    type BudgetUpdateResponse as BudgetUpdateResponse,
-    type BudgetDeleteResponse as BudgetDeleteResponse,
-    type BudgetCreateParams as BudgetCreateParams,
-    type BudgetUpdateParams as BudgetUpdateParams,
   };
 
   export {
