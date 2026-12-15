@@ -132,8 +132,8 @@ export namespace BillingRetrieveResponse {
   export namespace Balance {
     export interface LastTransaction {
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       amount: number;
       /**

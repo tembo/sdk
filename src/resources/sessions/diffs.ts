@@ -86,8 +86,8 @@ export interface DiffListResponse {
 export namespace DiffListResponse {
   export interface Item {
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     additions: number;
     baselineSha: string | null;
@@ -98,8 +98,8 @@ export namespace DiffListResponse {
      */
     capturedAt: string;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     changedFiles: number;
     /**
@@ -108,8 +108,8 @@ export namespace DiffListResponse {
      */
     codeRepositoryId: string | null;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     deletions: number;
     hasChanges: boolean;
@@ -127,8 +127,8 @@ export namespace DiffListResponse {
      */
     sessionId: string;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     untrackedFiles: number;
   }
@@ -144,8 +144,8 @@ export interface DiffRetrieveParams {
 
 export interface DiffRetrieveResponse {
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   additions: number;
   baselineSha: string | null;
@@ -156,8 +156,8 @@ export interface DiffRetrieveResponse {
    */
   capturedAt: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   changedFiles: number;
   /**
@@ -166,8 +166,8 @@ export interface DiffRetrieveResponse {
    */
   codeRepositoryId: string | null;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   deletions: number;
   hasChanges: boolean;
@@ -185,8 +185,8 @@ export interface DiffRetrieveResponse {
    */
   sessionId: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   untrackedFiles: number;
   data: string;

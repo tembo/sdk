@@ -24,6 +24,7 @@ describe.concurrent('resource memories', () => {
       const memory = await client.memories.list({
         cursor: 'cursor',
         limit: 50,
+        whose: 'yours',
         type: 'user',
         query: 'query',
       });
@@ -38,11 +39,21 @@ describe.concurrent('resource memories', () => {
     });
   });
   smokeCase(
-    'memories.retrieve:single',
+    'memories.retrieve:required',
     { operation: 'retrieve', path: '/v1/memories/{name}' },
-    'retrieve',
+    'retrieve: only required params',
     async () => {
       const memory = await client.memories.retrieve('name');
+    },
+  );
+  smokeCase(
+    'memories.retrieve:all',
+    { operation: 'retrieve', path: '/v1/memories/{name}' },
+    'retrieve: required and optional params',
+    async () => {
+      const memory = await client.memories.retrieve('name', {
+        whose: 'yours',
+      });
     },
   );
   smokeCase(

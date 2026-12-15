@@ -154,18 +154,18 @@ export namespace InsightRetrieveResponse {
   export namespace Data {
     export interface Summary {
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       tasksCompleted: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsCreated: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsMerged: number;
       /**
@@ -194,19 +194,19 @@ export namespace InsightRetrieveResponse {
        */
       month: string;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsWithTembo: number;
       prsWithoutTembo: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsMerged: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsCreated: number;
       temboContribution: number;
@@ -257,18 +257,18 @@ export namespace InsightUpdateResponse {
   export namespace Data {
     export interface Summary {
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       tasksCompleted: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsCreated: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsMerged: number;
       /**
@@ -297,19 +297,19 @@ export namespace InsightUpdateResponse {
        */
       month: string;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsWithTembo: number;
       prsWithoutTembo: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsMerged: number;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       prsCreated: number;
       temboContribution: number;
@@ -353,13 +353,13 @@ export namespace InsightListMembersResponse {
     name: string | null;
     avatarUrl: string;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     prsCreated: number;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     prsMerged: number;
     temboContribution: number;
@@ -402,13 +402,13 @@ export namespace InsightListRepositoriesResponse {
     url: string;
     provider: string;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     prsCreated: number;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     prsMerged: number;
     temboContribution: number;

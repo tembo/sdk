@@ -121,8 +121,8 @@ export namespace RunListResponse {
     updatedAt: string;
     /**
      * Measured duration of the automation run in milliseconds.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     durationMs: number;
     errorMessage: string | null;
@@ -179,8 +179,8 @@ export interface RunRetrieveResponse {
   updatedAt: string;
   /**
    * Measured duration of the automation run in milliseconds.
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   durationMs: number;
   errorMessage: string | null;
