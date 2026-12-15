@@ -290,6 +290,45 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Read a budget with current usage](#read-a-budget-with-current-usage)
   - [Update a budget](#update-a-budget)
   - [Delete a budget](#delete-a-budget)
+- [`Bots`](#bots)
+  - [List Bots](#list-bots)
+  - [Create a Bot](#create-a-bot)
+  - [Retrieve a Bot](#retrieve-a-bot)
+  - [Change a Bot's instructions, name, avatar, model, effort or fast mode](#change-a-bots-instructions-name-avatar-model-effort-or-fast-mode)
+  - [Delete a Bot](#delete-a-bot)
+  - [Stop a Bot's current turn](#stop-a-bots-current-turn)
+  - [`Bots Models`](#bots-models)
+    - [List available Bot models](#list-available-bot-models)
+  - [`Bots Messages`](#bots-messages)
+    - [List Bot messages](#list-bot-messages)
+    - [Send a message to a Bot](#send-a-message-to-a-bot)
+  - [`Bots Exchanges`](#bots-exchanges)
+    - [Read the message history with another Bot](#read-the-message-history-with-another-bot)
+  - [`Bots Routines`](#bots-routines)
+    - [List Bot routines](#list-bot-routines)
+    - [Create a routine for a Bot](#create-a-routine-for-a-bot)
+    - [Pause or resume a Bot routine](#pause-or-resume-a-bot-routine)
+    - [Delete a Bot routine](#delete-a-bot-routine)
+  - [`Bots Icon`](#bots-icon)
+    - [Retrieve a short-lived URL for a Bot's profile image](#retrieve-a-short-lived-url-for-a-bots-profile-image)
+    - [Upload or replace a Bot's profile image](#upload-or-replace-a-bots-profile-image)
+    - [Remove a Bot's profile image](#remove-a-bots-profile-image)
+  - [`Bots Shares`](#bots-shares)
+    - [List shares](#list-shares-9)
+    - [Share](#share-9)
+    - [Remove a share](#remove-a-share-9)
+  - [`Bots McpRequests`](#bots-mcprequests)
+    - [List a Bot's requests to enable or install MCP servers](#list-a-bots-requests-to-enable-or-install-mcp-servers)
+    - [Enable the workspace MCP server a Bot asked for](#enable-the-workspace-mcp-server-a-bot-asked-for)
+    - [Remove the MCP server a Bot asked to stop using](#remove-the-mcp-server-a-bot-asked-to-stop-using)
+    - [Install the MCP server a Bot asked for: returns where to sign in with OAuth, or connects it with an API key](#install-the-mcp-server-a-bot-asked-for-returns-where-to-sign-in-with-oauth-or-connects-it-with-an-api-key)
+    - [Turn down the MCP server a Bot asked for](#turn-down-the-mcp-server-a-bot-asked-for)
+  - [`Bots Slack`](#bots-slack)
+    - [Whether a Bot has its own Slack app, and whether it can get one](#whether-a-bot-has-its-own-slack-app-and-whether-it-can-get-one)
+    - [Create a Bot's own Slack app, or reuse it, and return where to install it](#create-a-bots-own-slack-app-or-reuse-it-and-return-where-to-install-it)
+    - [Delete a Bot's own Slack app](#delete-a-bots-own-slack-app)
+    - [Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps](#connect-a-slack-app-configuration-token-so-the-workspaces-bots-can-get-their-own-slack-apps)
+    - [Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it](#finish-installing-a-bots-own-slack-app-from-the-page-slack-returns-to-as-the-member-who-started-it)
 
 ## Setup
 
@@ -1308,6 +1347,7 @@ Retrieve the full content and revision of one of your persistent memories.
 
 | Direction | Type |
 | --- | --- |
+| Request | [`MemoryRetrieveParams`](./src/resources/memories.ts) |
 | Response | [`MemoryRetrieveResponse`](./src/resources/memories.ts) |
 
 ```ts
@@ -3669,4 +3709,410 @@ Delete a budget. Budgets count metered usage within each UTC calendar month, fro
 
 ```ts
 const budget = await client.budgets.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+## `Bots`
+
+### List Bots
+
+List the Bots the caller owns or that are shared with them, newest first.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BotListParams`](./src/resources/bots/bots.ts) |
+| Response | [`BotListResponse`](./src/resources/bots/bots.ts) |
+
+```ts
+const bot = await client.bots.list({
+  limit: 50,
+});
+```
+
+### Create a Bot
+
+Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BotCreateParams`](./src/resources/bots/bots.ts) |
+| Response | [`BotCreateResponse`](./src/resources/bots/bots.ts) |
+
+```ts
+const bot = await client.bots.create({
+  name: 'x',
+  projectId: 'x',
+});
+```
+
+### Retrieve a Bot
+
+Retrieve a Bot the caller owns or that is shared with them, including its instructions and model settings.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotRetrieveResponse`](./src/resources/bots/bots.ts) |
+
+```ts
+const bot = await client.bots.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### Change a Bot's instructions, name, avatar, model, effort or fast mode
+
+Change a Bot's instructions, name, project, look (its drawn avatar), model, effort or fast mode. Only the Bot's owner can change it. Omitted fields keep their values. An uploaded profile image shows instead of the look until deleteBotIcon removes it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BotUpdateParams`](./src/resources/bots/bots.ts) |
+| Response | [`BotUpdateResponse`](./src/resources/bots/bots.ts) |
+
+```ts
+const bot = await client.bots.update('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### Delete a Bot
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotDeleteResponse`](./src/resources/bots/bots.ts) |
+
+```ts
+const bot = await client.bots.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### Stop a Bot's current turn
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotStopResponse`](./src/resources/bots/bots.ts) |
+
+```ts
+const bot = await client.bots.stop('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### `Bots Models`
+
+#### List available Bot models
+
+List the models a Bot can run on in this workspace, with the effort levels and fast mode each offers. Use a model name from here as `model` when creating or updating a Bot.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ModelListParams`](./src/resources/bots/models.ts) |
+| Response | [`ModelListResponse`](./src/resources/bots/models.ts) |
+
+```ts
+const model = await client.bots.models.list({
+  limit: 50,
+});
+```
+
+### `Bots Messages`
+
+#### List Bot messages
+
+| Direction | Type |
+| --- | --- |
+| Request | [`MessageListParams`](./src/resources/bots/messages.ts) |
+| Response | [`MessageListResponse`](./src/resources/bots/messages.ts) |
+
+```ts
+const message = await client.bots.messages.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  limit: 50,
+});
+```
+
+#### Send a message to a Bot
+
+| Direction | Type |
+| --- | --- |
+| Request | [`MessageCreateParams`](./src/resources/bots/messages.ts) |
+| Response | [`MessageCreateResponse`](./src/resources/bots/messages.ts) |
+
+```ts
+const message = await client.bots.messages.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  content: 'x',
+});
+```
+
+### `Bots Exchanges`
+
+#### Read the message history with another Bot
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ExchangeListParams`](./src/resources/bots/exchanges.ts) |
+| Response | [`ExchangeListResponse`](./src/resources/bots/exchanges.ts) |
+
+```ts
+const exchange = await client.bots.exchanges.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+  limit: 50,
+});
+```
+
+### `Bots Routines`
+
+#### List Bot routines
+
+| Direction | Type |
+| --- | --- |
+| Request | [`RoutineListParams`](./src/resources/bots/routines.ts) |
+| Response | [`RoutineListResponse`](./src/resources/bots/routines.ts) |
+
+```ts
+const routine = await client.bots.routines.list('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  limit: 50,
+});
+```
+
+#### Create a routine for a Bot
+
+| Direction | Type |
+| --- | --- |
+| Request | [`RoutineCreateParams`](./src/resources/bots/routines.ts) |
+| Response | [`RoutineCreateResponse`](./src/resources/bots/routines.ts) |
+
+```ts
+const routine = await client.bots.routines.create('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  name: 'x',
+  instructions: 'x',
+  schedule: {
+    type: 'once',
+    runAt: '2024-01-01T00:00:00.000Z',
+  },
+});
+```
+
+#### Pause or resume a Bot routine
+
+| Direction | Type |
+| --- | --- |
+| Request | [`RoutineUpdateParams`](./src/resources/bots/routines.ts) |
+| Response | [`RoutineUpdateResponse`](./src/resources/bots/routines.ts) |
+
+```ts
+const routine = await client.bots.routines.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+  paused: false,
+});
+```
+
+#### Delete a Bot routine
+
+| Direction | Type |
+| --- | --- |
+| Request | [`RoutineDeleteParams`](./src/resources/bots/routines.ts) |
+| Response | [`RoutineDeleteResponse`](./src/resources/bots/routines.ts) |
+
+```ts
+const routine = await client.bots.routines.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+});
+```
+
+### `Bots Icon`
+
+#### Retrieve a short-lived URL for a Bot's profile image
+
+| Direction | Type |
+| --- | --- |
+| Response | [`IconRetrieveResponse`](./src/resources/bots/icon.ts) |
+
+```ts
+const icon = await client.bots.icon.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+#### Upload or replace a Bot's profile image
+
+| Direction | Type |
+| --- | --- |
+| Request | [`IconUpdateParams`](./src/resources/bots/icon.ts) |
+| Response | [`IconUpdateResponse`](./src/resources/bots/icon.ts) |
+
+```ts
+const icon = await client.bots.icon.update('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  file: new File(['file'], 'file'),
+});
+```
+
+#### Remove a Bot's profile image
+
+| Direction | Type |
+| --- | --- |
+| Response | [`IconDeleteResponse`](./src/resources/bots/icon.ts) |
+
+```ts
+const icon = await client.bots.icon.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+### `Bots Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareListParams`](./src/resources/bots/shares.ts) |
+| Response | [`ShareListResponse`](./src/resources/bots/shares.ts) |
+
+```ts
+const share = await client.bots.shares.list('botId', {
+  limit: 50,
+});
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareCreateParams`](./src/resources/bots/shares.ts) |
+| Response | [`ShareCreateResponse`](./src/resources/bots/shares.ts) |
+
+```ts
+const share = await client.bots.shares.create('botId', {
+  type: 'user',
+  id: 'x',
+});
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`ShareDeleteParams`](./src/resources/bots/shares.ts) |
+| Response | [`ShareDeleteResponse`](./src/resources/bots/shares.ts) |
+
+```ts
+const share = await client.bots.shares.delete('shareId', {
+  botId: 'botId',
+});
+```
+
+### `Bots McpRequests`
+
+#### List a Bot's requests to enable or install MCP servers
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpRequestListResponse`](./src/resources/bots/mcp-requests.ts) |
+
+```ts
+const mcpRequest = await client.bots.mcpRequests.list('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+#### Enable the workspace MCP server a Bot asked for
+
+| Direction | Type |
+| --- | --- |
+| Request | [`McpRequestEnableParams`](./src/resources/bots/mcp-requests.ts) |
+| Response | [`McpRequestEnableResponse`](./src/resources/bots/mcp-requests.ts) |
+
+```ts
+const mcpRequest = await client.bots.mcpRequests.enable('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+});
+```
+
+#### Remove the MCP server a Bot asked to stop using
+
+| Direction | Type |
+| --- | --- |
+| Request | [`McpRequestRemoveParams`](./src/resources/bots/mcp-requests.ts) |
+| Response | [`McpRequestRemoveResponse`](./src/resources/bots/mcp-requests.ts) |
+
+```ts
+const mcpRequest = await client.bots.mcpRequests.remove('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+});
+```
+
+#### Install the MCP server a Bot asked for: returns where to sign in with OAuth, or connects it with an API key
+
+| Direction | Type |
+| --- | --- |
+| Request | [`McpRequestConnectParams`](./src/resources/bots/mcp-requests.ts) |
+| Response | [`McpRequestConnectResponse`](./src/resources/bots/mcp-requests.ts) |
+
+```ts
+const mcpRequest = await client.bots.mcpRequests.connect('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+});
+```
+
+#### Turn down the MCP server a Bot asked for
+
+| Direction | Type |
+| --- | --- |
+| Request | [`McpRequestDismissParams`](./src/resources/bots/mcp-requests.ts) |
+| Response | [`McpRequestDismissResponse`](./src/resources/bots/mcp-requests.ts) |
+
+```ts
+const mcpRequest = await client.bots.mcpRequests.dismiss('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+  botId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+});
+```
+
+### `Bots Slack`
+
+#### Whether a Bot has its own Slack app, and whether it can get one
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SlackRetrieveResponse`](./src/resources/bots/slack.ts) |
+
+```ts
+const slack = await client.bots.slack.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+#### Create a Bot's own Slack app, or reuse it, and return where to install it
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SlackCreateParams`](./src/resources/bots/slack.ts) |
+| Response | [`SlackCreateResponse`](./src/resources/bots/slack.ts) |
+
+```ts
+const slack = await client.bots.slack.create('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+#### Delete a Bot's own Slack app
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SlackDeleteResponse`](./src/resources/bots/slack.ts) |
+
+```ts
+const slack = await client.bots.slack.delete('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+```
+
+#### Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SlackConnectConfigurationParams`](./src/resources/bots/slack.ts) |
+| Response | [`SlackConnectConfigurationResponse`](./src/resources/bots/slack.ts) |
+
+```ts
+const slack = await client.bots.slack.connectConfiguration({
+  refreshToken: 'x',
+});
+```
+
+#### Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SlackCompleteInstallParams`](./src/resources/bots/slack.ts) |
+| Response | [`SlackCompleteInstallResponse`](./src/resources/bots/slack.ts) |
+
+```ts
+const slack = await client.bots.slack.completeInstall({
+  code: 'x',
+  state: 'x',
+});
 ```

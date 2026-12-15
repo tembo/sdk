@@ -414,6 +414,10 @@ export namespace TriggerListResponse {
        */
       reviewedBy?: Array<string>;
       /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
+      /**
        * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
        */
       temboReviews?: boolean;
@@ -898,6 +902,10 @@ export namespace TriggerCreateResponse {
      */
     reviewedBy?: Array<string>;
     /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
      * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
      */
     temboReviews?: boolean;
@@ -1356,6 +1364,10 @@ export namespace TriggerRetrieveResponse {
      * Only trigger if the review was submitted by one of the specified users
      */
     reviewedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     /**
      * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
      */
@@ -1832,6 +1844,10 @@ export namespace TriggerUpdateResponse {
      * Only trigger if the review was submitted by one of the specified users
      */
     reviewedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     /**
      * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
      */

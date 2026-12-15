@@ -161,8 +161,8 @@ export namespace PinListResponse {
       createdBy: string | null;
       projectId: string | null;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       level: number;
       agentId: string | null;
@@ -444,8 +444,8 @@ export namespace PinCreateResponse {
       createdBy: string | null;
       projectId: string | null;
       /**
-       * @minimum -9007199254740991
-       * @maximum 9007199254740991
+       * @minimum -2147483648
+       * @maximum 2147483647
        */
       level: number;
       agentId: string | null;
