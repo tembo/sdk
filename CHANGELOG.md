@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.38.0](https://github.com/tembo/sdk/compare/v0.37.0...v0.38.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 2 breaking changes to the SDK surface.
+    - response-shape `GET /v1/bots→.items[].runningSessions[].needsInput` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+    - response-shape `GET /v1/bots/{p}/messages→.runningSessions[].needsInput` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+
+### Features
+
+* **api:** prepare v0.2.925 Bot MCP server mappings ([0485867](https://github.com/tembo/sdk/commit/04858676c76477d7d5de26802e4b985926c259df))
+* **api:** update SDK surface (104 changes) ([02afeb3](https://github.com/tembo/sdk/commit/02afeb34773c91f8af0411b8b854b864b581627c))
+
+
+### Chores
+
+* **api:** update SDK repository content ([034b517](https://github.com/tembo/sdk/commit/034b517f17aa1c612c7c595a56d9e4fcb2d40bce))
+
 ## [0.37.0](https://github.com/tembo/sdk/compare/v0.36.1...v0.37.0) (2026-12-15)
 
 
