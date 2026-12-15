@@ -1809,7 +1809,21 @@
             }
           },
           "workflowNames": {
-            "description": "Only trigger for specific workflow names",
+            "description": "Only trigger for these workflow names (the workflow file's name, not its run-name)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "runNames": {
+            "description": "Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "workflowIds": {
+            "description": "Only trigger for these GitHub workflow IDs",
             "type": "array",
             "items": {
               "type": "string"
@@ -1836,7 +1850,21 @@
             }
           },
           "workflowNames": {
-            "description": "Only trigger for specific workflow names",
+            "description": "Only trigger for these workflow names (the workflow file's name, not its run-name)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "runNames": {
+            "description": "Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "workflowIds": {
+            "description": "Only trigger for these GitHub workflow IDs",
             "type": "array",
             "items": {
               "type": "string"
@@ -30885,6 +30913,30 @@
                         },
                         "pullRequestReviewRequested": {
                           "type": "boolean"
+                        },
+                        "botReplied": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "phoneNotificationsEnabled": {
+                      "type": "boolean"
+                    },
+                    "phoneNotificationPreferences": {
+                      "type": "object",
+                      "properties": {
+                        "awaitingApproval": {
+                          "type": "boolean"
+                        },
+                        "pullRequestOpened": {
+                          "type": "boolean"
+                        },
+                        "pullRequestReviewRequested": {
+                          "type": "boolean"
+                        },
+                        "botReplied": {
+                          "type": "boolean"
                         }
                       },
                       "additionalProperties": false
@@ -31572,6 +31624,30 @@
                           "type": "boolean"
                         },
                         "pullRequestReviewRequested": {
+                          "type": "boolean"
+                        },
+                        "botReplied": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "phoneNotificationsEnabled": {
+                      "type": "boolean"
+                    },
+                    "phoneNotificationPreferences": {
+                      "type": "object",
+                      "properties": {
+                        "awaitingApproval": {
+                          "type": "boolean"
+                        },
+                        "pullRequestOpened": {
+                          "type": "boolean"
+                        },
+                        "pullRequestReviewRequested": {
+                          "type": "boolean"
+                        },
+                        "botReplied": {
                           "type": "boolean"
                         }
                       },
@@ -32265,6 +32341,32 @@
                         "type": "boolean"
                       },
                       "pullRequestReviewRequested": {
+                        "type": "boolean"
+                      },
+                      "botReplied": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "phoneNotificationsEnabled": {
+                    "description": "Enable or disable phone push notifications. Until a phone setting is changed, follows desktopNotificationsEnabled; the first change saves every phone setting.",
+                    "type": "boolean"
+                  },
+                  "phoneNotificationPreferences": {
+                    "description": "Notification types to push to your phone. Until a phone setting is changed, each follows desktopNotificationPreferences; the first change saves every phone setting.",
+                    "type": "object",
+                    "properties": {
+                      "awaitingApproval": {
+                        "type": "boolean"
+                      },
+                      "pullRequestOpened": {
+                        "type": "boolean"
+                      },
+                      "pullRequestReviewRequested": {
+                        "type": "boolean"
+                      },
+                      "botReplied": {
                         "type": "boolean"
                       }
                     },
@@ -66890,11 +66992,16 @@
                                 },
                                 "title": {
                                   "type": "string"
+                                },
+                                "needsInput": {
+                                  "type": "boolean",
+                                  "description": "Whether the session is paused on questions for a person."
                                 }
                               },
                               "required": [
                                 "id",
-                                "title"
+                                "title",
+                                "needsInput"
                               ],
                               "additionalProperties": false
                             }
@@ -68529,11 +68636,16 @@
                           },
                           "title": {
                             "type": "string"
+                          },
+                          "needsInput": {
+                            "type": "boolean",
+                            "description": "Whether the session is paused on questions for a person."
                           }
                         },
                         "required": [
                           "id",
-                          "title"
+                          "title",
+                          "needsInput"
                         ],
                         "additionalProperties": false
                       }
@@ -71679,6 +71791,497 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/bots/{botId}/mcp-servers": {
+      "get": {
+        "operationId": "listBotMcpServers",
+        "summary": "List a Bot's MCP servers and whether it can use each",
+        "description": "List a Bot's MCP servers and whether it can use each",
+        "tags": [
+          "Bots"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List a Bot's MCP servers and whether it can use each",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "workspace",
+                              "own"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "serverUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "catalogType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "personal": {
+                            "type": "boolean"
+                          },
+                          "available": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "name",
+                          "serverUrl",
+                          "catalogType",
+                          "personal",
+                          "available"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bot not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "botId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/bots/{botId}/mcp-servers/{serverId}/tools": {
+      "get": {
+        "operationId": "listBotMcpServerTools",
+        "summary": "List the tools one of a Bot's MCP servers gives it",
+        "description": "List the tools one of a Bot's MCP servers gives it",
+        "tags": [
+          "Bots"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List the tools one of a Bot's MCP servers gives it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "readOnly": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "title",
+                          "description",
+                          "readOnly"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Bot has no such MCP server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The Bot can't use the server right now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "botId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "serverId",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true
+          }
+        ]
+      }
+    },
+    "/v1/bots/{botId}/mcp-servers/{serverId}": {
+      "delete": {
+        "operationId": "removeBotMcpServer",
+        "summary": "Remove one of the MCP servers a Bot can use",
+        "description": "Remove one of the MCP servers a Bot can use",
+        "tags": [
+          "Bots"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Remove one of the MCP servers a Bot can use",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the Bot's owner can remove its MCP servers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Bot has no such MCP server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "botId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "serverId",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
             },
             "required": true
           }

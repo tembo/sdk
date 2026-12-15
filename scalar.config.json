@@ -1090,6 +1090,19 @@
             "delete": "delete /v1/bots/{botId}/sharing/{shareId}"
           }
         },
+        "mcp_servers": {
+          "methods": {
+            "list": "get /v1/bots/{botId}/mcp-servers",
+            "remove": "delete /v1/bots/{botId}/mcp-servers/{serverId}"
+          },
+          "subresources": {
+            "tools": {
+              "methods": {
+                "list": "get /v1/bots/{botId}/mcp-servers/{serverId}/tools"
+              }
+            }
+          }
+        },
         "mcp_requests": {
           "methods": {
             "list": "get /v1/bots/{botId}/mcp-requests",
