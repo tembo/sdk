@@ -316,9 +316,17 @@ export namespace TriggerFilters {
      */
     repositories?: Array<string>;
     /**
-     * Only trigger for specific workflow names
+     * Only trigger for these workflow names (the workflow file's name, not its run-name)
      */
     workflowNames?: Array<string>;
+    /**
+     * Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name
+     */
+    runNames?: Array<string>;
+    /**
+     * Only trigger for these GitHub workflow IDs
+     */
+    workflowIds?: Array<string>;
     /**
      * Only trigger for specific branches
      */
@@ -799,9 +807,17 @@ export interface GithubWorkflowRunFailedFilters {
    */
   repositories?: Array<string>;
   /**
-   * Only trigger for specific workflow names
+   * Only trigger for these workflow names (the workflow file's name, not its run-name)
    */
   workflowNames?: Array<string>;
+  /**
+   * Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name
+   */
+  runNames?: Array<string>;
+  /**
+   * Only trigger for these GitHub workflow IDs
+   */
+  workflowIds?: Array<string>;
   /**
    * Only trigger for specific branches
    */
@@ -1520,9 +1536,17 @@ export namespace TemplateListResponse {
          */
         repositories?: Array<string>;
         /**
-         * Only trigger for specific workflow names
+         * Only trigger for these workflow names (the workflow file's name, not its run-name)
          */
         workflowNames?: Array<string>;
+        /**
+         * Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name
+         */
+        runNames?: Array<string>;
+        /**
+         * Only trigger for these GitHub workflow IDs
+         */
+        workflowIds?: Array<string>;
         /**
          * Only trigger for specific branches
          */
@@ -2005,9 +2029,17 @@ export namespace TemplateRetrieveResponse {
        */
       repositories?: Array<string>;
       /**
-       * Only trigger for specific workflow names
+       * Only trigger for these workflow names (the workflow file's name, not its run-name)
        */
       workflowNames?: Array<string>;
+      /**
+       * Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name
+       */
+      runNames?: Array<string>;
+      /**
+       * Only trigger for these GitHub workflow IDs
+       */
+      workflowIds?: Array<string>;
       /**
        * Only trigger for specific branches
        */

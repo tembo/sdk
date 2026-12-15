@@ -61,6 +61,8 @@ export interface SettingRetrieveResponse {
   openPullRequestsAsBot?: boolean;
   desktopNotificationsEnabled?: boolean;
   desktopNotificationPreferences?: SettingRetrieveResponse.DesktopNotificationPreferences;
+  phoneNotificationsEnabled?: boolean;
+  phoneNotificationPreferences?: SettingRetrieveResponse.PhoneNotificationPreferences;
   hasDesktopApp?: boolean;
   openLinksInDesktopApp?: boolean;
   openPullRequestLinksInTembo?: boolean;
@@ -125,6 +127,14 @@ export namespace SettingRetrieveResponse {
     awaitingApproval?: boolean;
     pullRequestOpened?: boolean;
     pullRequestReviewRequested?: boolean;
+    botReplied?: boolean;
+  }
+
+  export interface PhoneNotificationPreferences {
+    awaitingApproval?: boolean;
+    pullRequestOpened?: boolean;
+    pullRequestReviewRequested?: boolean;
+    botReplied?: boolean;
   }
 
   export interface AppearancePreferences {
@@ -308,6 +318,14 @@ export interface SettingUpdateParams {
    */
   desktopNotificationPreferences?: SettingUpdateParams.DesktopNotificationPreferences;
   /**
+   * Enable or disable phone push notifications. Until a phone setting is changed, follows desktopNotificationsEnabled; the first change saves every phone setting.
+   */
+  phoneNotificationsEnabled?: boolean;
+  /**
+   * Notification types to push to your phone. Until a phone setting is changed, each follows desktopNotificationPreferences; the first change saves every phone setting.
+   */
+  phoneNotificationPreferences?: SettingUpdateParams.PhoneNotificationPreferences;
+  /**
    * Whether the user has signed in to the Tembo desktop app.
    */
   hasDesktopApp?: boolean;
@@ -419,6 +437,14 @@ export namespace SettingUpdateParams {
     awaitingApproval?: boolean;
     pullRequestOpened?: boolean;
     pullRequestReviewRequested?: boolean;
+    botReplied?: boolean;
+  }
+
+  export interface PhoneNotificationPreferences {
+    awaitingApproval?: boolean;
+    pullRequestOpened?: boolean;
+    pullRequestReviewRequested?: boolean;
+    botReplied?: boolean;
   }
 
   export interface AppearancePreferences {
@@ -685,6 +711,8 @@ export interface SettingUpdateResponse {
   openPullRequestsAsBot?: boolean;
   desktopNotificationsEnabled?: boolean;
   desktopNotificationPreferences?: SettingUpdateResponse.DesktopNotificationPreferences;
+  phoneNotificationsEnabled?: boolean;
+  phoneNotificationPreferences?: SettingUpdateResponse.PhoneNotificationPreferences;
   hasDesktopApp?: boolean;
   openLinksInDesktopApp?: boolean;
   openPullRequestLinksInTembo?: boolean;
@@ -749,6 +777,14 @@ export namespace SettingUpdateResponse {
     awaitingApproval?: boolean;
     pullRequestOpened?: boolean;
     pullRequestReviewRequested?: boolean;
+    botReplied?: boolean;
+  }
+
+  export interface PhoneNotificationPreferences {
+    awaitingApproval?: boolean;
+    pullRequestOpened?: boolean;
+    pullRequestReviewRequested?: boolean;
+    botReplied?: boolean;
   }
 
   export interface AppearancePreferences {
