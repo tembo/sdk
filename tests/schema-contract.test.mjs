@@ -516,7 +516,8 @@ test('sharing mappings preserve the request body and scope of each resource', ()
 });
 
 test('Bot mappings cover the public routes and carry JSON and multipart payloads', () => {
-  const { resources: { bots } } = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
+  const config = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
+  const { bots } = config.resources;
   const schema = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
   const paths = Object.fromEntries(
     Object.entries(schema.paths).filter(([path]) => path === '/v1/bots' || path.startsWith('/v1/bots/')),
