@@ -87,6 +87,22 @@ test('session listing serializes both Bot filter values and omits the unset filt
   );
 });
 
+test('Bot MCP server operations preserve the Bot and server path scopes', async () => {
+  const { client, requests } = mockClient({ items: [] });
+  await client.bots.mcpServers.list('bot/one');
+  await client.bots.mcpServers.tools.list('server/two', { botId: 'bot/one' });
+  await client.bots.mcpServers.remove('server/two', { botId: 'bot/one' });
+  assert.deepEqual(
+    requests.map(({ method, url }) => [method, new URL(url).pathname]),
+    [
+      ['GET', '/v1/bots/bot%2Fone/mcp-servers'],
+      ['GET', '/v1/bots/bot%2Fone/mcp-servers/server%2Ftwo/tools'],
+      ['DELETE', '/v1/bots/bot%2Fone/mcp-servers/server%2Ftwo'],
+    ],
+  );
+  assert.ok(requests.every(({ body }) => body === ''));
+});
+
 test('automation instructions and message richContent remain objects on the wire', async () => {
   const { client, requests } = mockClient();
   await client.automations.create({ instructions: document });

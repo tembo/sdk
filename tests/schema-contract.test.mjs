@@ -541,9 +541,9 @@ test('Bot mappings cover the public routes and carry JSON and multipart payloads
 test('Bot MCP server mappings cover discovery, tools and removal', () => {
   const config = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
   const schema = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
-  const paths = Object.fromEntries(Object.entries(schema.paths).filter(([path]) =>
-    path.startsWith('/v1/bots/{botId}/mcp-servers'),
-  ));
+  const paths = Object.fromEntries(
+    Object.entries(schema.paths).filter(([path]) => path.startsWith('/v1/bots/{botId}/mcp-servers')),
+  );
   assert.equal(Object.keys(paths).length, 3);
   validateCoverage({ paths }, { resources: { servers: config.resources.bots.subresources.mcp_servers } });
 });
