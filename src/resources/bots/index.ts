@@ -45,6 +45,12 @@ export type {
   ShareDeleteParams,
   ShareDeleteResponse,
 } from './shares';
+export { McpServers } from './mcp-servers/mcp-servers';
+export type {
+  McpServerListResponse,
+  McpServerRemoveParams,
+  McpServerRemoveResponse,
+} from './mcp-servers/mcp-servers';
 export { McpRequests } from './mcp-requests';
 export type {
   McpRequestListResponse,

@@ -127,6 +127,10 @@ export namespace MessageListResponse {
   export interface RunningSession {
     id: string;
     title: string;
+    /**
+     * Whether the session is paused on questions for a person.
+     */
+    needsInput: boolean;
   }
 
   export interface Bot {
