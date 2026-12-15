@@ -102,6 +102,7 @@ import {
   type MemoryDeleteResponse,
   type MemoryListParams,
   type MemoryCreateParams,
+  type MemoryRetrieveParams,
   type MemoryUpdateParams,
   type MemoryDeleteParams,
 } from './resources/memories';
@@ -278,6 +279,18 @@ import {
   type BudgetCreateParams,
   type BudgetUpdateParams,
 } from './resources/budgets';
+import {
+  Bots,
+  type BotListResponse,
+  type BotCreateResponse,
+  type BotRetrieveResponse,
+  type BotUpdateResponse,
+  type BotDeleteResponse,
+  type BotStopResponse,
+  type BotListParams,
+  type BotCreateParams,
+  type BotUpdateParams,
+} from './resources/bots/bots';
 
 export type AuthTokenProvider = () => string | Promise<string>;
 
@@ -1348,6 +1361,7 @@ export class Tembo {
   folders: Folders = new Folders(this);
   live: Live = new Live(this);
   budgets: Budgets = new Budgets(this);
+  bots: Bots = new Bots(this);
 }
 
 Tembo.APIKeys = APIKeys;
@@ -1373,6 +1387,7 @@ Tembo.Billing = Billing;
 Tembo.Folders = Folders;
 Tembo.Live = Live;
 Tembo.Budgets = Budgets;
+Tembo.Bots = Bots;
 
 export declare namespace Tembo {
   export type RequestOptions = Opts.RequestOptions;
@@ -1454,6 +1469,7 @@ export declare namespace Tembo {
     type MemoryDeleteResponse as MemoryDeleteResponse,
     type MemoryListParams as MemoryListParams,
     type MemoryCreateParams as MemoryCreateParams,
+    type MemoryRetrieveParams as MemoryRetrieveParams,
     type MemoryUpdateParams as MemoryUpdateParams,
     type MemoryDeleteParams as MemoryDeleteParams,
   };
@@ -1657,6 +1673,19 @@ export declare namespace Tembo {
     type BudgetDeleteResponse as BudgetDeleteResponse,
     type BudgetCreateParams as BudgetCreateParams,
     type BudgetUpdateParams as BudgetUpdateParams,
+  };
+
+  export {
+    Bots as Bots,
+    type BotListResponse as BotListResponse,
+    type BotCreateResponse as BotCreateResponse,
+    type BotRetrieveResponse as BotRetrieveResponse,
+    type BotUpdateResponse as BotUpdateResponse,
+    type BotDeleteResponse as BotDeleteResponse,
+    type BotStopResponse as BotStopResponse,
+    type BotListParams as BotListParams,
+    type BotCreateParams as BotCreateParams,
+    type BotUpdateParams as BotUpdateParams,
   };
 }
 

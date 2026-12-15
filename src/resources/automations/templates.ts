@@ -266,6 +266,10 @@ export namespace TriggerFilters {
      */
     reviewedBy?: Array<string>;
     /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
      * Enable agent for Tembo-created pull requests (enabled by default)
      * @default true
      */
@@ -1241,7 +1245,7 @@ export namespace TemplateListResponse {
     instructions: MessagesAPI.TipTapDocument;
     connectedApps: Array<string>;
     agent: string;
-    artifactType?: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+    artifactType?: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
     triggers?: Array<Item.Trigger>;
     schedules?: Array<string>;
     requiredParams?: Array<'repository'>;
@@ -1471,6 +1475,10 @@ export namespace TemplateListResponse {
          * Only trigger if the review was submitted by one of the specified users
          */
         reviewedBy?: Array<string>;
+        /**
+         * Only trigger if the pull request was opened by one of the specified users
+         */
+        openedBy?: Array<string>;
         /**
          * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
          */
@@ -1722,7 +1730,7 @@ export interface TemplateRetrieveResponse {
   instructions: MessagesAPI.TipTapDocument;
   connectedApps: Array<string>;
   agent: string;
-  artifactType?: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+  artifactType?: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
   triggers?: Array<TemplateRetrieveResponse.Trigger>;
   schedules?: Array<string>;
   requiredParams?: Array<'repository'>;
@@ -1952,6 +1960,10 @@ export namespace TemplateRetrieveResponse {
        * Only trigger if the review was submitted by one of the specified users
        */
       reviewedBy?: Array<string>;
+      /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
       /**
        * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
        */

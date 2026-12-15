@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.37.0](https://github.com/tembo/sdk/compare/v0.36.1...v0.37.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 21 breaking changes to the SDK surface.
+    - enum-values `GET /v1/integrations/providers→.items[].integrationType` — values differ — only after: [pylon], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/integrations/triggers→.items[].integrationType` — values differ — only after: [pylon], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - enum-values `GET /v1/integrations/{p}/triggers/{p}→.integrationType` — values differ — only after: [pylon], only before: [—] (breaking: new enum value; breaks exhaustive switches and matches)
+    - …and 18 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (401 changes) ([2942e35](https://github.com/tembo/sdk/commit/2942e358ed571fdf49a25fb6ca731a017f191b1b))
+* **bots:** map the deployed Bot schema for SDK generation ([5949ada](https://github.com/tembo/sdk/commit/5949ada2207273ac8c96ca4c8210ad3f7f3fd812))
+
+
+### Bug Fixes
+
+* **sdk:** format the Bot contract test ([853b4fe](https://github.com/tembo/sdk/commit/853b4fe4806daa4f3f5f5172e50a4f01599f03a0))
+
 ## [0.36.1](https://github.com/tembo/sdk/compare/v0.36.0...v0.36.1) (2026-12-14)
 
 

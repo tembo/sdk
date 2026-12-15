@@ -344,7 +344,7 @@ export interface IntegrationListParams {
   /**
    * Filter provider types, supplied as a comma-separated list.
    * @minItems 1
-   * @maxItems 20
+   * @maxItems 21
    */
   type?: Array<string>;
   /**
@@ -437,7 +437,8 @@ export type IntegrationCreateParams =
   | IntegrationCreateParams.Variant5
   | IntegrationCreateParams.Variant6
   | IntegrationCreateParams.Variant7
-  | IntegrationCreateParams.Variant8;
+  | IntegrationCreateParams.Variant8
+  | IntegrationCreateParams.Variant9;
 
 export declare namespace IntegrationCreateParams {
   export interface Variant0 {
@@ -564,6 +565,31 @@ export declare namespace IntegrationCreateParams {
 
   export interface Variant6 {
     /**
+     * Create a Pylon integration for automation triggers and the Pylon MCP server.
+     */
+    type: 'pylon';
+    /**
+     * A connected Pylon MCP connection. Tembo uses its sign-in to create the webhook and triggers in Pylon, and it serves the Pylon MCP to sessions. Use instead of apiToken and signingSecret.
+     * @format uuid
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+    mcpConnectionId?: string;
+    /**
+     * Pylon API token, to set up by hand with signingSecret. Tembo connects the Pylon MCP server with it, so it needs access to everything its role allows.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    apiToken?: string;
+    /**
+     * Signing secret Pylon shows once when you create the webhook that points at Tembo, to set up by hand with apiToken.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    signingSecret?: string;
+  }
+
+  export interface Variant7 {
+    /**
      * Signing secret Sazabi shows when you create the webhook endpoint.
      * @minLength 1
      * @maxLength 4096
@@ -575,7 +601,7 @@ export declare namespace IntegrationCreateParams {
     type: 'sazabi';
   }
 
-  export interface Variant7 {
+  export interface Variant8 {
     /**
      * Snyk service-account client ID.
      * @minLength 1
@@ -606,7 +632,7 @@ export declare namespace IntegrationCreateParams {
     organizationName?: string;
   }
 
-  export interface Variant8 {
+  export interface Variant9 {
     /**
      * Display name for the Tailscale connection.
      * @minLength 1

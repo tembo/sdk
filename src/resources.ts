@@ -24,6 +24,7 @@ export {
   Folders,
   Live,
   Budgets,
+  Bots,
 } from './resources/index';
 export type {
   APIKeyListParams,
@@ -75,6 +76,7 @@ export type {
   MemoryListResponse,
   MemoryCreateParams,
   MemoryCreateResponse,
+  MemoryRetrieveParams,
   MemoryRetrieveResponse,
   MemoryUpdateParams,
   MemoryUpdateResponse,
@@ -217,4 +219,13 @@ export type {
   BudgetUpdateParams,
   BudgetUpdateResponse,
   BudgetDeleteResponse,
+  BotListParams,
+  BotListResponse,
+  BotCreateParams,
+  BotCreateResponse,
+  BotRetrieveResponse,
+  BotUpdateParams,
+  BotUpdateResponse,
+  BotDeleteResponse,
+  BotStopResponse,
 } from './resources/index';

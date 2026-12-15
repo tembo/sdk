@@ -65,6 +65,7 @@ export type {
   MemoryListResponse,
   MemoryCreateParams,
   MemoryCreateResponse,
+  MemoryRetrieveParams,
   MemoryRetrieveResponse,
   MemoryUpdateParams,
   MemoryUpdateResponse,
@@ -243,3 +244,15 @@ export type {
   BudgetUpdateResponse,
   BudgetDeleteResponse,
 } from './budgets';
+export { Bots } from './bots/bots';
+export type {
+  BotListParams,
+  BotListResponse,
+  BotCreateParams,
+  BotCreateResponse,
+  BotRetrieveResponse,
+  BotUpdateParams,
+  BotUpdateResponse,
+  BotDeleteResponse,
+  BotStopResponse,
+} from './bots/bots';

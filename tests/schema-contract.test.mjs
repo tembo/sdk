@@ -514,3 +514,26 @@ test('sharing mappings preserve the request body and scope of each resource', ()
     });
   }
 });
+
+test('Bot mappings cover the public routes and carry JSON and multipart payloads', () => {
+  const config = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
+  const { bots } = config.resources;
+  const schema = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
+  const paths = Object.fromEntries(
+    Object.entries(schema.paths).filter(([path]) => path === '/v1/bots' || path.startsWith('/v1/bots/')),
+  );
+
+  assert.ok(paths['/v1/bots']);
+  validateCoverage({ paths }, { resources: { bots } });
+
+  for (const resource of [bots, ...Object.values(bots.subresources)]) {
+    for (const mapping of Object.values(resource.methods)) {
+      const [verb, path] = (typeof mapping === 'string' ? mapping : mapping.endpoint).split(' ');
+      if (paths[path][verb].requestBody) {
+        assert.equal(mapping.bodyParamName, 'body', `Request payload for ${verb} ${path}`);
+        assert.equal(mapping.verb, verb);
+        assert.equal(mapping.path, path);
+      }
+    }
+  }
+});

@@ -125,7 +125,8 @@ export namespace ProviderListResponse {
       | 'openconnect'
       | 'tailscale'
       | 'sazabi'
-      | 'clerk';
+      | 'clerk'
+      | 'pylon';
     isOAuth: boolean;
     /**
      * @maxLength 500

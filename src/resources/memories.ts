@@ -52,6 +52,7 @@ export class Memories extends APIResource {
    * Retrieve the full content and revision of one of your persistent memories.
    *
    * @param {string} name
+   * @param {MemoryRetrieveParams} [query] - The parameters to send with the request.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<MemoryRetrieveResponse>} Retrieve a memory
    *
@@ -60,8 +61,12 @@ export class Memories extends APIResource {
    * const memory = await client.memories.retrieve('name');
    * ```
    */
-  retrieve(name: string, options?: RequestOptions): APIPromise<MemoryRetrieveResponse> {
-    return this._client.get(__scalarPath`/v1/memories/${name}`, options);
+  retrieve(
+    name: string,
+    query: MemoryRetrieveParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<MemoryRetrieveResponse> {
+    return this._client.get(__scalarPath`/v1/memories/${name}`, { query, ...options });
   }
 
   /**
@@ -124,6 +129,10 @@ export interface MemoryListParams {
    * @maximum 100
    */
   limit?: number;
+  /**
+   * For Bot callers: yours (default), or the current turn author's memories, read-only.
+   */
+  whose?: 'yours' | 'author';
   type?: 'user' | 'feedback' | 'project' | 'reference';
   /**
    * Keywords to search names, descriptions and content, ranked by relevance. A memory matches any keyword, so include synonyms and related terms, e.g. "deploy release rollout".
@@ -203,6 +212,13 @@ export interface MemoryCreateResponse {
    */
   updatedAt: string;
   content: string;
+}
+
+export interface MemoryRetrieveParams {
+  /**
+   * For Bot callers: yours (default), or the current turn author's memories, read-only.
+   */
+  whose?: 'yours' | 'author';
 }
 
 export interface MemoryRetrieveResponse {
@@ -293,6 +309,7 @@ export declare namespace Memories {
     type MemoryDeleteResponse as MemoryDeleteResponse,
     type MemoryListParams as MemoryListParams,
     type MemoryCreateParams as MemoryCreateParams,
+    type MemoryRetrieveParams as MemoryRetrieveParams,
     type MemoryUpdateParams as MemoryUpdateParams,
     type MemoryDeleteParams as MemoryDeleteParams,
   };

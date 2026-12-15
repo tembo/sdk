@@ -581,8 +581,8 @@ export namespace SessionListResponse {
      */
     lastSeenAt: string;
     /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
+     * @minimum -2147483648
+     * @maximum 2147483647
      */
     level: number;
     projectId: string | null;
@@ -925,7 +925,7 @@ export namespace SessionCreateParams {
 
 export interface SessionCreateResponse {
   agent: string | null;
-  artifactType: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+  artifactType: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
   baseBranch: string | null;
   branchName: string | null;
   /**
@@ -952,8 +952,8 @@ export interface SessionCreateResponse {
    */
   lastSeenAt: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   level: number;
   mode: 'normal' | 'planning';
@@ -1210,7 +1210,7 @@ export namespace SessionCreateResponse {
 
 export interface SessionRetrieveResponse {
   agent: string | null;
-  artifactType: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+  artifactType: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
   baseBranch: string | null;
   branchName: string | null;
   /**
@@ -1237,8 +1237,8 @@ export interface SessionRetrieveResponse {
    */
   lastSeenAt: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   level: number;
   mode: 'normal' | 'planning';
@@ -1610,7 +1610,7 @@ export namespace SessionUpdateParams {
 
 export interface SessionUpdateResponse {
   agent: string | null;
-  artifactType: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+  artifactType: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
   baseBranch: string | null;
   branchName: string | null;
   /**
@@ -1637,8 +1637,8 @@ export interface SessionUpdateResponse {
    */
   lastSeenAt: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   level: number;
   mode: 'normal' | 'planning';
@@ -1924,7 +1924,7 @@ export interface SessionForkParams {
 
 export interface SessionForkResponse {
   agent: string | null;
-  artifactType: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+  artifactType: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
   baseBranch: string | null;
   branchName: string | null;
   /**
@@ -1951,8 +1951,8 @@ export interface SessionForkResponse {
    */
   lastSeenAt: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   level: number;
   mode: 'normal' | 'planning';
@@ -2257,7 +2257,7 @@ export namespace SessionImportParams {
 
 export interface SessionImportResponse {
   agent: string | null;
-  artifactType: 'PullRequest' | 'ToolCall' | 'Plan' | 'Response' | 'File' | 'Service' | 'Source' | null;
+  artifactType: 'PullRequest' | 'ToolCall' | 'Response' | 'Plan' | 'File' | 'Source' | 'Service' | null;
   baseBranch: string | null;
   branchName: string | null;
   /**
@@ -2284,8 +2284,8 @@ export interface SessionImportResponse {
    */
   lastSeenAt: string;
   /**
-   * @minimum -9007199254740991
-   * @maximum 9007199254740991
+   * @minimum -2147483648
+   * @maximum 2147483647
    */
   level: number;
   mode: 'normal' | 'planning';
@@ -2640,7 +2640,7 @@ export namespace SessionListEventsResponse {
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
      */
     messageId: string | null;
-    provider: 'anthropic' | 'openai' | 'openai_responses' | 'openai_completions' | 'tembo';
+    provider: 'anthropic' | 'openai' | 'tembo' | 'openai_responses' | 'openai_completions';
     /**
      * @format uuid
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$

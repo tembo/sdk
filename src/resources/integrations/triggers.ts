@@ -131,7 +131,8 @@ export namespace TriggerListResponse {
       | 'openconnect'
       | 'tailscale'
       | 'sazabi'
-      | 'clerk';
+      | 'clerk'
+      | 'pylon';
     /**
      * @maxItems 100
      */
@@ -255,7 +256,8 @@ export interface TriggerRetrieveResponse {
     | 'openconnect'
     | 'tailscale'
     | 'sazabi'
-    | 'clerk';
+    | 'clerk'
+    | 'pylon';
   defaultFilters: Record<string, boolean | string | Array<string>>;
   filters?: TriggerRetrieveResponse.Filters;
 }
