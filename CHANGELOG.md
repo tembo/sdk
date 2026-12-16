@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.40.0](https://github.com/tembo/sdk/compare/v0.39.0...v0.40.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 450 breaking changes to the SDK surface.
+    - response-shape `GET /v1/automations/templates→.items[].triggers[].filters|TemplateListResponse.Item.Trigger.GithubPullRequestReviewThreadFiltersOutput.reviewers` — field only in before (breaking: removed; openedBy, pullRequests, threadActions appeared in its place, likely a rename)
+    - response-shape `GET /v1/automations/templates→.items[].triggers[].filters` — union variant only in after (breaking: new union arm; breaks exhaustive switches and matches over the union)
+    - response-shape `GET /v1/automations/templates→.items[].triggers[].filters` — union variant only in after (breaking: new union arm; breaks exhaustive switches and matches over the union)
+    - …and 447 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** sync the v0.2.928 SDK source schema ([9fb7ac8](https://github.com/tembo/sdk/commit/9fb7ac8e44cf9d96eef2ce26d14172c76d4d7718))
+* **api:** update SDK surface (1455 changes) ([4ca2d2e](https://github.com/tembo/sdk/commit/4ca2d2eaf6fa7e1c84660dbdd7c8615a26bca9e4))
+
 ## [0.39.0](https://github.com/tembo/sdk/compare/v0.38.0...v0.39.0) (2026-12-16)
 
 
