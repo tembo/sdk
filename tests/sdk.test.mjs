@@ -202,3 +202,20 @@ test('browser builds map every generated WebSocket adapter to its browser varian
     assert.equal(commonJsManifest.browser?.[`./${adapter}.js`], `./${adapter}-browser.js`);
   }
 });
+
+test('Bot templates serialize discovery pagination, template paths and template-based creation', async () => {
+  const { client, requests } = mockClient();
+  await client.bots.templates.list({ cursor: 'polish-engineer', limit: 2 });
+  await client.bots.templates.retrieve('template/one');
+  await client.bots.create({ projectId: 'project-one', templateId: 'polish-engineer' });
+  const collection = new URL(requests[0].url);
+  assert.equal(collection.pathname, '/v1/bots/templates');
+  assert.equal(collection.searchParams.get('cursor'), 'polish-engineer');
+  assert.equal(collection.searchParams.get('limit'), '2');
+  assert.equal(new URL(requests[1].url).pathname, '/v1/bots/templates/template%2Fone');
+  assert.equal(requests[2].method, 'POST');
+  assert.deepEqual(JSON.parse(requests[2].body), {
+    projectId: 'project-one',
+    templateId: 'polish-engineer',
+  });
+});
