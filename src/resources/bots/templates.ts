@@ -143,6 +143,7 @@ export namespace TemplateListResponse {
       | 'sazabi'
       | 'clerk'
       | 'pylon'
+      | 'pagerduty'
     >;
     steps: Array<string>;
     /**
@@ -244,6 +245,7 @@ export interface TemplateRetrieveResponse {
     | 'sazabi'
     | 'clerk'
     | 'pylon'
+    | 'pagerduty'
   >;
   steps: Array<string>;
   /**

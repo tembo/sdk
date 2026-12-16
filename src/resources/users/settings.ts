@@ -63,6 +63,7 @@ export interface SettingRetrieveResponse {
   desktopNotificationPreferences?: SettingRetrieveResponse.DesktopNotificationPreferences;
   phoneNotificationsEnabled?: boolean;
   phoneNotificationPreferences?: SettingRetrieveResponse.PhoneNotificationPreferences;
+  mutedBots?: Array<string>;
   hasDesktopApp?: boolean;
   openLinksInDesktopApp?: boolean;
   openPullRequestLinksInTembo?: boolean;
@@ -325,6 +326,11 @@ export interface SettingUpdateParams {
    * Notification types to push to your phone. Until a phone setting is changed, each follows desktopNotificationPreferences; the first change saves every phone setting.
    */
   phoneNotificationPreferences?: SettingUpdateParams.PhoneNotificationPreferences;
+  /**
+   * IDs of Bots whose notifications you muted: their messages and the sessions they started stay quiet on the web, desktop and phone. Replaces the saved list.
+   * @maxItems 500
+   */
+  mutedBots?: Array<string>;
   /**
    * Whether the user has signed in to the Tembo desktop app.
    */
@@ -713,6 +719,7 @@ export interface SettingUpdateResponse {
   desktopNotificationPreferences?: SettingUpdateResponse.DesktopNotificationPreferences;
   phoneNotificationsEnabled?: boolean;
   phoneNotificationPreferences?: SettingUpdateResponse.PhoneNotificationPreferences;
+  mutedBots?: Array<string>;
   hasDesktopApp?: boolean;
   openLinksInDesktopApp?: boolean;
   openPullRequestLinksInTembo?: boolean;

@@ -208,6 +208,7 @@ export namespace TriggerListResponse {
       | TemplatesAPI.BitbucketPullRequestOpenedFilters
       | TemplatesAPI.GithubCreateFilters
       | Item.GithubDependabotAlertAssignedFilters
+      | Item.GithubIssueAssignedFilters
       | TemplatesAPI.GithubIssueClosedFilters
       | TemplatesAPI.GithubIssueCommentCreatedFilters
       | TemplatesAPI.GithubIssueOpenedFilters
@@ -218,6 +219,7 @@ export namespace TriggerListResponse {
       | Item.GithubPullRequestLabeledFiltersOutput
       | Item.GithubPullRequestReviewRequestedFiltersOutput
       | Item.GithubPullRequestReviewSubmittedFiltersOutput
+      | Item.GithubPullRequestReviewThreadFiltersOutput
       | Item.GithubReleasePublishedFilters
       | Item.GithubPullRequestSynchronizeFiltersOutput
       | TemplatesAPI.GithubTemboPullRequestOpenedFilters
@@ -239,15 +241,19 @@ export namespace TriggerListResponse {
       | TemplatesAPI.LinearIssueLabelAddedFilters
       | TemplatesAPI.LinearIssueStatusChangedFilters
       | TemplatesAPI.LinearIssueUpdatedFilters
+      | Item.PagerDutyIncidentFilters
+      | Item.MsTeamsChannelMessagePostedFilters
       | Item.SazabiIssueFilters
       | TemplatesAPI.SentryIssueCreatedFilters
+      | Item.SentryIssueEventFilters
+      | Item.SentryIssueChangedFilters
       | TemplatesAPI.SlackMessageReactionAddedFilters
       | TemplatesAPI.SlackMessageSentInChannelFilters
-      | Item.UnionMember45
-      | Item.UnionMember46
-      | Item.UnionMember47
-      | Item.UnionMember48
-      | Item.UnionMember49
+      | Item.UnionMember51
+      | Item.UnionMember52
+      | Item.UnionMember53
+      | Item.UnionMember54
+      | Item.UnionMember55
       | TemplatesAPI.EmptyTriggerFilters;
   }
 
@@ -284,6 +290,18 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
+    export interface GithubIssueAssignedFilters {
+      /**
+       * Only trigger if the issue is in one of the repositories
+       */
+      repositories?: Array<string>;
+      /**
+       * Only trigger when the issue is assigned to one of the specified users
+       */
+      assignees?: Array<string>;
+      [k: string]: unknown;
+    }
+
     export interface GithubPullRequestClosedFiltersOutput {
       /**
        * Enable agent for Tembo-created pull requests (enabled by default)
@@ -297,6 +315,10 @@ export namespace TriggerListResponse {
        * Only trigger if the pull request was opened by one of the specified users
        */
       openedBy?: Array<string>;
+      /**
+       * Only trigger for these pull requests, written as owner/repo#number
+       */
+      pullRequests?: Array<string>;
       [k: string]: unknown;
     }
 
@@ -313,6 +335,14 @@ export namespace TriggerListResponse {
        * Only trigger if the pull request was merged by one of the specified users
        */
       mergedBy?: Array<string>;
+      /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
+      /**
+       * Only trigger for these pull requests, written as owner/repo#number
+       */
+      pullRequests?: Array<string>;
       [k: string]: unknown;
     }
 
@@ -338,6 +368,31 @@ export namespace TriggerListResponse {
        */
       branches?: Array<string>;
       /**
+       * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+       * @maxItems 100
+       */
+      titlePatterns?: Array<string>;
+      /**
+       * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+       * @maxItems 100
+       */
+      excludeTitlePatterns?: Array<string>;
+      /**
+       * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+       * @maxItems 100
+       */
+      sourceBranches?: Array<string>;
+      /**
+       * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+       * @maxItems 100
+       */
+      excludeSourceBranches?: Array<string>;
+      /**
+       * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+       * @maxItems 100
+       */
+      excludeAuthors?: Array<string>;
+      /**
        * Trigger also for draft pull requests (disabled by default)
        */
       draftPrs?: boolean;
@@ -357,6 +412,31 @@ export namespace TriggerListResponse {
        * Only trigger if the pull request was opened by one of the specified users
        */
       openedBy?: Array<string>;
+      /**
+       * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+       * @maxItems 100
+       */
+      titlePatterns?: Array<string>;
+      /**
+       * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+       * @maxItems 100
+       */
+      excludeTitlePatterns?: Array<string>;
+      /**
+       * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+       * @maxItems 100
+       */
+      sourceBranches?: Array<string>;
+      /**
+       * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+       * @maxItems 100
+       */
+      excludeSourceBranches?: Array<string>;
+      /**
+       * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+       * @maxItems 100
+       */
+      excludeAuthors?: Array<string>;
       [k: string]: unknown;
     }
 
@@ -377,6 +457,10 @@ export namespace TriggerListResponse {
        * Only trigger if the label was added by one of the specified users
        */
       labeledBy?: Array<string>;
+      /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
       [k: string]: unknown;
     }
 
@@ -393,6 +477,10 @@ export namespace TriggerListResponse {
        * Only trigger when one of these users or team slugs is requested as a reviewer
        */
       reviewers?: Array<string>;
+      /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
       [k: string]: unknown;
     }
 
@@ -418,9 +506,37 @@ export namespace TriggerListResponse {
        */
       openedBy?: Array<string>;
       /**
+       * Only trigger for these pull requests, written as owner/repo#number
+       */
+      pullRequests?: Array<string>;
+      /**
        * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
        */
       temboReviews?: boolean;
+      [k: string]: unknown;
+    }
+
+    export interface GithubPullRequestReviewThreadFiltersOutput {
+      /**
+       * Enable agent for Tembo-created pull requests (enabled by default)
+       */
+      temboPrs: boolean;
+      /**
+       * Only trigger if the pull request is in one of the repositories
+       */
+      repositories?: Array<string>;
+      /**
+       * Trigger when a review thread is resolved, reopened, or both (both by default)
+       */
+      threadActions?: Array<'resolved' | 'reopened'>;
+      /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
+      /**
+       * Only trigger for these pull requests, written as owner/repo#number
+       */
+      pullRequests?: Array<string>;
       [k: string]: unknown;
     }
 
@@ -445,6 +561,39 @@ export namespace TriggerListResponse {
        * Only trigger if the commits were pushed by one of the specified users
        */
       pushedBy?: Array<string>;
+      /**
+       * Only trigger if the pull request was opened by one of the specified users
+       */
+      openedBy?: Array<string>;
+      /**
+       * Only trigger for these pull requests, written as owner/repo#number
+       */
+      pullRequests?: Array<string>;
+      /**
+       * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+       * @maxItems 100
+       */
+      titlePatterns?: Array<string>;
+      /**
+       * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+       * @maxItems 100
+       */
+      excludeTitlePatterns?: Array<string>;
+      /**
+       * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+       * @maxItems 100
+       */
+      sourceBranches?: Array<string>;
+      /**
+       * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+       * @maxItems 100
+       */
+      excludeSourceBranches?: Array<string>;
+      /**
+       * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+       * @maxItems 100
+       */
+      excludeAuthors?: Array<string>;
       /**
        * Trigger even if the pull request is a draft
        */
@@ -473,6 +622,10 @@ export namespace TriggerListResponse {
        * Only trigger for specific branches
        */
       branches?: Array<string>;
+      /**
+       * Only trigger for workflow runs of these pull requests, written as owner/repo#number
+       */
+      pullRequests?: Array<string>;
       /**
        * Only trigger for these completed workflow results, such as success
        */
@@ -525,6 +678,54 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
+    export interface PagerDutyIncidentFilters {
+      /**
+       * Only trigger for incidents on one of these PagerDuty services (name or ID)
+       */
+      services?: Array<string>;
+      /**
+       * Only trigger if the incident title contains one of these substrings (not case-sensitive)
+       */
+      titleContains?: Array<string>;
+      /**
+       * Skip incidents whose title contains any of these substrings (not case-sensitive)
+       */
+      titleNotContains?: Array<string>;
+      /**
+       * Only trigger if the incident has one of these urgencies
+       */
+      urgencies?: Array<'high' | 'low'>;
+      /**
+       * Only trigger if the incident has one of these statuses after the event
+       */
+      statuses?: Array<'triggered' | 'acknowledged' | 'resolved'>;
+      /**
+       * Only trigger if the incident has one of these priorities (for example, P1)
+       */
+      priorities?: Array<string>;
+      [k: string]: unknown;
+    }
+
+    export interface MsTeamsChannelMessagePostedFilters {
+      /**
+       * Only trigger if the message is posted in one of these teams (team name or ID)
+       */
+      teams?: Array<string>;
+      /**
+       * Only trigger if the message is posted in one of these channels (channel name or ID)
+       */
+      channels?: Array<string>;
+      /**
+       * Only trigger if the message contains one of these substrings
+       */
+      messageContains?: Array<string>;
+      /**
+       * Skip messages containing any of these case-sensitive substrings (for example, On-call handover:)
+       */
+      messageNotContains?: Array<string>;
+      [k: string]: unknown;
+    }
+
     export interface SazabiIssueFilters {
       /**
        * Only trigger if the issue has one of the specified severities
@@ -541,7 +742,59 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember45 {
+    export interface SentryIssueEventFilters {
+      /**
+       * Only trigger if the issue has one of the specified priorities
+       */
+      priorities?: Array<'high' | 'medium' | 'low'>;
+      /**
+       * Only trigger if the issue is in one of the specified projects
+       */
+      projectSlugs?: Array<string>;
+      /**
+       * Only trigger if the issue has one of the specified levels
+       */
+      levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+      /**
+       * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+       */
+      assignedTo?: Array<string>;
+      /**
+       * Only trigger if the issue title contains one of these substrings (case-insensitive)
+       */
+      titleContains?: Array<string>;
+      [k: string]: unknown;
+    }
+
+    export interface SentryIssueChangedFilters {
+      /**
+       * Only trigger if the issue has one of the specified priorities
+       */
+      priorities?: Array<'high' | 'medium' | 'low'>;
+      /**
+       * Only trigger if the issue is in one of the specified projects
+       */
+      projectSlugs?: Array<string>;
+      /**
+       * Only trigger if the issue has one of the specified levels
+       */
+      levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+      /**
+       * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+       */
+      assignedTo?: Array<string>;
+      /**
+       * Only trigger if the issue title contains one of these substrings (case-insensitive)
+       */
+      titleContains?: Array<string>;
+      /**
+       * Only trigger for the specified kinds of change
+       */
+      actions?: Array<'resolved' | 'assigned' | 'archived' | 'unresolved'>;
+      [k: string]: unknown;
+    }
+
+    export interface UnionMember51 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -553,7 +806,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember46 {
+    export interface UnionMember52 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -569,7 +822,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember47 {
+    export interface UnionMember53 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -585,7 +838,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember48 {
+    export interface UnionMember54 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -605,7 +858,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember49 {
+    export interface UnionMember55 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -704,6 +957,7 @@ export interface TriggerCreateResponse {
     | TemplatesAPI.BitbucketPullRequestOpenedFilters
     | TemplatesAPI.GithubCreateFilters
     | TriggerCreateResponse.GithubDependabotAlertAssignedFilters
+    | TriggerCreateResponse.GithubIssueAssignedFilters
     | TemplatesAPI.GithubIssueClosedFilters
     | TemplatesAPI.GithubIssueCommentCreatedFilters
     | TemplatesAPI.GithubIssueOpenedFilters
@@ -714,6 +968,7 @@ export interface TriggerCreateResponse {
     | TriggerCreateResponse.GithubPullRequestLabeledFiltersOutput
     | TriggerCreateResponse.GithubPullRequestReviewRequestedFiltersOutput
     | TriggerCreateResponse.GithubPullRequestReviewSubmittedFiltersOutput
+    | TriggerCreateResponse.GithubPullRequestReviewThreadFiltersOutput
     | TriggerCreateResponse.GithubReleasePublishedFilters
     | TriggerCreateResponse.GithubPullRequestSynchronizeFiltersOutput
     | TemplatesAPI.GithubTemboPullRequestOpenedFilters
@@ -735,15 +990,19 @@ export interface TriggerCreateResponse {
     | TemplatesAPI.LinearIssueLabelAddedFilters
     | TemplatesAPI.LinearIssueStatusChangedFilters
     | TemplatesAPI.LinearIssueUpdatedFilters
+    | TriggerCreateResponse.PagerDutyIncidentFilters
+    | TriggerCreateResponse.MsTeamsChannelMessagePostedFilters
     | TriggerCreateResponse.SazabiIssueFilters
     | TemplatesAPI.SentryIssueCreatedFilters
+    | TriggerCreateResponse.SentryIssueEventFilters
+    | TriggerCreateResponse.SentryIssueChangedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerCreateResponse.UnionMember45
-    | TriggerCreateResponse.UnionMember46
-    | TriggerCreateResponse.UnionMember47
-    | TriggerCreateResponse.UnionMember48
-    | TriggerCreateResponse.UnionMember49
+    | TriggerCreateResponse.UnionMember51
+    | TriggerCreateResponse.UnionMember52
+    | TriggerCreateResponse.UnionMember53
+    | TriggerCreateResponse.UnionMember54
+    | TriggerCreateResponse.UnionMember55
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -780,6 +1039,18 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
+  export interface GithubIssueAssignedFilters {
+    /**
+     * Only trigger if the issue is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when the issue is assigned to one of the specified users
+     */
+    assignees?: Array<string>;
+    [k: string]: unknown;
+  }
+
   export interface GithubPullRequestClosedFiltersOutput {
     /**
      * Enable agent for Tembo-created pull requests (enabled by default)
@@ -793,6 +1064,10 @@ export namespace TriggerCreateResponse {
      * Only trigger if the pull request was opened by one of the specified users
      */
     openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -809,6 +1084,14 @@ export namespace TriggerCreateResponse {
      * Only trigger if the pull request was merged by one of the specified users
      */
     mergedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -834,6 +1117,31 @@ export namespace TriggerCreateResponse {
      */
     branches?: Array<string>;
     /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
+    /**
      * Trigger also for draft pull requests (disabled by default)
      */
     draftPrs?: boolean;
@@ -853,6 +1161,31 @@ export namespace TriggerCreateResponse {
      * Only trigger if the pull request was opened by one of the specified users
      */
     openedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -873,6 +1206,10 @@ export namespace TriggerCreateResponse {
      * Only trigger if the label was added by one of the specified users
      */
     labeledBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -889,6 +1226,10 @@ export namespace TriggerCreateResponse {
      * Only trigger when one of these users or team slugs is requested as a reviewer
      */
     reviewers?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -914,9 +1255,37 @@ export namespace TriggerCreateResponse {
      */
     openedBy?: Array<string>;
     /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
+    /**
      * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
      */
     temboReviews?: boolean;
+    [k: string]: unknown;
+  }
+
+  export interface GithubPullRequestReviewThreadFiltersOutput {
+    /**
+     * Enable agent for Tembo-created pull requests (enabled by default)
+     */
+    temboPrs: boolean;
+    /**
+     * Only trigger if the pull request is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Trigger when a review thread is resolved, reopened, or both (both by default)
+     */
+    threadActions?: Array<'resolved' | 'reopened'>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -941,6 +1310,39 @@ export namespace TriggerCreateResponse {
      * Only trigger if the commits were pushed by one of the specified users
      */
     pushedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
+    /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
     /**
      * Trigger even if the pull request is a draft
      */
@@ -969,6 +1371,10 @@ export namespace TriggerCreateResponse {
      * Only trigger for specific branches
      */
     branches?: Array<string>;
+    /**
+     * Only trigger for workflow runs of these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     /**
      * Only trigger for these completed workflow results, such as success
      */
@@ -1014,6 +1420,54 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
+  export interface PagerDutyIncidentFilters {
+    /**
+     * Only trigger for incidents on one of these PagerDuty services (name or ID)
+     */
+    services?: Array<string>;
+    /**
+     * Only trigger if the incident title contains one of these substrings (not case-sensitive)
+     */
+    titleContains?: Array<string>;
+    /**
+     * Skip incidents whose title contains any of these substrings (not case-sensitive)
+     */
+    titleNotContains?: Array<string>;
+    /**
+     * Only trigger if the incident has one of these urgencies
+     */
+    urgencies?: Array<'high' | 'low'>;
+    /**
+     * Only trigger if the incident has one of these statuses after the event
+     */
+    statuses?: Array<'triggered' | 'acknowledged' | 'resolved'>;
+    /**
+     * Only trigger if the incident has one of these priorities (for example, P1)
+     */
+    priorities?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface MsTeamsChannelMessagePostedFilters {
+    /**
+     * Only trigger if the message is posted in one of these teams (team name or ID)
+     */
+    teams?: Array<string>;
+    /**
+     * Only trigger if the message is posted in one of these channels (channel name or ID)
+     */
+    channels?: Array<string>;
+    /**
+     * Only trigger if the message contains one of these substrings
+     */
+    messageContains?: Array<string>;
+    /**
+     * Skip messages containing any of these case-sensitive substrings (for example, On-call handover:)
+     */
+    messageNotContains?: Array<string>;
+    [k: string]: unknown;
+  }
+
   export interface SazabiIssueFilters {
     /**
      * Only trigger if the issue has one of the specified severities
@@ -1030,7 +1484,59 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember45 {
+  export interface SentryIssueEventFilters {
+    /**
+     * Only trigger if the issue has one of the specified priorities
+     */
+    priorities?: Array<'high' | 'medium' | 'low'>;
+    /**
+     * Only trigger if the issue is in one of the specified projects
+     */
+    projectSlugs?: Array<string>;
+    /**
+     * Only trigger if the issue has one of the specified levels
+     */
+    levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+    /**
+     * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+     */
+    assignedTo?: Array<string>;
+    /**
+     * Only trigger if the issue title contains one of these substrings (case-insensitive)
+     */
+    titleContains?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface SentryIssueChangedFilters {
+    /**
+     * Only trigger if the issue has one of the specified priorities
+     */
+    priorities?: Array<'high' | 'medium' | 'low'>;
+    /**
+     * Only trigger if the issue is in one of the specified projects
+     */
+    projectSlugs?: Array<string>;
+    /**
+     * Only trigger if the issue has one of the specified levels
+     */
+    levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+    /**
+     * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+     */
+    assignedTo?: Array<string>;
+    /**
+     * Only trigger if the issue title contains one of these substrings (case-insensitive)
+     */
+    titleContains?: Array<string>;
+    /**
+     * Only trigger for the specified kinds of change
+     */
+    actions?: Array<'resolved' | 'assigned' | 'archived' | 'unresolved'>;
+    [k: string]: unknown;
+  }
+
+  export interface UnionMember51 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1042,7 +1548,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember46 {
+  export interface UnionMember52 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1058,7 +1564,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember47 {
+  export interface UnionMember53 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1074,7 +1580,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember48 {
+  export interface UnionMember54 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1094,7 +1600,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember49 {
+  export interface UnionMember55 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1175,6 +1681,7 @@ export interface TriggerRetrieveResponse {
     | TemplatesAPI.BitbucketPullRequestOpenedFilters
     | TemplatesAPI.GithubCreateFilters
     | TriggerRetrieveResponse.GithubDependabotAlertAssignedFilters
+    | TriggerRetrieveResponse.GithubIssueAssignedFilters
     | TemplatesAPI.GithubIssueClosedFilters
     | TemplatesAPI.GithubIssueCommentCreatedFilters
     | TemplatesAPI.GithubIssueOpenedFilters
@@ -1185,6 +1692,7 @@ export interface TriggerRetrieveResponse {
     | TriggerRetrieveResponse.GithubPullRequestLabeledFiltersOutput
     | TriggerRetrieveResponse.GithubPullRequestReviewRequestedFiltersOutput
     | TriggerRetrieveResponse.GithubPullRequestReviewSubmittedFiltersOutput
+    | TriggerRetrieveResponse.GithubPullRequestReviewThreadFiltersOutput
     | TriggerRetrieveResponse.GithubReleasePublishedFilters
     | TriggerRetrieveResponse.GithubPullRequestSynchronizeFiltersOutput
     | TemplatesAPI.GithubTemboPullRequestOpenedFilters
@@ -1206,15 +1714,19 @@ export interface TriggerRetrieveResponse {
     | TemplatesAPI.LinearIssueLabelAddedFilters
     | TemplatesAPI.LinearIssueStatusChangedFilters
     | TemplatesAPI.LinearIssueUpdatedFilters
+    | TriggerRetrieveResponse.PagerDutyIncidentFilters
+    | TriggerRetrieveResponse.MsTeamsChannelMessagePostedFilters
     | TriggerRetrieveResponse.SazabiIssueFilters
     | TemplatesAPI.SentryIssueCreatedFilters
+    | TriggerRetrieveResponse.SentryIssueEventFilters
+    | TriggerRetrieveResponse.SentryIssueChangedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerRetrieveResponse.UnionMember45
-    | TriggerRetrieveResponse.UnionMember46
-    | TriggerRetrieveResponse.UnionMember47
-    | TriggerRetrieveResponse.UnionMember48
-    | TriggerRetrieveResponse.UnionMember49
+    | TriggerRetrieveResponse.UnionMember51
+    | TriggerRetrieveResponse.UnionMember52
+    | TriggerRetrieveResponse.UnionMember53
+    | TriggerRetrieveResponse.UnionMember54
+    | TriggerRetrieveResponse.UnionMember55
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1251,6 +1763,18 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
+  export interface GithubIssueAssignedFilters {
+    /**
+     * Only trigger if the issue is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when the issue is assigned to one of the specified users
+     */
+    assignees?: Array<string>;
+    [k: string]: unknown;
+  }
+
   export interface GithubPullRequestClosedFiltersOutput {
     /**
      * Enable agent for Tembo-created pull requests (enabled by default)
@@ -1264,6 +1788,10 @@ export namespace TriggerRetrieveResponse {
      * Only trigger if the pull request was opened by one of the specified users
      */
     openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1280,6 +1808,14 @@ export namespace TriggerRetrieveResponse {
      * Only trigger if the pull request was merged by one of the specified users
      */
     mergedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1305,6 +1841,31 @@ export namespace TriggerRetrieveResponse {
      */
     branches?: Array<string>;
     /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
+    /**
      * Trigger also for draft pull requests (disabled by default)
      */
     draftPrs?: boolean;
@@ -1324,6 +1885,31 @@ export namespace TriggerRetrieveResponse {
      * Only trigger if the pull request was opened by one of the specified users
      */
     openedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1344,6 +1930,10 @@ export namespace TriggerRetrieveResponse {
      * Only trigger if the label was added by one of the specified users
      */
     labeledBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1360,6 +1950,10 @@ export namespace TriggerRetrieveResponse {
      * Only trigger when one of these users or team slugs is requested as a reviewer
      */
     reviewers?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1385,9 +1979,37 @@ export namespace TriggerRetrieveResponse {
      */
     openedBy?: Array<string>;
     /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
+    /**
      * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
      */
     temboReviews?: boolean;
+    [k: string]: unknown;
+  }
+
+  export interface GithubPullRequestReviewThreadFiltersOutput {
+    /**
+     * Enable agent for Tembo-created pull requests (enabled by default)
+     */
+    temboPrs: boolean;
+    /**
+     * Only trigger if the pull request is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Trigger when a review thread is resolved, reopened, or both (both by default)
+     */
+    threadActions?: Array<'resolved' | 'reopened'>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1412,6 +2034,39 @@ export namespace TriggerRetrieveResponse {
      * Only trigger if the commits were pushed by one of the specified users
      */
     pushedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
+    /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
     /**
      * Trigger even if the pull request is a draft
      */
@@ -1440,6 +2095,10 @@ export namespace TriggerRetrieveResponse {
      * Only trigger for specific branches
      */
     branches?: Array<string>;
+    /**
+     * Only trigger for workflow runs of these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     /**
      * Only trigger for these completed workflow results, such as success
      */
@@ -1485,6 +2144,54 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
+  export interface PagerDutyIncidentFilters {
+    /**
+     * Only trigger for incidents on one of these PagerDuty services (name or ID)
+     */
+    services?: Array<string>;
+    /**
+     * Only trigger if the incident title contains one of these substrings (not case-sensitive)
+     */
+    titleContains?: Array<string>;
+    /**
+     * Skip incidents whose title contains any of these substrings (not case-sensitive)
+     */
+    titleNotContains?: Array<string>;
+    /**
+     * Only trigger if the incident has one of these urgencies
+     */
+    urgencies?: Array<'high' | 'low'>;
+    /**
+     * Only trigger if the incident has one of these statuses after the event
+     */
+    statuses?: Array<'triggered' | 'acknowledged' | 'resolved'>;
+    /**
+     * Only trigger if the incident has one of these priorities (for example, P1)
+     */
+    priorities?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface MsTeamsChannelMessagePostedFilters {
+    /**
+     * Only trigger if the message is posted in one of these teams (team name or ID)
+     */
+    teams?: Array<string>;
+    /**
+     * Only trigger if the message is posted in one of these channels (channel name or ID)
+     */
+    channels?: Array<string>;
+    /**
+     * Only trigger if the message contains one of these substrings
+     */
+    messageContains?: Array<string>;
+    /**
+     * Skip messages containing any of these case-sensitive substrings (for example, On-call handover:)
+     */
+    messageNotContains?: Array<string>;
+    [k: string]: unknown;
+  }
+
   export interface SazabiIssueFilters {
     /**
      * Only trigger if the issue has one of the specified severities
@@ -1501,7 +2208,59 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember45 {
+  export interface SentryIssueEventFilters {
+    /**
+     * Only trigger if the issue has one of the specified priorities
+     */
+    priorities?: Array<'high' | 'medium' | 'low'>;
+    /**
+     * Only trigger if the issue is in one of the specified projects
+     */
+    projectSlugs?: Array<string>;
+    /**
+     * Only trigger if the issue has one of the specified levels
+     */
+    levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+    /**
+     * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+     */
+    assignedTo?: Array<string>;
+    /**
+     * Only trigger if the issue title contains one of these substrings (case-insensitive)
+     */
+    titleContains?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface SentryIssueChangedFilters {
+    /**
+     * Only trigger if the issue has one of the specified priorities
+     */
+    priorities?: Array<'high' | 'medium' | 'low'>;
+    /**
+     * Only trigger if the issue is in one of the specified projects
+     */
+    projectSlugs?: Array<string>;
+    /**
+     * Only trigger if the issue has one of the specified levels
+     */
+    levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+    /**
+     * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+     */
+    assignedTo?: Array<string>;
+    /**
+     * Only trigger if the issue title contains one of these substrings (case-insensitive)
+     */
+    titleContains?: Array<string>;
+    /**
+     * Only trigger for the specified kinds of change
+     */
+    actions?: Array<'resolved' | 'assigned' | 'archived' | 'unresolved'>;
+    [k: string]: unknown;
+  }
+
+  export interface UnionMember51 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1513,7 +2272,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember46 {
+  export interface UnionMember52 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1529,7 +2288,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember47 {
+  export interface UnionMember53 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1545,7 +2304,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember48 {
+  export interface UnionMember54 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1565,7 +2324,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember49 {
+  export interface UnionMember55 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1663,6 +2422,7 @@ export interface TriggerUpdateResponse {
     | TemplatesAPI.BitbucketPullRequestOpenedFilters
     | TemplatesAPI.GithubCreateFilters
     | TriggerUpdateResponse.GithubDependabotAlertAssignedFilters
+    | TriggerUpdateResponse.GithubIssueAssignedFilters
     | TemplatesAPI.GithubIssueClosedFilters
     | TemplatesAPI.GithubIssueCommentCreatedFilters
     | TemplatesAPI.GithubIssueOpenedFilters
@@ -1673,6 +2433,7 @@ export interface TriggerUpdateResponse {
     | TriggerUpdateResponse.GithubPullRequestLabeledFiltersOutput
     | TriggerUpdateResponse.GithubPullRequestReviewRequestedFiltersOutput
     | TriggerUpdateResponse.GithubPullRequestReviewSubmittedFiltersOutput
+    | TriggerUpdateResponse.GithubPullRequestReviewThreadFiltersOutput
     | TriggerUpdateResponse.GithubReleasePublishedFilters
     | TriggerUpdateResponse.GithubPullRequestSynchronizeFiltersOutput
     | TemplatesAPI.GithubTemboPullRequestOpenedFilters
@@ -1694,15 +2455,19 @@ export interface TriggerUpdateResponse {
     | TemplatesAPI.LinearIssueLabelAddedFilters
     | TemplatesAPI.LinearIssueStatusChangedFilters
     | TemplatesAPI.LinearIssueUpdatedFilters
+    | TriggerUpdateResponse.PagerDutyIncidentFilters
+    | TriggerUpdateResponse.MsTeamsChannelMessagePostedFilters
     | TriggerUpdateResponse.SazabiIssueFilters
     | TemplatesAPI.SentryIssueCreatedFilters
+    | TriggerUpdateResponse.SentryIssueEventFilters
+    | TriggerUpdateResponse.SentryIssueChangedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerUpdateResponse.UnionMember45
-    | TriggerUpdateResponse.UnionMember46
-    | TriggerUpdateResponse.UnionMember47
-    | TriggerUpdateResponse.UnionMember48
-    | TriggerUpdateResponse.UnionMember49
+    | TriggerUpdateResponse.UnionMember51
+    | TriggerUpdateResponse.UnionMember52
+    | TriggerUpdateResponse.UnionMember53
+    | TriggerUpdateResponse.UnionMember54
+    | TriggerUpdateResponse.UnionMember55
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1739,6 +2504,18 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
+  export interface GithubIssueAssignedFilters {
+    /**
+     * Only trigger if the issue is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when the issue is assigned to one of the specified users
+     */
+    assignees?: Array<string>;
+    [k: string]: unknown;
+  }
+
   export interface GithubPullRequestClosedFiltersOutput {
     /**
      * Enable agent for Tembo-created pull requests (enabled by default)
@@ -1752,6 +2529,10 @@ export namespace TriggerUpdateResponse {
      * Only trigger if the pull request was opened by one of the specified users
      */
     openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1768,6 +2549,14 @@ export namespace TriggerUpdateResponse {
      * Only trigger if the pull request was merged by one of the specified users
      */
     mergedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1793,6 +2582,31 @@ export namespace TriggerUpdateResponse {
      */
     branches?: Array<string>;
     /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
+    /**
      * Trigger also for draft pull requests (disabled by default)
      */
     draftPrs?: boolean;
@@ -1812,6 +2626,31 @@ export namespace TriggerUpdateResponse {
      * Only trigger if the pull request was opened by one of the specified users
      */
     openedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1832,6 +2671,10 @@ export namespace TriggerUpdateResponse {
      * Only trigger if the label was added by one of the specified users
      */
     labeledBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1848,6 +2691,10 @@ export namespace TriggerUpdateResponse {
      * Only trigger when one of these users or team slugs is requested as a reviewer
      */
     reviewers?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1873,9 +2720,37 @@ export namespace TriggerUpdateResponse {
      */
     openedBy?: Array<string>;
     /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
+    /**
      * Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.
      */
     temboReviews?: boolean;
+    [k: string]: unknown;
+  }
+
+  export interface GithubPullRequestReviewThreadFiltersOutput {
+    /**
+     * Enable agent for Tembo-created pull requests (enabled by default)
+     */
+    temboPrs: boolean;
+    /**
+     * Only trigger if the pull request is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Trigger when a review thread is resolved, reopened, or both (both by default)
+     */
+    threadActions?: Array<'resolved' | 'reopened'>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     [k: string]: unknown;
   }
 
@@ -1900,6 +2775,39 @@ export namespace TriggerUpdateResponse {
      * Only trigger if the commits were pushed by one of the specified users
      */
     pushedBy?: Array<string>;
+    /**
+     * Only trigger if the pull request was opened by one of the specified users
+     */
+    openedBy?: Array<string>;
+    /**
+     * Only trigger for these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
+    /**
+     * Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    titlePatterns?: Array<string>;
+    /**
+     * Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+     * @maxItems 100
+     */
+    excludeTitlePatterns?: Array<string>;
+    /**
+     * Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    sourceBranches?: Array<string>;
+    /**
+     * Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+     * @maxItems 100
+     */
+    excludeSourceBranches?: Array<string>;
+    /**
+     * Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.
+     * @maxItems 100
+     */
+    excludeAuthors?: Array<string>;
     /**
      * Trigger even if the pull request is a draft
      */
@@ -1928,6 +2836,10 @@ export namespace TriggerUpdateResponse {
      * Only trigger for specific branches
      */
     branches?: Array<string>;
+    /**
+     * Only trigger for workflow runs of these pull requests, written as owner/repo#number
+     */
+    pullRequests?: Array<string>;
     /**
      * Only trigger for these completed workflow results, such as success
      */
@@ -1973,6 +2885,54 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
+  export interface PagerDutyIncidentFilters {
+    /**
+     * Only trigger for incidents on one of these PagerDuty services (name or ID)
+     */
+    services?: Array<string>;
+    /**
+     * Only trigger if the incident title contains one of these substrings (not case-sensitive)
+     */
+    titleContains?: Array<string>;
+    /**
+     * Skip incidents whose title contains any of these substrings (not case-sensitive)
+     */
+    titleNotContains?: Array<string>;
+    /**
+     * Only trigger if the incident has one of these urgencies
+     */
+    urgencies?: Array<'high' | 'low'>;
+    /**
+     * Only trigger if the incident has one of these statuses after the event
+     */
+    statuses?: Array<'triggered' | 'acknowledged' | 'resolved'>;
+    /**
+     * Only trigger if the incident has one of these priorities (for example, P1)
+     */
+    priorities?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface MsTeamsChannelMessagePostedFilters {
+    /**
+     * Only trigger if the message is posted in one of these teams (team name or ID)
+     */
+    teams?: Array<string>;
+    /**
+     * Only trigger if the message is posted in one of these channels (channel name or ID)
+     */
+    channels?: Array<string>;
+    /**
+     * Only trigger if the message contains one of these substrings
+     */
+    messageContains?: Array<string>;
+    /**
+     * Skip messages containing any of these case-sensitive substrings (for example, On-call handover:)
+     */
+    messageNotContains?: Array<string>;
+    [k: string]: unknown;
+  }
+
   export interface SazabiIssueFilters {
     /**
      * Only trigger if the issue has one of the specified severities
@@ -1989,7 +2949,59 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember45 {
+  export interface SentryIssueEventFilters {
+    /**
+     * Only trigger if the issue has one of the specified priorities
+     */
+    priorities?: Array<'high' | 'medium' | 'low'>;
+    /**
+     * Only trigger if the issue is in one of the specified projects
+     */
+    projectSlugs?: Array<string>;
+    /**
+     * Only trigger if the issue has one of the specified levels
+     */
+    levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+    /**
+     * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+     */
+    assignedTo?: Array<string>;
+    /**
+     * Only trigger if the issue title contains one of these substrings (case-insensitive)
+     */
+    titleContains?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface SentryIssueChangedFilters {
+    /**
+     * Only trigger if the issue has one of the specified priorities
+     */
+    priorities?: Array<'high' | 'medium' | 'low'>;
+    /**
+     * Only trigger if the issue is in one of the specified projects
+     */
+    projectSlugs?: Array<string>;
+    /**
+     * Only trigger if the issue has one of the specified levels
+     */
+    levels?: Array<'fatal' | 'error' | 'warning' | 'info' | 'debug'>;
+    /**
+     * Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+     */
+    assignedTo?: Array<string>;
+    /**
+     * Only trigger if the issue title contains one of these substrings (case-insensitive)
+     */
+    titleContains?: Array<string>;
+    /**
+     * Only trigger for the specified kinds of change
+     */
+    actions?: Array<'resolved' | 'assigned' | 'archived' | 'unresolved'>;
+    [k: string]: unknown;
+  }
+
+  export interface UnionMember51 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2001,7 +3013,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember46 {
+  export interface UnionMember52 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2017,7 +3029,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember47 {
+  export interface UnionMember53 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2033,7 +3045,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember48 {
+  export interface UnionMember54 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2053,7 +3065,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember49 {
+  export interface UnionMember55 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
