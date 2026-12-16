@@ -208,6 +208,7 @@ test('Bot templates serialize discovery pagination, template paths and template-
   await client.bots.templates.list({ cursor: 'polish-engineer', limit: 2 });
   await client.bots.templates.retrieve('template/one');
   await client.bots.create({ projectId: 'project-one', templateId: 'polish-engineer' });
+  await client.bots.create({ projectId: 'project-one', name: 'My Bot' });
   const collection = new URL(requests[0].url);
   assert.equal(collection.pathname, '/v1/bots/templates');
   assert.equal(collection.searchParams.get('cursor'), 'polish-engineer');
@@ -218,4 +219,22 @@ test('Bot templates serialize discovery pagination, template paths and template-
     projectId: 'project-one',
     templateId: 'polish-engineer',
   });
+  assert.deepEqual(JSON.parse(requests[3].body), { projectId: 'project-one', name: 'My Bot' });
+});
+
+test('the generated Bot create example sends a valid named or template request', async () => {
+  const reference = readFileSync(new URL('../api.md', import.meta.url), 'utf8');
+  const section = reference.split('### Create a Bot\n')[1]?.split('\n### ')[0];
+  const snippet = section?.match(/```ts\n([\s\S]*?)```/)?.[1];
+  assert.ok(snippet, 'Bot create example must be executable');
+  const { client, requests } = mockClient();
+  await new Function('client', `return (async () => { ${snippet} })()`)(client);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].method, 'POST');
+  assert.equal(new URL(requests[0].url).pathname, '/v1/bots');
+  const body = JSON.parse(requests[0].body);
+  assert.ok(body.projectId);
+  const templateIds =
+    schema.paths['/v1/bots'].post.requestBody.content['application/json'].schema.properties.templateId.enum;
+  assert.ok(body.name || templateIds.includes(body.templateId), 'Creation needs a name or a known template');
 });
