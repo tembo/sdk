@@ -1430,6 +1430,26 @@
         },
         "additionalProperties": {}
       },
+      "GithubIssueAssignedFilters": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the issue is in one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignees": {
+            "description": "Only trigger when the issue is assigned to one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
       "GithubIssueClosedFilters": {
         "type": "object",
         "properties": {
@@ -1488,6 +1508,21 @@
             "items": {
               "type": "string"
             }
+          },
+          "openedBy": {
+            "description": "For comments on pull requests, only trigger if the pull request was opened by one of the specified users. Comments on issues are not affected.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for comments on these pull requests, written as owner/repo#number. Comments on issues never match.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
           }
         },
         "additionalProperties": {}
@@ -1533,6 +1568,14 @@
               "type": "string"
             }
           },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
           "temboPrs": {
             "default": true,
             "description": "Enable agent for Tembo-created pull requests (enabled by default)",
@@ -1556,6 +1599,21 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
             }
           },
           "temboPrs": {
@@ -1597,6 +1655,71 @@
               "type": "string"
             }
           },
+          "titlePatterns": {
+            "description": "Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs",
+                "chore(*): release"
+              ]
+            }
+          },
+          "excludeTitlePatterns": {
+            "description": "Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "WIP",
+                "chore(*): release"
+              ]
+            }
+          },
+          "sourceBranches": {
+            "description": "Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs/*",
+                "feature/*"
+              ]
+            }
+          },
+          "excludeSourceBranches": {
+            "description": "Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "release-please--*",
+                "dependabot/*"
+              ]
+            }
+          },
+          "excludeAuthors": {
+            "description": "Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "dependabot[bot]",
+                "release-please[bot]"
+              ]
+            }
+          },
           "draftPrs": {
             "description": "Trigger also for draft pull requests (disabled by default)",
             "type": "boolean"
@@ -1624,6 +1747,71 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "titlePatterns": {
+            "description": "Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs",
+                "chore(*): release"
+              ]
+            }
+          },
+          "excludeTitlePatterns": {
+            "description": "Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "WIP",
+                "chore(*): release"
+              ]
+            }
+          },
+          "sourceBranches": {
+            "description": "Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs/*",
+                "feature/*"
+              ]
+            }
+          },
+          "excludeSourceBranches": {
+            "description": "Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "release-please--*",
+                "dependabot/*"
+              ]
+            }
+          },
+          "excludeAuthors": {
+            "description": "Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "dependabot[bot]",
+                "release-please[bot]"
+              ]
             }
           },
           "temboPrs": {
@@ -1658,6 +1846,13 @@
               "type": "string"
             }
           },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "temboPrs": {
             "default": true,
             "description": "Enable agent for Tembo-created pull requests (enabled by default)",
@@ -1678,6 +1873,13 @@
           },
           "reviewers": {
             "description": "Only trigger when one of these users or team slugs is requested as a reviewer",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
             "type": "array",
             "items": {
               "type": "string"
@@ -1727,6 +1929,14 @@
               "type": "string"
             }
           },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
           "temboPrs": {
             "default": true,
             "description": "Enable agent for Tembo-created pull requests (enabled by default)",
@@ -1734,6 +1944,50 @@
           },
           "temboReviews": {
             "description": "Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "GithubPullRequestReviewThreadFilters": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the pull request is in one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "threadActions": {
+            "description": "Trigger when a review thread is resolved, reopened, or both (both by default)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "resolved",
+                "reopened"
+              ]
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
+          "temboPrs": {
+            "default": true,
+            "description": "Enable agent for Tembo-created pull requests (enabled by default)",
             "type": "boolean"
           }
         },
@@ -1767,6 +2021,86 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
+          "titlePatterns": {
+            "description": "Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs",
+                "chore(*): release"
+              ]
+            }
+          },
+          "excludeTitlePatterns": {
+            "description": "Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "WIP",
+                "chore(*): release"
+              ]
+            }
+          },
+          "sourceBranches": {
+            "description": "Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs/*",
+                "feature/*"
+              ]
+            }
+          },
+          "excludeSourceBranches": {
+            "description": "Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "release-please--*",
+                "dependabot/*"
+              ]
+            }
+          },
+          "excludeAuthors": {
+            "description": "Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "dependabot[bot]",
+                "release-please[bot]"
+              ]
             }
           },
           "draftPrs": {
@@ -1835,6 +2169,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "pullRequests": {
+            "description": "Only trigger for workflow runs of these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
           }
         },
         "additionalProperties": {}
@@ -1875,6 +2217,14 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for workflow runs of these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
             }
           },
           "conclusions": {
@@ -2354,6 +2704,97 @@
         },
         "additionalProperties": {}
       },
+      "PagerDutyIncidentFilters": {
+        "type": "object",
+        "properties": {
+          "services": {
+            "description": "Only trigger for incidents on one of these PagerDuty services (name or ID)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "titleContains": {
+            "description": "Only trigger if the incident title contains one of these substrings (not case-sensitive)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "titleNotContains": {
+            "description": "Skip incidents whose title contains any of these substrings (not case-sensitive)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "urgencies": {
+            "description": "Only trigger if the incident has one of these urgencies",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "high",
+                "low"
+              ]
+            }
+          },
+          "statuses": {
+            "description": "Only trigger if the incident has one of these statuses after the event",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "triggered",
+                "acknowledged",
+                "resolved"
+              ]
+            }
+          },
+          "priorities": {
+            "description": "Only trigger if the incident has one of these priorities (for example, P1)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
+      "MsTeamsChannelMessagePostedFilters": {
+        "type": "object",
+        "properties": {
+          "teams": {
+            "description": "Only trigger if the message is posted in one of these teams (team name or ID)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "channels": {
+            "description": "Only trigger if the message is posted in one of these channels (channel name or ID)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "messageContains": {
+            "description": "Only trigger if the message contains one of these substrings",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "messageNotContains": {
+            "description": "Skip messages containing any of these case-sensitive substrings (for example, On-call handover:)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
       "SazabiIssueFilters": {
         "type": "object",
         "properties": {
@@ -2407,6 +2848,125 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
+      "SentryIssueEventFilters": {
+        "type": "object",
+        "properties": {
+          "priorities": {
+            "description": "Only trigger if the issue has one of the specified priorities",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            }
+          },
+          "projectSlugs": {
+            "description": "Only trigger if the issue is in one of the specified projects",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "levels": {
+            "description": "Only trigger if the issue has one of the specified levels",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "fatal",
+                "error",
+                "warning",
+                "info",
+                "debug"
+              ]
+            }
+          },
+          "assignedTo": {
+            "description": "Only trigger if the issue is assigned to one of these users or teams (name, email or ID)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "titleContains": {
+            "description": "Only trigger if the issue title contains one of these substrings (case-insensitive)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
+      "SentryIssueChangedFilters": {
+        "type": "object",
+        "properties": {
+          "priorities": {
+            "description": "Only trigger if the issue has one of the specified priorities",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            }
+          },
+          "projectSlugs": {
+            "description": "Only trigger if the issue is in one of the specified projects",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "levels": {
+            "description": "Only trigger if the issue has one of the specified levels",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "fatal",
+                "error",
+                "warning",
+                "info",
+                "debug"
+              ]
+            }
+          },
+          "assignedTo": {
+            "description": "Only trigger if the issue is assigned to one of these users or teams (name, email or ID)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "titleContains": {
+            "description": "Only trigger if the issue title contains one of these substrings (case-insensitive)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "description": "Only trigger for the specified kinds of change",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "resolved",
+                "assigned",
+                "archived",
+                "unresolved"
+              ]
             }
           }
         },
@@ -2511,6 +3071,9 @@
             "$ref": "#/components/schemas/GithubDependabotAlertAssignedFilters"
           },
           {
+            "$ref": "#/components/schemas/GithubIssueAssignedFilters"
+          },
+          {
             "$ref": "#/components/schemas/GithubIssueClosedFilters"
           },
           {
@@ -2539,6 +3102,9 @@
           },
           {
             "$ref": "#/components/schemas/GithubPullRequestReviewSubmittedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubPullRequestReviewThreadFilters"
           },
           {
             "$ref": "#/components/schemas/GithubReleasePublishedFilters"
@@ -2604,10 +3170,22 @@
             "$ref": "#/components/schemas/LinearIssueUpdatedFilters"
           },
           {
+            "$ref": "#/components/schemas/PagerDutyIncidentFilters"
+          },
+          {
+            "$ref": "#/components/schemas/MsTeamsChannelMessagePostedFilters"
+          },
+          {
             "$ref": "#/components/schemas/SazabiIssueFilters"
           },
           {
             "$ref": "#/components/schemas/SentryIssueCreatedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/SentryIssueEventFilters"
+          },
+          {
+            "$ref": "#/components/schemas/SentryIssueChangedFilters"
           },
           {
             "$ref": "#/components/schemas/SlackMessageReactionAddedFilters"
@@ -2784,6 +3362,14 @@
               "type": "string"
             }
           },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
           "temboPrs": {
             "default": true,
             "description": "Enable agent for Tembo-created pull requests (enabled by default)",
@@ -2810,6 +3396,21 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
             }
           },
           "temboPrs": {
@@ -2854,6 +3455,71 @@
               "type": "string"
             }
           },
+          "titlePatterns": {
+            "description": "Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs",
+                "chore(*): release"
+              ]
+            }
+          },
+          "excludeTitlePatterns": {
+            "description": "Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "WIP",
+                "chore(*): release"
+              ]
+            }
+          },
+          "sourceBranches": {
+            "description": "Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs/*",
+                "feature/*"
+              ]
+            }
+          },
+          "excludeSourceBranches": {
+            "description": "Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "release-please--*",
+                "dependabot/*"
+              ]
+            }
+          },
+          "excludeAuthors": {
+            "description": "Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "dependabot[bot]",
+                "release-please[bot]"
+              ]
+            }
+          },
           "draftPrs": {
             "description": "Trigger also for draft pull requests (disabled by default)",
             "type": "boolean"
@@ -2884,6 +3550,71 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "titlePatterns": {
+            "description": "Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs",
+                "chore(*): release"
+              ]
+            }
+          },
+          "excludeTitlePatterns": {
+            "description": "Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "WIP",
+                "chore(*): release"
+              ]
+            }
+          },
+          "sourceBranches": {
+            "description": "Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs/*",
+                "feature/*"
+              ]
+            }
+          },
+          "excludeSourceBranches": {
+            "description": "Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "release-please--*",
+                "dependabot/*"
+              ]
+            }
+          },
+          "excludeAuthors": {
+            "description": "Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "dependabot[bot]",
+                "release-please[bot]"
+              ]
             }
           },
           "temboPrs": {
@@ -2921,6 +3652,13 @@
               "type": "string"
             }
           },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "temboPrs": {
             "default": true,
             "description": "Enable agent for Tembo-created pull requests (enabled by default)",
@@ -2944,6 +3682,13 @@
           },
           "reviewers": {
             "description": "Only trigger when one of these users or team slugs is requested as a reviewer",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
             "type": "array",
             "items": {
               "type": "string"
@@ -2996,6 +3741,14 @@
               "type": "string"
             }
           },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
           "temboPrs": {
             "default": true,
             "description": "Enable agent for Tembo-created pull requests (enabled by default)",
@@ -3003,6 +3756,53 @@
           },
           "temboReviews": {
             "description": "Trigger also for reviews submitted by Tembo (disabled by default). Replies Tembo posts to review threads never trigger.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "temboPrs"
+        ],
+        "additionalProperties": {}
+      },
+      "GithubPullRequestReviewThreadFiltersOutput": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the pull request is in one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "threadActions": {
+            "description": "Trigger when a review thread is resolved, reopened, or both (both by default)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "resolved",
+                "reopened"
+              ]
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
+          "temboPrs": {
+            "default": true,
+            "description": "Enable agent for Tembo-created pull requests (enabled by default)",
             "type": "boolean"
           }
         },
@@ -3026,6 +3826,86 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "openedBy": {
+            "description": "Only trigger if the pull request was opened by one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pullRequests": {
+            "description": "Only trigger for these pull requests, written as owner/repo#number",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\s/]+\\/[^\\s/#]+#\\d+$"
+            }
+          },
+          "titlePatterns": {
+            "description": "Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs",
+                "chore(*): release"
+              ]
+            }
+          },
+          "excludeTitlePatterns": {
+            "description": "Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "WIP",
+                "chore(*): release"
+              ]
+            }
+          },
+          "sourceBranches": {
+            "description": "Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "docs/*",
+                "feature/*"
+              ]
+            }
+          },
+          "excludeSourceBranches": {
+            "description": "Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "release-please--*",
+                "dependabot/*"
+              ]
+            }
+          },
+          "excludeAuthors": {
+            "description": "Skip pull requests opened by any of these GitHub logins, such as dependabot[bot], even if other filters match. Checks the pull request author, not whoever triggered the event.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "dependabot[bot]",
+                "release-please[bot]"
+              ]
             }
           },
           "draftPrs": {
@@ -3076,6 +3956,9 @@
             "$ref": "#/components/schemas/GithubDependabotAlertAssignedFilters"
           },
           {
+            "$ref": "#/components/schemas/GithubIssueAssignedFilters"
+          },
+          {
             "$ref": "#/components/schemas/GithubIssueClosedFilters"
           },
           {
@@ -3104,6 +3987,9 @@
           },
           {
             "$ref": "#/components/schemas/GithubPullRequestReviewSubmittedFiltersOutput"
+          },
+          {
+            "$ref": "#/components/schemas/GithubPullRequestReviewThreadFiltersOutput"
           },
           {
             "$ref": "#/components/schemas/GithubReleasePublishedFilters"
@@ -3169,10 +4055,22 @@
             "$ref": "#/components/schemas/LinearIssueUpdatedFilters"
           },
           {
+            "$ref": "#/components/schemas/PagerDutyIncidentFilters"
+          },
+          {
+            "$ref": "#/components/schemas/MsTeamsChannelMessagePostedFilters"
+          },
+          {
             "$ref": "#/components/schemas/SazabiIssueFilters"
           },
           {
             "$ref": "#/components/schemas/SentryIssueCreatedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/SentryIssueEventFilters"
+          },
+          {
+            "$ref": "#/components/schemas/SentryIssueChangedFilters"
           },
           {
             "$ref": "#/components/schemas/SlackMessageReactionAddedFilters"
@@ -30941,6 +31839,12 @@
                       },
                       "additionalProperties": false
                     },
+                    "mutedBots": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
                     "hasDesktopApp": {
                       "type": "boolean"
                     },
@@ -31652,6 +32556,12 @@
                         }
                       },
                       "additionalProperties": false
+                    },
+                    "mutedBots": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     },
                     "hasDesktopApp": {
                       "type": "boolean"
@@ -32371,6 +33281,16 @@
                       }
                     },
                     "additionalProperties": false
+                  },
+                  "mutedBots": {
+                    "description": "IDs of Bots whose notifications you muted: their messages and the sessions they started stay quiet on the web, desktop and phone. Replaces the saved list.",
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
                   },
                   "hasDesktopApp": {
                     "description": "Whether the user has signed in to the Tembo desktop app.",
@@ -66526,7 +67446,8 @@
                                 "tailscale",
                                 "sazabi",
                                 "clerk",
-                                "pylon"
+                                "pylon",
+                                "pagerduty"
                               ]
                             }
                           },
@@ -66884,7 +67805,8 @@
                           "tailscale",
                           "sazabi",
                           "clerk",
-                          "pylon"
+                          "pylon",
+                          "pagerduty"
                         ]
                       }
                     },
@@ -70059,6 +70981,12 @@
                                   "type": "null"
                                 }
                               ]
+                            },
+                            "eventFilter": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -70066,7 +70994,8 @@
                             "triggerName",
                             "integrationId",
                             "integrationType",
-                            "filters"
+                            "filters",
+                            "eventFilter"
                           ],
                           "additionalProperties": false
                         }
@@ -70085,6 +71014,18 @@
                       ]
                     },
                     "lastRunAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lastSkippedAt": {
                       "anyOf": [
                         {
                           "type": "string",
@@ -70116,6 +71057,7 @@
                     "schedule",
                     "nextRunAt",
                     "lastRunAt",
+                    "lastSkippedAt",
                     "paused",
                     "createdBy",
                     "createdAt"
@@ -70364,6 +71306,12 @@
                                   "type": "null"
                                 }
                               ]
+                            },
+                            "eventFilter": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -70371,7 +71319,8 @@
                             "triggerName",
                             "integrationId",
                             "integrationType",
-                            "filters"
+                            "filters",
+                            "eventFilter"
                           ],
                           "additionalProperties": false
                         }
@@ -70390,6 +71339,18 @@
                       ]
                     },
                     "lastRunAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lastSkippedAt": {
                       "anyOf": [
                         {
                           "type": "string",
@@ -70421,6 +71382,7 @@
                     "schedule",
                     "nextRunAt",
                     "lastRunAt",
+                    "lastSkippedAt",
                     "paused",
                     "createdBy",
                     "createdAt"
@@ -70613,21 +71575,26 @@
                             "type": "string",
                             "minLength": 1,
                             "maxLength": 500,
-                            "description": "The integration event that runs the routine, from the integration triggers list."
+                            "description": "The integration event that runs the routine, from the integration triggers list. For new Gmail mail on a private Bot, \"gmail.message.received\"."
                           },
                           "integrationId": {
                             "type": "string",
                             "format": "uuid",
                             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                            "description": "The workspace integration the event comes from."
+                            "description": "The workspace integration the event comes from; for a Gmail trigger, the owner's Gmail connection from listMcpConnections."
                           },
                           "filters": {
-                            "description": "Filters the event must match, in the trigger's filter schema.",
+                            "description": "Filters the event must match, in the trigger's filter schema. For Gmail: from (addresses or domains) and subjectContains. With none it runs on all new mail.",
                             "type": "object",
                             "propertyNames": {
                               "type": "string"
                             },
                             "additionalProperties": {}
+                          },
+                          "eventFilter": {
+                            "description": "Optional. Which events count, in plain language, such as \"only production outages, not staging\". Before the Bot wakes, Claude Haiku checks each event the filters let through against it, seeing the event's title and a few of its fields (which can include message text), and skips the ones that don't match; on an error or timeout the Bot wakes anyway. After 60 checks in an hour, further events wake the Bot unchecked until the hour is up. Leave it out to run on every event. Only for slack, sentry, linear, atlassian triggers.",
+                            "type": "string",
+                            "maxLength": 500
                           }
                         },
                         "required": [
@@ -70753,6 +71720,12 @@
                                         "type": "null"
                                       }
                                     ]
+                                  },
+                                  "eventFilter": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -70760,7 +71733,8 @@
                                   "triggerName",
                                   "integrationId",
                                   "integrationType",
-                                  "filters"
+                                  "filters",
+                                  "eventFilter"
                                 ],
                                 "additionalProperties": false
                               }
@@ -70779,6 +71753,18 @@
                             ]
                           },
                           "lastRunAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "lastSkippedAt": {
                             "anyOf": [
                               {
                                 "type": "string",
@@ -70810,6 +71796,7 @@
                           "schedule",
                           "nextRunAt",
                           "lastRunAt",
+                          "lastSkippedAt",
                           "paused",
                           "createdBy",
                           "createdAt"
@@ -76181,7 +77168,7 @@
             "name": "type",
             "schema": {
               "minItems": 1,
-              "maxItems": 21,
+              "maxItems": 22,
               "type": "array",
               "items": {
                 "type": "string",
@@ -76671,6 +77658,27 @@
                       "protocol",
                       "type",
                       "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "signingSecret": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096,
+                        "description": "Signing secret PagerDuty shows once when you create the webhook subscription."
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "pagerduty",
+                        "description": "Create a PagerDuty integration for incident automation triggers."
+                      }
+                    },
+                    "required": [
+                      "signingSecret",
+                      "type"
                     ],
                     "additionalProperties": false
                   },
@@ -77363,7 +78371,8 @@
                           "tailscale",
                           "sazabi",
                           "clerk",
-                          "pylon"
+                          "pylon",
+                          "pagerduty"
                         ]
                       },
                       "additionalProperties": {
@@ -77423,7 +78432,8 @@
                               "tailscale",
                               "sazabi",
                               "clerk",
-                              "pylon"
+                              "pylon",
+                              "pagerduty"
                             ]
                           },
                           "isOAuth": {
@@ -77745,7 +78755,8 @@
                               "tailscale",
                               "sazabi",
                               "clerk",
-                              "pylon"
+                              "pylon",
+                              "pagerduty"
                             ]
                           },
                           "triggers": {
@@ -77830,6 +78841,15 @@
                                                 "type": "object",
                                                 "properties": {
                                                   "enum": {
+                                                    "maxItems": 100,
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string",
+                                                      "maxLength": 500
+                                                    }
+                                                  },
+                                                  "examples": {
+                                                    "description": "Sample entries for a field that is typed in rather than picked from options.",
                                                     "maxItems": 100,
                                                     "type": "array",
                                                     "items": {
@@ -78216,6 +79236,15 @@
                                           "maxLength": 500
                                         }
                                       },
+                                      "examples": {
+                                        "description": "Sample entries for a field that is typed in rather than picked from options.",
+                                        "maxItems": 100,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "maxLength": 500
+                                        }
+                                      },
                                       "type": {
                                         "type": "string",
                                         "const": "string"
@@ -78282,7 +79311,8 @@
                         "tailscale",
                         "sazabi",
                         "clerk",
-                        "pylon"
+                        "pylon",
+                        "pagerduty"
                       ]
                     },
                     "defaultFilters": {

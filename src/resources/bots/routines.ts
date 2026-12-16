@@ -148,6 +148,11 @@ export namespace RoutineListResponse {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
     lastRunAt: string | null;
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    lastSkippedAt: string | null;
     paused: boolean;
     createdBy: string | null;
     createdAt: string;
@@ -170,6 +175,7 @@ export namespace RoutineListResponse {
       integrationId: string;
       integrationType: string | null;
       filters: Record<string, unknown> | null;
+      eventFilter: string | null;
     }
   }
 }
@@ -219,21 +225,26 @@ export namespace RoutineCreateParams {
   export interface UnionMember2 {
     type: 'trigger';
     /**
-     * The integration event that runs the routine, from the integration triggers list.
+     * The integration event that runs the routine, from the integration triggers list. For new Gmail mail on a private Bot, "gmail.message.received".
      * @minLength 1
      * @maxLength 500
      */
     triggerName: string;
     /**
-     * The workspace integration the event comes from.
+     * The workspace integration the event comes from; for a Gmail trigger, the owner's Gmail connection from listMcpConnections.
      * @format uuid
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
      */
     integrationId: string;
     /**
-     * Filters the event must match, in the trigger's filter schema.
+     * Filters the event must match, in the trigger's filter schema. For Gmail: from (addresses or domains) and subjectContains. With none it runs on all new mail.
      */
     filters?: Record<string, unknown>;
+    /**
+     * Optional. Which events count, in plain language, such as "only production outages, not staging". Before the Bot wakes, Claude Haiku checks each event the filters let through against it, seeing the event's title and a few of its fields (which can include message text), and skips the ones that don't match; on an error or timeout the Bot wakes anyway. After 60 checks in an hour, further events wake the Bot unchecked until the hour is up. Leave it out to run on every event. Only for slack, sentry, linear, atlassian triggers.
+     * @maxLength 500
+     */
+    eventFilter?: string;
   }
 }
 
@@ -255,6 +266,11 @@ export interface RoutineCreateResponse {
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
    */
   lastRunAt: string | null;
+  /**
+   * @format date-time
+   * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+   */
+  lastSkippedAt: string | null;
   paused: boolean;
   createdBy: string | null;
   createdAt: string;
@@ -277,6 +293,7 @@ export namespace RoutineCreateResponse {
     integrationId: string;
     integrationType: string | null;
     filters: Record<string, unknown> | null;
+    eventFilter: string | null;
   }
 }
 
@@ -311,6 +328,11 @@ export interface RoutineUpdateResponse {
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
    */
   lastRunAt: string | null;
+  /**
+   * @format date-time
+   * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+   */
+  lastSkippedAt: string | null;
   paused: boolean;
   createdBy: string | null;
   createdAt: string;
@@ -333,6 +355,7 @@ export namespace RoutineUpdateResponse {
     integrationId: string;
     integrationType: string | null;
     filters: Record<string, unknown> | null;
+    eventFilter: string | null;
   }
 }
 
