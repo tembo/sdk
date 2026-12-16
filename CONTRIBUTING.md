@@ -57,6 +57,12 @@ Each branch requires a different constant `type`, so these branches are disjoint
 
 This is a documented custom workaround, not a general Scalar requirement. Remove it only after an unnormalized build passes the same regression checks. Generated resource types are not hand-patched.
 
+Preparation also adds a supported `x-scalar-example` annotation to the Bot-create
+request schema. Creation requires a name or a template at runtime; neither field
+is individually required. Scalar's synthesized required-only sample omits both,
+so the annotation supplies a named request without changing accepted API values
+or preventing template-only creation. Keep the captured source snapshot intact.
+
 ## Release safety
 
 Scalar's npm switch is enabled. After a release PR merges, Scalar creates the GitHub release. The generated `release-please.yml` verifies the release tag and publishes that commit to npm. npm trusts owner `tembo`, repository `sdk`, workflow `release-please.yml`, with no environment restriction. Authentication uses OIDC, not an npm token. The previous standalone `Publish NPM` workflow remains disabled. The generated manual `sdk-release.yml` fallback needs its own trusted publisher before use.

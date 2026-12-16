@@ -78,6 +78,13 @@ import {
   type SlackConnectConfigurationParams,
   type SlackCompleteInstallParams,
 } from './slack';
+import * as TemplatesAPI from './templates';
+import {
+  Templates,
+  type TemplateListResponse,
+  type TemplateRetrieveResponse,
+  type TemplateListParams,
+} from './templates';
 
 export class Bots extends APIResource {
   models: ModelsAPI.Models = new ModelsAPI.Models(this._client);
@@ -89,6 +96,7 @@ export class Bots extends APIResource {
   mcpServers: McpServersAPI.McpServers = new McpServersAPI.McpServers(this._client);
   mcpRequests: McpRequestsAPI.McpRequests = new McpRequestsAPI.McpRequests(this._client);
   slack: SlackAPI.Slack = new SlackAPI.Slack(this._client);
+  templates: TemplatesAPI.Templates = new TemplatesAPI.Templates(this._client);
 
   /**
    * List the Bots the caller owns or that are shared with them, newest first.
@@ -109,7 +117,7 @@ export class Bots extends APIResource {
   }
 
   /**
-   * Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.
+   * Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
    *
    * @param {BotCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -117,10 +125,7 @@ export class Bots extends APIResource {
    *
    * @example
    * ```ts
-   * const bot = await client.bots.create({
-   *   name: 'x',
-   *   projectId: 'x',
-   * });
+   * const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
    * ```
    */
   create(body: BotCreateParams, options?: RequestOptions): APIPromise<BotCreateResponse> {
@@ -302,12 +307,6 @@ export namespace BotListResponse {
 
 export interface BotCreateParams {
   /**
-   * The Bot's display name.
-   * @minLength 1
-   * @maxLength 80
-   */
-  name: string;
-  /**
    * ID of an active project in this workspace (see the project list). The Bot works in its environment and repositories.
    * @minLength 1
    */
@@ -324,6 +323,32 @@ export interface BotCreateParams {
    * Run in fast mode, if the model offers it. Defaults to off.
    */
   fastMode?: boolean;
+  /**
+   * Start from a Bot template: the Bot takes its name, instructions, look and model settings unless they're given here.
+   */
+  templateId?:
+    | 'polish-engineer'
+    | 'product-engineer'
+    | 'qa-engineer'
+    | 'anomaly-watcher'
+    | 'code-health-engineer'
+    | 'performance-engineer'
+    | 'migration-engineer'
+    | 'mobile-engineer'
+    | 'internal-tools-engineer'
+    | 'data-analyst'
+    | 'chief-of-staff'
+    | 'agent-coach'
+    | 'technical-writer'
+    | 'build-engineer'
+    | 'on-call-engineer'
+    | 'workflow-importer';
+  /**
+   * The Bot's display name. Required unless `templateId` is given, which defaults it to the template's name.
+   * @minLength 1
+   * @maxLength 80
+   */
+  name?: string;
   /**
    * Who besides you can see and message the Bot. Omit to keep it private.
    * @maxItems 50
@@ -697,6 +722,7 @@ Bots.Shares = Shares;
 Bots.McpServers = McpServers;
 Bots.McpRequests = McpRequests;
 Bots.Slack = Slack;
+Bots.Templates = Templates;
 
 export declare namespace Bots {
   export {
@@ -791,5 +817,12 @@ export declare namespace Bots {
     type SlackCreateParams as SlackCreateParams,
     type SlackConnectConfigurationParams as SlackConnectConfigurationParams,
     type SlackCompleteInstallParams as SlackCompleteInstallParams,
+  };
+
+  export {
+    Templates as Templates,
+    type TemplateListResponse as TemplateListResponse,
+    type TemplateRetrieveResponse as TemplateRetrieveResponse,
+    type TemplateListParams as TemplateListParams,
   };
 }

@@ -334,6 +334,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Delete a Bot's own Slack app](#delete-a-bots-own-slack-app)
     - [Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps](#connect-a-slack-app-configuration-token-so-the-workspaces-bots-can-get-their-own-slack-apps)
     - [Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it](#finish-installing-a-bots-own-slack-app-from-the-page-slack-returns-to-as-the-member-who-started-it)
+  - [`Bots Templates`](#bots-templates)
+    - [List Bot templates](#list-bot-templates)
+    - [Retrieve a Bot template](#retrieve-a-bot-template)
 
 ## Setup
 
@@ -3735,7 +3738,7 @@ const bot = await client.bots.list({
 
 ### Create a Bot
 
-Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.
+Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
 
 | Direction | Type |
 | --- | --- |
@@ -3743,10 +3746,7 @@ Create a Bot: a long-lived agent with a name and standing instructions that work
 | Response | [`BotCreateResponse`](./src/resources/bots/bots.ts) |
 
 ```ts
-const bot = await client.bots.create({
-  name: 'x',
-  projectId: 'x',
-});
+const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
 ```
 
 ### Retrieve a Bot
@@ -4160,4 +4160,33 @@ const slack = await client.bots.slack.completeInstall({
   code: 'x',
   state: 'x',
 });
+```
+
+### `Bots Templates`
+
+#### List Bot templates
+
+List the ready-made Bots a new Bot can start from, in the order they are listed. Pass a template id as `templateId` when creating a Bot.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`TemplateListParams`](./src/resources/bots/templates.ts) |
+| Response | [`TemplateListResponse`](./src/resources/bots/templates.ts) |
+
+```ts
+const template = await client.bots.templates.list({
+  limit: 50,
+});
+```
+
+#### Retrieve a Bot template
+
+Retrieve a Bot template: its instructions, look and what it does.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`TemplateRetrieveResponse`](./src/resources/bots/templates.ts) |
+
+```ts
+const template = await client.bots.templates.retrieve('templateId');
 ```

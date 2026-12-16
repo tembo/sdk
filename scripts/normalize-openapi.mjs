@@ -29,5 +29,14 @@ export function normalizeOpenapiForScalar(source) {
     assert.equal(variant.properties?.type?.const, type, 'Discriminators must remain distinct');
   });
   node.anyOf = [...structured.oneOf, content];
+
+  // Scalar synthesizes required fields only, but Bot creation needs a name OR a
+  // template. Prefer a named request in samples without making name required.
+  const botCreate = schema.paths['/v1/bots'].post.requestBody.content['application/json'].schema;
+  assert.equal(botCreate.properties.name.type, 'string');
+  assert.ok(!botCreate.required.includes('name'));
+  assert.ok(botCreate.required.includes('projectId'));
+  assert.ok(botCreate.properties.templateId.enum.includes('polish-engineer'));
+  botCreate['x-scalar-example'] = { projectId: 'project-id', name: 'My Bot' };
   return schema;
 }

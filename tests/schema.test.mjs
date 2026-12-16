@@ -6,7 +6,7 @@ import { normalizeOpenapiForScalar } from '../scripts/normalize-openapi.mjs';
 const source = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
 const config = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
 
-test('normalization preserves the contract, flattening only the disjoint recursive variant union', () => {
+test('normalization preserves the contract apart from union flattening and a sample annotation', () => {
   const original = structuredClone(source);
   const normalized = normalizeOpenapiForScalar(source);
   assert.deepEqual(source, original);
@@ -17,7 +17,18 @@ test('normalization preserves the contract, flattening only the disjoint recursi
     { oneOf: references },
     normalized.components.schemas.TipTapNode.anyOf.at(-1),
   ];
+  delete restored.paths['/v1/bots'].post.requestBody.content['application/json'].schema['x-scalar-example'];
   assert.deepEqual(restored, source);
+});
+
+test('the preferred Bot create sample satisfies the conditional name or template requirement', () => {
+  const prepared = normalizeOpenapiForScalar(source);
+  const body = prepared.paths['/v1/bots'].post.requestBody.content['application/json'].schema;
+  const example = body['x-scalar-example'];
+  assert.ok(example.projectId);
+  assert.ok(example.name || body.properties.templateId.enum.includes(example.templateId));
+  assert.ok(!body.required.includes('name'));
+  assert.ok(!body.required.includes('templateId'));
 });
 
 test('all configured models resolve against the prepared schema', () => {

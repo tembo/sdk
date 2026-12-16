@@ -1144,6 +1144,12 @@
               "bodyParamName": "body"
             }
           }
+        },
+        "templates": {
+          "methods": {
+            "list": "get /v1/bots/templates",
+            "retrieve": "get /v1/bots/templates/{templateId}"
+          }
         }
       }
     }

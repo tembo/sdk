@@ -27,43 +27,9 @@ describe.concurrent('resource bots', () => {
       });
     },
   );
-  smokeCase(
-    'bots.create:required',
-    { operation: 'create', path: '/v1/bots' },
-    'create: only required params',
-    async () => {
-      const bot = await client.bots.create({
-        name: 'x',
-        projectId: 'x',
-      });
-    },
-  );
-  smokeCase(
-    'bots.create:all',
-    { operation: 'create', path: '/v1/bots' },
-    'create: required and optional params',
-    async () => {
-      const bot = await client.bots.create({
-        model: '',
-        effort: 'low',
-        fastMode: false,
-        name: 'x',
-        projectId: 'x',
-        share: [
-          {
-            type: 'user',
-            id: 'x',
-          },
-        ],
-        instructions: '',
-        look: {
-          kind: 'head',
-          shape: 'orb',
-          color: '#E5484D',
-        },
-      });
-    },
-  );
+  smokeCase('bots.create:single', { operation: 'create', path: '/v1/bots' }, 'create', async () => {
+    const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
+  });
   smokeCase(
     'bots.retrieve:single',
     { operation: 'retrieve', path: '/v1/bots/{botId}' },

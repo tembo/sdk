@@ -74,3 +74,5 @@ export type {
   SlackCompleteInstallParams,
   SlackCompleteInstallResponse,
 } from './slack';
+export { Templates } from './templates';
+export type { TemplateListParams, TemplateListResponse, TemplateRetrieveResponse } from './templates';
