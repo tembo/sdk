@@ -126,7 +126,8 @@ export namespace ProviderListResponse {
       | 'tailscale'
       | 'sazabi'
       | 'clerk'
-      | 'pylon';
+      | 'pylon'
+      | 'pagerduty';
     isOAuth: boolean;
     /**
      * @maxLength 500

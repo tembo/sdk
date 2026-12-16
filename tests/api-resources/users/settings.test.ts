@@ -39,6 +39,7 @@ describe.concurrent('resource settings', () => {
         desktopNotificationPreferences: {},
         phoneNotificationsEnabled: false,
         phoneNotificationPreferences: {},
+        mutedBots: ['x'],
         hasDesktopApp: false,
         openLinksInDesktopApp: false,
         openPullRequestLinksInTembo: false,

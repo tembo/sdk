@@ -132,7 +132,8 @@ export namespace TriggerListResponse {
       | 'tailscale'
       | 'sazabi'
       | 'clerk'
-      | 'pylon';
+      | 'pylon'
+      | 'pagerduty';
     /**
      * @maxItems 100
      */
@@ -201,6 +202,11 @@ export namespace TriggerListResponse {
              * @maxItems 100
              */
             enum?: Array<string>;
+            /**
+             * Sample entries for a field that is typed in rather than picked from options.
+             * @maxItems 100
+             */
+            examples?: Array<string>;
           }
         }
       }
@@ -257,7 +263,8 @@ export interface TriggerRetrieveResponse {
     | 'tailscale'
     | 'sazabi'
     | 'clerk'
-    | 'pylon';
+    | 'pylon'
+    | 'pagerduty';
   defaultFilters: Record<string, boolean | string | Array<string>>;
   filters?: TriggerRetrieveResponse.Filters;
 }
@@ -305,6 +312,11 @@ export namespace TriggerRetrieveResponse {
          * @maxItems 100
          */
         enum?: Array<string>;
+        /**
+         * Sample entries for a field that is typed in rather than picked from options.
+         * @maxItems 100
+         */
+        examples?: Array<string>;
       }
     }
   }

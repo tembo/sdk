@@ -344,7 +344,7 @@ export interface IntegrationListParams {
   /**
    * Filter provider types, supplied as a comma-separated list.
    * @minItems 1
-   * @maxItems 21
+   * @maxItems 22
    */
   type?: Array<string>;
   /**
@@ -438,7 +438,8 @@ export type IntegrationCreateParams =
   | IntegrationCreateParams.Variant6
   | IntegrationCreateParams.Variant7
   | IntegrationCreateParams.Variant8
-  | IntegrationCreateParams.Variant9;
+  | IntegrationCreateParams.Variant9
+  | IntegrationCreateParams.Variant10;
 
 export declare namespace IntegrationCreateParams {
   export interface Variant0 {
@@ -541,6 +542,19 @@ export declare namespace IntegrationCreateParams {
 
   export interface Variant5 {
     /**
+     * Signing secret PagerDuty shows once when you create the webhook subscription.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    signingSecret: string;
+    /**
+     * Create a PagerDuty integration for incident automation triggers.
+     */
+    type: 'pagerduty';
+  }
+
+  export interface Variant6 {
+    /**
      * PostgreSQL connection URI, including credentials. Stored as secret configuration.
      * @minLength 1
      * @maxLength 16384
@@ -563,7 +577,7 @@ export declare namespace IntegrationCreateParams {
     caCertificate?: string;
   }
 
-  export interface Variant6 {
+  export interface Variant7 {
     /**
      * Create a Pylon integration for automation triggers and the Pylon MCP server.
      */
@@ -588,7 +602,7 @@ export declare namespace IntegrationCreateParams {
     signingSecret?: string;
   }
 
-  export interface Variant7 {
+  export interface Variant8 {
     /**
      * Signing secret Sazabi shows when you create the webhook endpoint.
      * @minLength 1
@@ -601,7 +615,7 @@ export declare namespace IntegrationCreateParams {
     type: 'sazabi';
   }
 
-  export interface Variant8 {
+  export interface Variant9 {
     /**
      * Snyk service-account client ID.
      * @minLength 1
@@ -632,7 +646,7 @@ export declare namespace IntegrationCreateParams {
     organizationName?: string;
   }
 
-  export interface Variant9 {
+  export interface Variant10 {
     /**
      * Display name for the Tailscale connection.
      * @minLength 1
