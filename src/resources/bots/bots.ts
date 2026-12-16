@@ -125,9 +125,7 @@ export class Bots extends APIResource {
    *
    * @example
    * ```ts
-   * const bot = await client.bots.create({
-   *   projectId: 'x',
-   * });
+   * const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
    * ```
    */
   create(body: BotCreateParams, options?: RequestOptions): APIPromise<BotCreateResponse> {
