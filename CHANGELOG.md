@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.39.0](https://github.com/tembo/sdk/compare/v0.38.0...v0.39.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** request-shape `BotCreateParams.name` — required in before only (review: direction-dependent; read the hunk)
+
+### Features
+
+* **api:** update SDK surface (31 changes) ([68df302](https://github.com/tembo/sdk/commit/68df3023d6ae5c94d57e6b759308e085ca46698d))
+* **bots:** prepare template discovery for v0.2.926 ([21c7c8a](https://github.com/tembo/sdk/commit/21c7c8a50a32e27310861bac1392b298411804b3))
+
+
+### Bug Fixes
+
+* **examples:** prepare a valid Bot creation sample ([eb1e7aa](https://github.com/tembo/sdk/commit/eb1e7aa0ff732e5c75e15da127bf9010c917116d))
+
+
+### Chores
+
+* **api:** update generated SDK content ([4a472e7](https://github.com/tembo/sdk/commit/4a472e710c1b759ce86c1a871d0367b14e42adb2))
+* **api:** update SDK repository content ([de72ab0](https://github.com/tembo/sdk/commit/de72ab03e1c555962eb9823816ebbdc61384b2c0))
+
 ## [0.38.0](https://github.com/tembo/sdk/compare/v0.37.0...v0.38.0) (2026-12-15)
 
 
