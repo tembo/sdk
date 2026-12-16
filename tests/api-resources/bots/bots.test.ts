@@ -33,7 +33,6 @@ describe.concurrent('resource bots', () => {
     'create: only required params',
     async () => {
       const bot = await client.bots.create({
-        name: 'x',
         projectId: 'x',
       });
     },
@@ -47,6 +46,7 @@ describe.concurrent('resource bots', () => {
         model: '',
         effort: 'low',
         fastMode: false,
+        templateId: 'polish-engineer',
         name: 'x',
         projectId: 'x',
         share: [
