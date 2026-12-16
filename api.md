@@ -3746,9 +3746,7 @@ Create a Bot: a long-lived agent with a name and standing instructions that work
 | Response | [`BotCreateResponse`](./src/resources/bots/bots.ts) |
 
 ```ts
-const bot = await client.bots.create({
-  projectId: 'x',
-});
+const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
 ```
 
 ### Retrieve a Bot
