@@ -1144,6 +1144,12 @@
               "bodyParamName": "body"
             }
           }
+        },
+        "templates": {
+          "methods": {
+            "list": "get /v1/bots/templates",
+            "retrieve": "get /v1/bots/templates/{templateId}"
+          }
         }
       }
     }
@@ -1165,7 +1171,9 @@
   "environments": {
     "production": "https://api.tembo.io"
   },
-  "environmentOrder": ["production"],
+  "environmentOrder": [
+    "production"
+  ],
   "clientSettings": {
     "opts": {
       "apiKey": {

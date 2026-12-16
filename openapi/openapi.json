@@ -66374,11 +66374,669 @@
         ]
       }
     },
+    "/v1/bots/templates": {
+      "get": {
+        "operationId": "listBotTemplates",
+        "summary": "List Bot templates",
+        "description": "List the ready-made Bots a new Bot can start from, in the order they are listed. Pass a template id as `templateId` when creating a Bot.",
+        "tags": [
+          "Bots"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List Bot templates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "enum": [
+                              "polish-engineer",
+                              "product-engineer",
+                              "qa-engineer",
+                              "anomaly-watcher",
+                              "code-health-engineer",
+                              "performance-engineer",
+                              "migration-engineer",
+                              "mobile-engineer",
+                              "internal-tools-engineer",
+                              "data-analyst",
+                              "chief-of-staff",
+                              "agent-coach",
+                              "technical-writer",
+                              "build-engineer",
+                              "on-call-engineer",
+                              "workflow-importer"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "Engineering",
+                              "Quality",
+                              "Monitoring",
+                              "Team",
+                              "Data",
+                              "Knowledge"
+                            ]
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "instructions": {
+                            "type": "string"
+                          },
+                          "look": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "head"
+                              },
+                              "shape": {
+                                "type": "string",
+                                "enum": [
+                                  "orb",
+                                  "tab",
+                                  "slab",
+                                  "hex",
+                                  "diamond",
+                                  "prism",
+                                  "visor",
+                                  "gem",
+                                  "shard",
+                                  "lock",
+                                  "vault",
+                                  "cloud",
+                                  "flower",
+                                  "clover",
+                                  "badge",
+                                  "burst",
+                                  "gear",
+                                  "spark"
+                                ],
+                                "description": "The head's shape."
+                              },
+                              "color": {
+                                "type": "string",
+                                "enum": [
+                                  "#E5484D",
+                                  "#F76B15",
+                                  "#FFC53D",
+                                  "#8DB600",
+                                  "#2FA84F",
+                                  "#0FB5AE",
+                                  "#38BDF8",
+                                  "#3E63DD",
+                                  "#8E4EC6",
+                                  "#E93D82",
+                                  "#A0663A",
+                                  "#2B2D31"
+                                ],
+                                "description": "The head's color: Red #E5484D, Orange #F76B15, Yellow #FFC53D, Lime #8DB600, Green #2FA84F, Teal #0FB5AE, Sky #38BDF8, Blue #3E63DD, Violet #8E4EC6, Pink #E93D82, Brown #A0663A, Graphite #2B2D31."
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "shape",
+                              "color"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "featured": {
+                            "type": "boolean"
+                          },
+                          "worksWith": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "github",
+                                "gitlab",
+                                "bitbucket",
+                                "atlassian",
+                                "linear",
+                                "slack",
+                                "sentry",
+                                "aws",
+                                "agent",
+                                "notion",
+                                "postgres",
+                                "bigquery",
+                                "azure",
+                                "ms-teams",
+                                "snyk",
+                                "hubspot",
+                                "openconnect",
+                                "tailscale",
+                                "sazabi",
+                                "clerk",
+                                "pylon"
+                              ]
+                            }
+                          },
+                          "steps": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "model": {
+                            "description": "The model a Bot made from it runs on; null for the default. A workspace without it uses the default model.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "effort": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "low",
+                                  "medium",
+                                  "high",
+                                  "xhigh",
+                                  "max"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "fastMode": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "category",
+                          "description",
+                          "instructions",
+                          "look",
+                          "featured",
+                          "worksWith",
+                          "steps",
+                          "model",
+                          "effort",
+                          "fastMode"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "polish-engineer",
+                            "product-engineer",
+                            "qa-engineer",
+                            "anomaly-watcher",
+                            "code-health-engineer",
+                            "performance-engineer",
+                            "migration-engineer",
+                            "mobile-engineer",
+                            "internal-tools-engineer",
+                            "data-analyst",
+                            "chief-of-staff",
+                            "agent-coach",
+                            "technical-writer",
+                            "build-engineer",
+                            "on-call-engineer",
+                            "workflow-importer"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bot not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "polish-engineer",
+                "product-engineer",
+                "qa-engineer",
+                "anomaly-watcher",
+                "code-health-engineer",
+                "performance-engineer",
+                "migration-engineer",
+                "mobile-engineer",
+                "internal-tools-engineer",
+                "data-analyst",
+                "chief-of-staff",
+                "agent-coach",
+                "technical-writer",
+                "build-engineer",
+                "on-call-engineer",
+                "workflow-importer"
+              ]
+            },
+            "description": "Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Maximum number of items to return in one page. Use nextCursor from the response to fetch more items."
+          }
+        ]
+      }
+    },
+    "/v1/bots/templates/{templateId}": {
+      "get": {
+        "operationId": "retrieveBotTemplate",
+        "summary": "Retrieve a Bot template",
+        "description": "Retrieve a Bot template: its instructions, look and what it does.",
+        "tags": [
+          "Bots"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieve a Bot template",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "enum": [
+                        "polish-engineer",
+                        "product-engineer",
+                        "qa-engineer",
+                        "anomaly-watcher",
+                        "code-health-engineer",
+                        "performance-engineer",
+                        "migration-engineer",
+                        "mobile-engineer",
+                        "internal-tools-engineer",
+                        "data-analyst",
+                        "chief-of-staff",
+                        "agent-coach",
+                        "technical-writer",
+                        "build-engineer",
+                        "on-call-engineer",
+                        "workflow-importer"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "Engineering",
+                        "Quality",
+                        "Monitoring",
+                        "Team",
+                        "Data",
+                        "Knowledge"
+                      ]
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "instructions": {
+                      "type": "string"
+                    },
+                    "look": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "head"
+                        },
+                        "shape": {
+                          "type": "string",
+                          "enum": [
+                            "orb",
+                            "tab",
+                            "slab",
+                            "hex",
+                            "diamond",
+                            "prism",
+                            "visor",
+                            "gem",
+                            "shard",
+                            "lock",
+                            "vault",
+                            "cloud",
+                            "flower",
+                            "clover",
+                            "badge",
+                            "burst",
+                            "gear",
+                            "spark"
+                          ],
+                          "description": "The head's shape."
+                        },
+                        "color": {
+                          "type": "string",
+                          "enum": [
+                            "#E5484D",
+                            "#F76B15",
+                            "#FFC53D",
+                            "#8DB600",
+                            "#2FA84F",
+                            "#0FB5AE",
+                            "#38BDF8",
+                            "#3E63DD",
+                            "#8E4EC6",
+                            "#E93D82",
+                            "#A0663A",
+                            "#2B2D31"
+                          ],
+                          "description": "The head's color: Red #E5484D, Orange #F76B15, Yellow #FFC53D, Lime #8DB600, Green #2FA84F, Teal #0FB5AE, Sky #38BDF8, Blue #3E63DD, Violet #8E4EC6, Pink #E93D82, Brown #A0663A, Graphite #2B2D31."
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "shape",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "featured": {
+                      "type": "boolean"
+                    },
+                    "worksWith": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "github",
+                          "gitlab",
+                          "bitbucket",
+                          "atlassian",
+                          "linear",
+                          "slack",
+                          "sentry",
+                          "aws",
+                          "agent",
+                          "notion",
+                          "postgres",
+                          "bigquery",
+                          "azure",
+                          "ms-teams",
+                          "snyk",
+                          "hubspot",
+                          "openconnect",
+                          "tailscale",
+                          "sazabi",
+                          "clerk",
+                          "pylon"
+                        ]
+                      }
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "model": {
+                      "description": "The model a Bot made from it runs on; null for the default. A workspace without it uses the default model.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "effort": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "low",
+                            "medium",
+                            "high",
+                            "xhigh",
+                            "max"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fastMode": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category",
+                    "description",
+                    "instructions",
+                    "look",
+                    "featured",
+                    "worksWith",
+                    "steps",
+                    "model",
+                    "effort",
+                    "fastMode"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bot template not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "templateId",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "required": true
+          }
+        ]
+      }
+    },
     "/v1/bots": {
       "post": {
         "operationId": "createBot",
         "summary": "Create a Bot",
-        "description": "Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.",
+        "description": "Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.",
         "tags": [
           "Bots"
         ],
@@ -66544,7 +67202,7 @@
             }
           },
           "400": {
-            "description": "Invalid request or project",
+            "description": "Invalid request, project or template",
             "content": {
               "application/json": {
                 "schema": {
@@ -66653,11 +67311,33 @@
                     "description": "Run in fast mode, if the model offers it. Defaults to off.",
                     "type": "boolean"
                   },
+                  "templateId": {
+                    "description": "Start from a Bot template: the Bot takes its name, instructions, look and model settings unless they're given here.",
+                    "type": "string",
+                    "enum": [
+                      "polish-engineer",
+                      "product-engineer",
+                      "qa-engineer",
+                      "anomaly-watcher",
+                      "code-health-engineer",
+                      "performance-engineer",
+                      "migration-engineer",
+                      "mobile-engineer",
+                      "internal-tools-engineer",
+                      "data-analyst",
+                      "chief-of-staff",
+                      "agent-coach",
+                      "technical-writer",
+                      "build-engineer",
+                      "on-call-engineer",
+                      "workflow-importer"
+                    ]
+                  },
                   "name": {
+                    "description": "The Bot's display name. Required unless `templateId` is given, which defaults it to the template's name.",
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 80,
-                    "description": "The Bot's display name."
+                    "maxLength": 80
                   },
                   "projectId": {
                     "type": "string",
@@ -66793,7 +67473,6 @@
                   }
                 },
                 "required": [
-                  "name",
                   "projectId"
                 ],
                 "additionalProperties": false
