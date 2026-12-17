@@ -11,6 +11,8 @@ export type {
   BotUpdateResponse,
   BotDeleteResponse,
   BotStopResponse,
+  BotDraftFromSessionParams,
+  BotDraftFromSessionResponse,
 } from './bots';
 export { Models } from './models';
 export type { ModelListParams, ModelListResponse } from './models';

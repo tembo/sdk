@@ -93,29 +93,29 @@ export namespace FolderListResponse {
     id: string;
     name: string;
     /**
-     * Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
+     * Folder icon color, from the same palette as Bots. Legacy names remain valid.
      */
     color:
       | 'red'
       | 'orange'
-      | 'amber'
+      | 'yellow'
       | 'lime'
       | 'green'
-      | 'emerald'
       | 'teal'
       | 'sky'
       | 'blue'
-      | 'indigo'
       | 'violet'
-      | 'purple'
-      | 'magenta'
       | 'pink'
       | 'brown'
+      | 'graphite'
+      | 'amber'
+      | 'emerald'
+      | 'indigo'
+      | 'purple'
+      | 'magenta'
       | 'olive'
       | 'slate'
-      | 'graphite'
-      | 'neutral'
-      | 'yellow';
+      | 'neutral';
     /**
      * @format date-time
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -137,29 +137,29 @@ export interface FolderCreateParams {
    */
   name: string;
   /**
-   * Folder icon color. Defaults to slate.
+   * Folder icon color. Defaults to graphite.
    */
   color?:
     | 'red'
     | 'orange'
-    | 'amber'
+    | 'yellow'
     | 'lime'
     | 'green'
-    | 'emerald'
     | 'teal'
     | 'sky'
     | 'blue'
-    | 'indigo'
     | 'violet'
-    | 'purple'
-    | 'magenta'
     | 'pink'
     | 'brown'
+    | 'graphite'
+    | 'amber'
+    | 'emerald'
+    | 'indigo'
+    | 'purple'
+    | 'magenta'
     | 'olive'
     | 'slate'
-    | 'graphite'
-    | 'neutral'
-    | 'yellow';
+    | 'neutral';
 }
 
 export interface FolderCreateResponse {
@@ -170,29 +170,29 @@ export interface FolderCreateResponse {
   id: string;
   name: string;
   /**
-   * Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
+   * Folder icon color, from the same palette as Bots. Legacy names remain valid.
    */
   color:
     | 'red'
     | 'orange'
-    | 'amber'
+    | 'yellow'
     | 'lime'
     | 'green'
-    | 'emerald'
     | 'teal'
     | 'sky'
     | 'blue'
-    | 'indigo'
     | 'violet'
-    | 'purple'
-    | 'magenta'
     | 'pink'
     | 'brown'
+    | 'graphite'
+    | 'amber'
+    | 'emerald'
+    | 'indigo'
+    | 'purple'
+    | 'magenta'
     | 'olive'
     | 'slate'
-    | 'graphite'
-    | 'neutral'
-    | 'yellow';
+    | 'neutral';
   /**
    * @format date-time
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -213,29 +213,29 @@ export interface FolderUpdateParams {
    */
   name?: string;
   /**
-   * Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
+   * Folder icon color, from the same palette as Bots. Legacy names remain valid.
    */
   color?:
     | 'red'
     | 'orange'
-    | 'amber'
+    | 'yellow'
     | 'lime'
     | 'green'
-    | 'emerald'
     | 'teal'
     | 'sky'
     | 'blue'
-    | 'indigo'
     | 'violet'
-    | 'purple'
-    | 'magenta'
     | 'pink'
     | 'brown'
+    | 'graphite'
+    | 'amber'
+    | 'emerald'
+    | 'indigo'
+    | 'purple'
+    | 'magenta'
     | 'olive'
     | 'slate'
-    | 'graphite'
-    | 'neutral'
-    | 'yellow';
+    | 'neutral';
   /**
    * Where to put this folder in your sidebar folder list. Pinned folders are ordered with updatePin instead.
    */
@@ -308,29 +308,29 @@ export interface FolderUpdateResponse {
   id: string;
   name: string;
   /**
-   * Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
+   * Folder icon color, from the same palette as Bots. Legacy names remain valid.
    */
   color:
     | 'red'
     | 'orange'
-    | 'amber'
+    | 'yellow'
     | 'lime'
     | 'green'
-    | 'emerald'
     | 'teal'
     | 'sky'
     | 'blue'
-    | 'indigo'
     | 'violet'
-    | 'purple'
-    | 'magenta'
     | 'pink'
     | 'brown'
+    | 'graphite'
+    | 'amber'
+    | 'emerald'
+    | 'indigo'
+    | 'purple'
+    | 'magenta'
     | 'olive'
     | 'slate'
-    | 'graphite'
-    | 'neutral'
-    | 'yellow';
+    | 'neutral';
   /**
    * @format date-time
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$

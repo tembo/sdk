@@ -341,24 +341,24 @@ export namespace PinListResponse {
       color:
         | 'red'
         | 'orange'
-        | 'amber'
+        | 'yellow'
         | 'lime'
         | 'green'
-        | 'emerald'
         | 'teal'
         | 'sky'
         | 'blue'
-        | 'indigo'
         | 'violet'
-        | 'purple'
-        | 'magenta'
         | 'pink'
         | 'brown'
+        | 'graphite'
+        | 'amber'
+        | 'emerald'
+        | 'indigo'
+        | 'purple'
+        | 'magenta'
         | 'olive'
         | 'slate'
-        | 'graphite'
-        | 'neutral'
-        | 'yellow';
+        | 'neutral';
     }
   }
 }
@@ -624,24 +624,24 @@ export namespace PinCreateResponse {
       color:
         | 'red'
         | 'orange'
-        | 'amber'
+        | 'yellow'
         | 'lime'
         | 'green'
-        | 'emerald'
         | 'teal'
         | 'sky'
         | 'blue'
-        | 'indigo'
         | 'violet'
-        | 'purple'
-        | 'magenta'
         | 'pink'
         | 'brown'
+        | 'graphite'
+        | 'amber'
+        | 'emerald'
+        | 'indigo'
+        | 'purple'
+        | 'magenta'
         | 'olive'
         | 'slate'
-        | 'graphite'
-        | 'neutral'
-        | 'yellow';
+        | 'neutral';
     }
   }
 }
