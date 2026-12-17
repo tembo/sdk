@@ -104,7 +104,7 @@ test('Bot MCP server operations preserve the Bot and server path scopes', async 
 });
 
 test('drafting a Bot sends the source session and preserves the returned draft', async () => {
-  const draft = { name: 'Release maintainer', projectId: null, instructions: document };
+  const draft = { name: 'Release maintainer', projectId: null, instructions: 'Verify each release.' };
   const { client, requests } = mockClient(draft);
   assert.deepEqual(await client.bots.draftFromSession({ sessionId: 'source-session' }), draft);
   assert.equal(requests.length, 1);
