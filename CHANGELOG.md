@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.41.0](https://github.com/tembo/sdk/compare/v0.40.0...v0.41.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 7 breaking changes to the SDK surface.
+    - response-shape `DELETE /v1/bots/{p}/icon→.inferenceFallback` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+    - response-shape `GET /v1/bots→.items[].inferenceFallback` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+    - response-shape `GET /v1/bots/{p}→.inferenceFallback` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+    - …and 4 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (72 changes) ([36354cc](https://github.com/tembo/sdk/commit/36354cce0f6f7bb55048b9202fdecd5bae3c905a))
+* **bots:** prepare v929 session draft SDK mapping ([7f5015f](https://github.com/tembo/sdk/commit/7f5015f00ae2bcf6c63ab832090ba7065aac3ad1))
+
+
+### Bug Fixes
+
+* format release config and use a valid Bot draft fixture ([690f4c6](https://github.com/tembo/sdk/commit/690f4c6dc451e01f8a76e22d51935d70261ee308))
+
 ## [0.40.0](https://github.com/tembo/sdk/compare/v0.39.0...v0.40.0) (2026-12-16)
 
 
