@@ -103,6 +103,16 @@ test('Bot MCP server operations preserve the Bot and server path scopes', async 
   assert.ok(requests.every(({ body }) => body === ''));
 });
 
+test('drafting a Bot sends the source session and preserves the returned draft', async () => {
+  const draft = { name: 'Release maintainer', projectId: null, instructions: 'Verify each release.' };
+  const { client, requests } = mockClient(draft);
+  assert.deepEqual(await client.bots.draftFromSession({ sessionId: 'source-session' }), draft);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].method, 'POST');
+  assert.equal(new URL(requests[0].url).pathname, '/v1/bots/draft-from-session');
+  assert.deepEqual(JSON.parse(requests[0].body), { sessionId: 'source-session' });
+});
+
 test('automation instructions and message richContent remain objects on the wire', async () => {
   const { client, requests } = mockClient();
   await client.automations.create({ instructions: document });

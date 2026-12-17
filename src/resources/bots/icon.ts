@@ -96,6 +96,10 @@ export interface IconUpdateResponse {
   projectId: string | null;
   effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | null;
   fastMode: boolean;
+  /**
+   * The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+   */
+  inferenceFallback: IconUpdateResponse.InferenceFallback | null;
   createdBy: string;
   /**
    * @format date-time
@@ -137,6 +141,15 @@ export namespace IconUpdateResponse {
      */
     color: string;
   }
+
+  export interface InferenceFallback {
+    provider: 'Claude' | 'Codex' | 'SuperGrok';
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    resetAt: string;
+  }
 }
 
 export interface IconDeleteResponse {
@@ -155,6 +168,10 @@ export interface IconDeleteResponse {
   projectId: string | null;
   effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | null;
   fastMode: boolean;
+  /**
+   * The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+   */
+  inferenceFallback: IconDeleteResponse.InferenceFallback | null;
   createdBy: string;
   /**
    * @format date-time
@@ -195,6 +212,15 @@ export namespace IconDeleteResponse {
      * @pattern ^#[0-9a-fA-F]{6}$
      */
     color: string;
+  }
+
+  export interface InferenceFallback {
+    provider: 'Claude' | 'Codex' | 'SuperGrok';
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    resetAt: string;
   }
 }
 export declare namespace Icon {

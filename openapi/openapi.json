@@ -31998,24 +31998,24 @@
                                   "enum": [
                                     "red",
                                     "orange",
-                                    "amber",
+                                    "yellow",
                                     "lime",
                                     "green",
-                                    "emerald",
                                     "teal",
                                     "sky",
                                     "blue",
-                                    "indigo",
                                     "violet",
-                                    "purple",
-                                    "magenta",
                                     "pink",
                                     "brown",
+                                    "graphite",
+                                    "amber",
+                                    "emerald",
+                                    "indigo",
+                                    "purple",
+                                    "magenta",
                                     "olive",
                                     "slate",
-                                    "graphite",
-                                    "neutral",
-                                    "yellow"
+                                    "neutral"
                                   ]
                                 },
                                 "botIds": {
@@ -32716,24 +32716,24 @@
                                   "enum": [
                                     "red",
                                     "orange",
-                                    "amber",
+                                    "yellow",
                                     "lime",
                                     "green",
-                                    "emerald",
                                     "teal",
                                     "sky",
                                     "blue",
-                                    "indigo",
                                     "violet",
-                                    "purple",
-                                    "magenta",
                                     "pink",
                                     "brown",
+                                    "graphite",
+                                    "amber",
+                                    "emerald",
+                                    "indigo",
+                                    "purple",
+                                    "magenta",
                                     "olive",
                                     "slate",
-                                    "graphite",
-                                    "neutral",
-                                    "yellow"
+                                    "neutral"
                                   ]
                                 },
                                 "botIds": {
@@ -33486,24 +33486,24 @@
                                 "enum": [
                                   "red",
                                   "orange",
-                                  "amber",
+                                  "yellow",
                                   "lime",
                                   "green",
-                                  "emerald",
                                   "teal",
                                   "sky",
                                   "blue",
-                                  "indigo",
                                   "violet",
-                                  "purple",
-                                  "magenta",
                                   "pink",
                                   "brown",
+                                  "graphite",
+                                  "amber",
+                                  "emerald",
+                                  "indigo",
+                                  "purple",
+                                  "magenta",
                                   "olive",
                                   "slate",
-                                  "graphite",
-                                  "neutral",
-                                  "yellow"
+                                  "neutral"
                                 ]
                               },
                               "botIds": {
@@ -47491,24 +47491,24 @@
                                     "enum": [
                                       "red",
                                       "orange",
-                                      "amber",
+                                      "yellow",
                                       "lime",
                                       "green",
-                                      "emerald",
                                       "teal",
                                       "sky",
                                       "blue",
-                                      "indigo",
                                       "violet",
-                                      "purple",
-                                      "magenta",
                                       "pink",
                                       "brown",
+                                      "graphite",
+                                      "amber",
+                                      "emerald",
+                                      "indigo",
+                                      "purple",
+                                      "magenta",
                                       "olive",
                                       "slate",
-                                      "graphite",
-                                      "neutral",
-                                      "yellow"
+                                      "neutral"
                                     ]
                                   }
                                 },
@@ -48210,24 +48210,24 @@
                               "enum": [
                                 "red",
                                 "orange",
-                                "amber",
+                                "yellow",
                                 "lime",
                                 "green",
-                                "emerald",
                                 "teal",
                                 "sky",
                                 "blue",
-                                "indigo",
                                 "violet",
-                                "purple",
-                                "magenta",
                                 "pink",
                                 "brown",
+                                "graphite",
+                                "amber",
+                                "emerald",
+                                "indigo",
+                                "purple",
+                                "magenta",
                                 "olive",
                                 "slate",
-                                "graphite",
-                                "neutral",
-                                "yellow"
+                                "neutral"
                               ]
                             }
                           },
@@ -48749,26 +48749,26 @@
                             "enum": [
                               "red",
                               "orange",
-                              "amber",
+                              "yellow",
                               "lime",
                               "green",
-                              "emerald",
                               "teal",
                               "sky",
                               "blue",
-                              "indigo",
                               "violet",
-                              "purple",
-                              "magenta",
                               "pink",
                               "brown",
+                              "graphite",
+                              "amber",
+                              "emerald",
+                              "indigo",
+                              "purple",
+                              "magenta",
                               "olive",
                               "slate",
-                              "graphite",
-                              "neutral",
-                              "yellow"
+                              "neutral"
                             ],
-                            "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
+                            "description": "Folder icon color, from the same palette as Bots. Legacy names remain valid."
                           },
                           "createdAt": {
                             "type": "string",
@@ -48893,26 +48893,26 @@
                       "enum": [
                         "red",
                         "orange",
-                        "amber",
+                        "yellow",
                         "lime",
                         "green",
-                        "emerald",
                         "teal",
                         "sky",
                         "blue",
-                        "indigo",
                         "violet",
-                        "purple",
-                        "magenta",
                         "pink",
                         "brown",
+                        "graphite",
+                        "amber",
+                        "emerald",
+                        "indigo",
+                        "purple",
+                        "magenta",
                         "olive",
                         "slate",
-                        "graphite",
-                        "neutral",
-                        "yellow"
+                        "neutral"
                       ],
-                      "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
+                      "description": "Folder icon color, from the same palette as Bots. Legacy names remain valid."
                     },
                     "createdAt": {
                       "type": "string",
@@ -49009,29 +49009,29 @@
                     "description": "Folder name shown in the sidebar."
                   },
                   "color": {
-                    "description": "Folder icon color. Defaults to slate.",
+                    "description": "Folder icon color. Defaults to graphite.",
                     "type": "string",
                     "enum": [
                       "red",
                       "orange",
-                      "amber",
+                      "yellow",
                       "lime",
                       "green",
-                      "emerald",
                       "teal",
                       "sky",
                       "blue",
-                      "indigo",
                       "violet",
-                      "purple",
-                      "magenta",
                       "pink",
                       "brown",
+                      "graphite",
+                      "amber",
+                      "emerald",
+                      "indigo",
+                      "purple",
+                      "magenta",
                       "olive",
                       "slate",
-                      "graphite",
-                      "neutral",
-                      "yellow"
+                      "neutral"
                     ]
                   }
                 },
@@ -49079,26 +49079,26 @@
                       "enum": [
                         "red",
                         "orange",
-                        "amber",
+                        "yellow",
                         "lime",
                         "green",
-                        "emerald",
                         "teal",
                         "sky",
                         "blue",
-                        "indigo",
                         "violet",
-                        "purple",
-                        "magenta",
                         "pink",
                         "brown",
+                        "graphite",
+                        "amber",
+                        "emerald",
+                        "indigo",
+                        "purple",
+                        "magenta",
                         "olive",
                         "slate",
-                        "graphite",
-                        "neutral",
-                        "yellow"
+                        "neutral"
                       ],
-                      "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
+                      "description": "Folder icon color, from the same palette as Bots. Legacy names remain valid."
                     },
                     "createdAt": {
                       "type": "string",
@@ -49211,26 +49211,26 @@
                     "enum": [
                       "red",
                       "orange",
-                      "amber",
+                      "yellow",
                       "lime",
                       "green",
-                      "emerald",
                       "teal",
                       "sky",
                       "blue",
-                      "indigo",
                       "violet",
-                      "purple",
-                      "magenta",
                       "pink",
                       "brown",
+                      "graphite",
+                      "amber",
+                      "emerald",
+                      "indigo",
+                      "purple",
+                      "magenta",
                       "olive",
                       "slate",
-                      "graphite",
-                      "neutral",
-                      "yellow"
+                      "neutral"
                     ],
-                    "description": "Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber."
+                    "description": "Folder icon color, from the same palette as Bots. Legacy names remain valid."
                   },
                   "placement": {
                     "description": "Where to put this folder in your sidebar folder list. Pinned folders are ordered with updatePin instead.",
@@ -68088,6 +68088,37 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "inferenceFallback": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "provider": {
+                              "type": "string",
+                              "enum": [
+                                "Claude",
+                                "Codex",
+                                "SuperGrok"
+                              ]
+                            },
+                            "resetAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "resetAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                    },
                     "createdBy": {
                       "type": "string"
                     },
@@ -68114,6 +68145,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "inferenceFallback",
                     "createdBy",
                     "createdAt",
                     "updatedAt"
@@ -68541,6 +68573,37 @@
                           "fastMode": {
                             "type": "boolean"
                           },
+                          "inferenceFallback": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "provider": {
+                                    "type": "string",
+                                    "enum": [
+                                      "Claude",
+                                      "Codex",
+                                      "SuperGrok"
+                                    ]
+                                  },
+                                  "resetAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                  }
+                                },
+                                "required": [
+                                  "provider",
+                                  "resetAt"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                          },
                           "createdBy": {
                             "type": "string"
                           },
@@ -68620,6 +68683,7 @@
                           "projectId",
                           "effort",
                           "fastMode",
+                          "inferenceFallback",
                           "createdBy",
                           "createdAt",
                           "updatedAt",
@@ -68751,6 +68815,154 @@
             "description": "Maximum number of items to return in one page. Use nextCursor from the response to fetch more items."
           }
         ]
+      }
+    },
+    "/v1/bots/draft-from-session": {
+      "post": {
+        "operationId": "draftBotFromSession",
+        "summary": "Draft a Bot from a session",
+        "description": "Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` (when not null) and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.",
+        "tags": [
+          "Bots"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Draft a Bot from a session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "A short role name drafted from the session, or its title when that fails."
+                    },
+                    "projectId": {
+                      "description": "The session's project, when it has an active one the caller can use.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "description": "A job description drafted from the session's task and conversation, or its task when drafting fails. Empty when the caller can't read the session's messages."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "projectId",
+                    "instructions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "ID of a session the caller can read."
+                  }
+                },
+                "required": [
+                  "sessionId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/v1/bots/{botId}": {
@@ -68887,6 +69099,37 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "inferenceFallback": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "provider": {
+                              "type": "string",
+                              "enum": [
+                                "Claude",
+                                "Codex",
+                                "SuperGrok"
+                              ]
+                            },
+                            "resetAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "resetAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                    },
                     "createdBy": {
                       "type": "string"
                     },
@@ -68913,6 +69156,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "inferenceFallback",
                     "createdBy",
                     "createdAt",
                     "updatedAt"
@@ -69284,6 +69528,37 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "inferenceFallback": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "provider": {
+                              "type": "string",
+                              "enum": [
+                                "Claude",
+                                "Codex",
+                                "SuperGrok"
+                              ]
+                            },
+                            "resetAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "resetAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                    },
                     "createdBy": {
                       "type": "string"
                     },
@@ -69310,6 +69585,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "inferenceFallback",
                     "createdBy",
                     "createdAt",
                     "updatedAt"
@@ -70367,6 +70643,37 @@
                         "fastMode": {
                           "type": "boolean"
                         },
+                        "inferenceFallback": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Claude",
+                                    "Codex",
+                                    "SuperGrok"
+                                  ]
+                                },
+                                "resetAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "resetAt"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                        },
                         "createdBy": {
                           "type": "string"
                         },
@@ -70393,6 +70700,7 @@
                         "projectId",
                         "effort",
                         "fastMode",
+                        "inferenceFallback",
                         "createdBy",
                         "createdAt",
                         "updatedAt"
@@ -72073,6 +72381,37 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "inferenceFallback": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "provider": {
+                              "type": "string",
+                              "enum": [
+                                "Claude",
+                                "Codex",
+                                "SuperGrok"
+                              ]
+                            },
+                            "resetAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "resetAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                    },
                     "createdBy": {
                       "type": "string"
                     },
@@ -72099,6 +72438,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "inferenceFallback",
                     "createdBy",
                     "createdAt",
                     "updatedAt"
@@ -72332,6 +72672,37 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "inferenceFallback": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "provider": {
+                              "type": "string",
+                              "enum": [
+                                "Claude",
+                                "Codex",
+                                "SuperGrok"
+                              ]
+                            },
+                            "resetAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            }
+                          },
+                          "required": [
+                            "provider",
+                            "resetAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets."
+                    },
                     "createdBy": {
                       "type": "string"
                     },
@@ -72358,6 +72729,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "inferenceFallback",
                     "createdBy",
                     "createdAt",
                     "updatedAt"

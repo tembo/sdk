@@ -255,4 +255,6 @@ export type {
   BotUpdateResponse,
   BotDeleteResponse,
   BotStopResponse,
+  BotDraftFromSessionParams,
+  BotDraftFromSessionResponse,
 } from './bots/bots';

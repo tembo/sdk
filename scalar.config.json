@@ -1019,7 +1019,14 @@
           "bodyParamName": "body"
         },
         "delete": "delete /v1/bots/{botId}",
-        "stop": "post /v1/bots/{botId}/stop"
+        "stop": "post /v1/bots/{botId}/stop",
+        "draft_from_session": {
+          "kind": "http",
+          "endpoint": "post /v1/bots/draft-from-session",
+          "verb": "post",
+          "path": "/v1/bots/draft-from-session",
+          "bodyParamName": "body"
+        }
       },
       "subresources": {
         "models": {

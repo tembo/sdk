@@ -287,9 +287,11 @@ import {
   type BotUpdateResponse,
   type BotDeleteResponse,
   type BotStopResponse,
+  type BotDraftFromSessionResponse,
   type BotListParams,
   type BotCreateParams,
   type BotUpdateParams,
+  type BotDraftFromSessionParams,
 } from './resources/bots/bots';
 
 export type AuthTokenProvider = () => string | Promise<string>;
@@ -1683,9 +1685,11 @@ export declare namespace Tembo {
     type BotUpdateResponse as BotUpdateResponse,
     type BotDeleteResponse as BotDeleteResponse,
     type BotStopResponse as BotStopResponse,
+    type BotDraftFromSessionResponse as BotDraftFromSessionResponse,
     type BotListParams as BotListParams,
     type BotCreateParams as BotCreateParams,
     type BotUpdateParams as BotUpdateParams,
+    type BotDraftFromSessionParams as BotDraftFromSessionParams,
   };
 }
 

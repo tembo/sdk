@@ -72,4 +72,14 @@ describe.concurrent('resource bots', () => {
   smokeCase('bots.stop:single', { operation: 'stop', path: '/v1/bots/{botId}/stop' }, 'stop', async () => {
     const bot = await client.bots.stop('7c9e6679-7425-40de-944b-e07fc1f90ae7');
   });
+  smokeCase(
+    'bots.draftFromSession:single',
+    { operation: 'draftFromSession', path: '/v1/bots/draft-from-session' },
+    'draftFromSession',
+    async () => {
+      const bot = await client.bots.draftFromSession({
+        sessionId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+      });
+    },
+  );
 });
