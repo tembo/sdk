@@ -1,7 +1,11 @@
 name: TypeScript SDK CI
 
 on:
+  # Every branch push but release-please's: its release PR's `pull_request` run covers that branch.
+  # Naming only branches also leaves tag pushes out, since a tag lands on a commit its branch push
+  # already tested.
   push:
+    branches-ignore: ['release-please--**']
   pull_request:
 
 # Least privilege for a verification-only workflow: every job below only reads the checked-out

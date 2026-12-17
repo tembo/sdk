@@ -200,6 +200,27 @@ export class Bots extends APIResource {
   stop(botID: string, options?: RequestOptions): APIPromise<BotStopResponse> {
     return this._client.post(__scalarPath`/v1/bots/${botID}/stop`, options);
   }
+
+  /**
+   * Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` (when not null) and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.
+   *
+   * @param {BotDraftFromSessionParams} body - The request body to send.
+   * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
+   * @returns {APIPromise<BotDraftFromSessionResponse>} Draft a Bot from a session
+   *
+   * @example
+   * ```ts
+   * const bot = await client.bots.draftFromSession({
+   *   sessionId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+   * });
+   * ```
+   */
+  draftFromSession(
+    body: BotDraftFromSessionParams,
+    options?: RequestOptions,
+  ): APIPromise<BotDraftFromSessionResponse> {
+    return this._client.post('/v1/bots/draft-from-session', { body, ...options });
+  }
 }
 
 export interface BotListParams {
@@ -244,6 +265,10 @@ export namespace BotListResponse {
     projectId: string | null;
     effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | null;
     fastMode: boolean;
+    /**
+     * The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+     */
+    inferenceFallback: Item.InferenceFallback | null;
     createdBy: string;
     /**
      * @format date-time
@@ -286,6 +311,15 @@ export namespace BotListResponse {
        * @pattern ^#[0-9a-fA-F]{6}$
        */
       color: string;
+    }
+
+    export interface InferenceFallback {
+      provider: 'Claude' | 'Codex' | 'SuperGrok';
+      /**
+       * @format date-time
+       * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+       */
+      resetAt: string;
     }
 
     export interface LastTurn {
@@ -456,6 +490,10 @@ export interface BotCreateResponse {
   projectId: string | null;
   effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | null;
   fastMode: boolean;
+  /**
+   * The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+   */
+  inferenceFallback: BotCreateResponse.InferenceFallback | null;
   createdBy: string;
   /**
    * @format date-time
@@ -497,6 +535,15 @@ export namespace BotCreateResponse {
      */
     color: string;
   }
+
+  export interface InferenceFallback {
+    provider: 'Claude' | 'Codex' | 'SuperGrok';
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    resetAt: string;
+  }
 }
 
 export interface BotRetrieveResponse {
@@ -515,6 +562,10 @@ export interface BotRetrieveResponse {
   projectId: string | null;
   effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | null;
   fastMode: boolean;
+  /**
+   * The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+   */
+  inferenceFallback: BotRetrieveResponse.InferenceFallback | null;
   createdBy: string;
   /**
    * @format date-time
@@ -555,6 +606,15 @@ export namespace BotRetrieveResponse {
      * @pattern ^#[0-9a-fA-F]{6}$
      */
     color: string;
+  }
+
+  export interface InferenceFallback {
+    provider: 'Claude' | 'Codex' | 'SuperGrok';
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    resetAt: string;
   }
 }
 
@@ -653,6 +713,10 @@ export interface BotUpdateResponse {
   projectId: string | null;
   effort: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | null;
   fastMode: boolean;
+  /**
+   * The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+   */
+  inferenceFallback: BotUpdateResponse.InferenceFallback | null;
   createdBy: string;
   /**
    * @format date-time
@@ -694,6 +758,15 @@ export namespace BotUpdateResponse {
      */
     color: string;
   }
+
+  export interface InferenceFallback {
+    provider: 'Claude' | 'Codex' | 'SuperGrok';
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    resetAt: string;
+  }
 }
 
 export interface BotDeleteResponse {
@@ -712,6 +785,30 @@ export interface BotStopResponse {
    */
   id: string;
   status: string;
+}
+
+export interface BotDraftFromSessionParams {
+  /**
+   * ID of a session the caller can read.
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  sessionId: string;
+}
+
+export interface BotDraftFromSessionResponse {
+  /**
+   * A short role name drafted from the session, or its title when that fails.
+   */
+  name: string;
+  /**
+   * The session's project, when it has an active one the caller can use.
+   */
+  projectId: string | null;
+  /**
+   * A job description drafted from the session's task and conversation, or its task when drafting fails. Empty when the caller can't read the session's messages.
+   */
+  instructions: string;
 }
 Bots.Models = Models;
 Bots.Messages = Messages;
@@ -732,9 +829,11 @@ export declare namespace Bots {
     type BotUpdateResponse as BotUpdateResponse,
     type BotDeleteResponse as BotDeleteResponse,
     type BotStopResponse as BotStopResponse,
+    type BotDraftFromSessionResponse as BotDraftFromSessionResponse,
     type BotListParams as BotListParams,
     type BotCreateParams as BotCreateParams,
     type BotUpdateParams as BotUpdateParams,
+    type BotDraftFromSessionParams as BotDraftFromSessionParams,
   };
 
   export {

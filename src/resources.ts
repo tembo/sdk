@@ -228,4 +228,6 @@ export type {
   BotUpdateResponse,
   BotDeleteResponse,
   BotStopResponse,
+  BotDraftFromSessionParams,
+  BotDraftFromSessionResponse,
 } from './resources/index';
