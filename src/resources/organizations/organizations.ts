@@ -503,6 +503,7 @@ export namespace OrganizationRetrieveResponse {
 
     export interface Capabilities {
       features: Capabilities.Features;
+      uploads: Capabilities.Uploads;
     }
 
     export namespace Capabilities {
@@ -511,6 +512,14 @@ export namespace OrganizationRetrieveResponse {
         teams: boolean;
         customRoles: boolean;
         budgets: boolean;
+      }
+
+      export interface Uploads {
+        /**
+         * @minimum -9007199254740991
+         * @maximum 9007199254740991
+         */
+        maxFileBytes: number;
       }
     }
   }
@@ -796,6 +805,7 @@ export namespace OrganizationRetrieveResponse {
 
     export interface Capabilities {
       features: Capabilities.Features;
+      uploads: Capabilities.Uploads;
     }
 
     export namespace Capabilities {
@@ -804,6 +814,14 @@ export namespace OrganizationRetrieveResponse {
         teams: boolean;
         customRoles: boolean;
         budgets: boolean;
+      }
+
+      export interface Uploads {
+        /**
+         * @minimum -9007199254740991
+         * @maximum 9007199254740991
+         */
+        maxFileBytes: number;
       }
     }
   }

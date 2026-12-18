@@ -219,6 +219,9 @@ test('Bot templates serialize discovery pagination, template paths and template-
   await client.bots.templates.retrieve('template/one');
   await client.bots.create({ projectId: 'project-one', templateId: 'polish-engineer' });
   await client.bots.create({ projectId: 'project-one', name: 'My Bot' });
+  await client.bots.create({ templateId: 'polish-engineer' });
+  await client.bots.create({ name: 'Projectless Bot', projectId: null });
+  await client.bots.update('bot-one', { projectId: null });
   const collection = new URL(requests[0].url);
   assert.equal(collection.pathname, '/v1/bots/templates');
   assert.equal(collection.searchParams.get('cursor'), 'polish-engineer');
@@ -230,6 +233,11 @@ test('Bot templates serialize discovery pagination, template paths and template-
     templateId: 'polish-engineer',
   });
   assert.deepEqual(JSON.parse(requests[3].body), { projectId: 'project-one', name: 'My Bot' });
+  assert.deepEqual(JSON.parse(requests[4].body), { templateId: 'polish-engineer' });
+  assert.deepEqual(JSON.parse(requests[5].body), { name: 'Projectless Bot', projectId: null });
+  assert.equal(requests[6].method, 'PATCH');
+  assert.equal(new URL(requests[6].url).pathname, '/v1/bots/bot-one');
+  assert.deepEqual(JSON.parse(requests[6].body), { projectId: null });
 });
 
 test('the generated Bot create example sends a valid named or template request', async () => {
@@ -243,7 +251,6 @@ test('the generated Bot create example sends a valid named or template request',
   assert.equal(requests[0].method, 'POST');
   assert.equal(new URL(requests[0].url).pathname, '/v1/bots');
   const body = JSON.parse(requests[0].body);
-  assert.ok(body.projectId);
   const templateIds =
     schema.paths['/v1/bots'].post.requestBody.content['application/json'].schema.properties.templateId.enum;
   assert.ok(body.name || templateIds.includes(body.templateId), 'Creation needs a name or a known template');
