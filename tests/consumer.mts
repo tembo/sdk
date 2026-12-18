@@ -23,3 +23,6 @@ void client.models.list({ limit: 1 });
 void client.automations.create({ instructions: { type: 'doc', content: [{ type: 'paragraph' }] } });
 void client.messages.create({ sessionId: 'typecheck-only', content: 'Hello', richContent: { type: 'doc' } });
 void client.automations.create({ instructions: nestedDocument });
+void client.bots.create({ name: 'Projectless Bot' });
+void client.bots.create({ templateId: 'polish-engineer', projectId: null });
+void client.bots.update('typecheck-only', { projectId: null });

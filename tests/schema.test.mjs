@@ -27,8 +27,9 @@ test('the preferred Bot create sample satisfies the conditional name or template
   const example = body['x-scalar-example'];
   assert.ok(example.projectId);
   assert.ok(example.name || body.properties.templateId.enum.includes(example.templateId));
-  assert.ok(!body.required.includes('name'));
-  assert.ok(!body.required.includes('templateId'));
+  assert.ok(!body.required?.includes('name'));
+  assert.ok(!body.required?.includes('templateId'));
+  assert.ok(!body.required?.includes('projectId'));
 });
 
 test('all configured models resolve against the prepared schema', () => {
