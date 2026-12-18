@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.42.0](https://github.com/tembo/sdk/compare/v0.41.0...v0.42.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 5 breaking changes to the SDK surface.
+    - response-shape `GET /v1/organizations/{p}→|OrganizationRetrieveResponse.UnionMember0.capabilities.uploads` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+    - response-shape `GET /v1/organizations/{p}→|OrganizationRetrieveResponse.UnionMember1.capabilities.uploads` — field only in after (review: new required member; breaking if a WebSocket message the caller sends uses this type)
+    - request-shape `BotUpdateParams.projectId` — `| null/undefined` only in after (review: direction-dependent; read the hunk)
+    - …and 2 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** prepare the v0.2.931 SDK contract ([89b32b1](https://github.com/tembo/sdk/commit/89b32b11c176864dee58b074158524aa4f41d552))
+* **api:** update SDK surface (19 changes) ([324adc1](https://github.com/tembo/sdk/commit/324adc1a17234c8256b0555f3ee7ea6e9623aa40))
+
+
+### Bug Fixes
+
+* **bots:** retain valid samples for optional project requests ([9ae7cf7](https://github.com/tembo/sdk/commit/9ae7cf7d9f990e02528b79d5a3bd8eb35b25335a))
+
+
+### Chores
+
+* **api:** update SDK repository content ([5ec45be](https://github.com/tembo/sdk/commit/5ec45be54586cee87ccce033c452f5e8affe8816))
+* **schema:** remove the ineffective operation sample override ([214f016](https://github.com/tembo/sdk/commit/214f0166066ef75facfef45bce4882c8d5d76b37))
+
+
+### Documentation
+
+* **bots:** preserve a valid named creation example ([6231320](https://github.com/tembo/sdk/commit/6231320e5ca283c02a18ebe168f65aa714d17998))
+
 ## [0.41.0](https://github.com/tembo/sdk/compare/v0.40.0...v0.41.0) (2026-12-17)
 
 
