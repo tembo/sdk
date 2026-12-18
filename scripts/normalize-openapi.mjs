@@ -38,14 +38,5 @@ export function normalizeOpenapiForScalar(source) {
   assert.ok(!botCreate.required?.includes('projectId'));
   assert.ok(botCreate.properties.templateId.enum.includes('polish-engineer'));
   botCreate['x-scalar-example'] = { projectId: 'project-id', name: 'My Bot' };
-  // The body is optional in OpenAPI, so sample generation may omit it entirely.
-  schema.paths['/v1/bots'].post['x-scalar-examples'] = [
-    { lang: 'typescript', source: "const bot = await client.bots.create({ name: 'My Bot' });" },
-    {
-      lang: 'rust',
-      source:
-        'let response = client.bots().create().body(tembo_rs::models::BotsCreateBody::new().with_name("My Bot")).send().await?;',
-    },
-  ];
   return schema;
 }

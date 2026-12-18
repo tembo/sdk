@@ -18,7 +18,6 @@ test('normalization preserves the contract apart from union flattening and a sam
     normalized.components.schemas.TipTapNode.anyOf.at(-1),
   ];
   delete restored.paths['/v1/bots'].post.requestBody.content['application/json'].schema['x-scalar-example'];
-  delete restored.paths['/v1/bots'].post['x-scalar-examples'];
   assert.deepEqual(restored, source);
 });
 
