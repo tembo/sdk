@@ -117,18 +117,21 @@ export class Bots extends APIResource {
   }
 
   /**
-   * Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
+   * Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
    *
-   * @param {BotCreateParams} body - The request body to send.
+   * @param {BotCreateParams} [body] - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<BotCreateResponse>} Create a Bot
    *
    * @example
    * ```ts
-   * const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
+   * const bot = await client.bots.create();
    * ```
    */
-  create(body: BotCreateParams, options?: RequestOptions): APIPromise<BotCreateResponse> {
+  create(
+    body: BotCreateParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<BotCreateResponse> {
     return this._client.post('/v1/bots', { body, ...options });
   }
 
@@ -149,7 +152,7 @@ export class Bots extends APIResource {
   }
 
   /**
-   * Change a Bot's instructions, name, project, look (its drawn avatar), model, effort or fast mode. Only the Bot's owner can change it. Omitted fields keep their values. An uploaded profile image shows instead of the look until deleteBotIcon removes it.
+   * Change a Bot's instructions, name, project, look (its drawn avatar), model, effort or fast mode. Only the Bot's owner can change it. Omitted fields keep their values; a null `projectId` removes the Bot's project. An uploaded profile image shows instead of the look until deleteBotIcon removes it.
    *
    * @param {string} botID - The Bot ID.
    * @param {BotUpdateParams} [body] - The request body to send.
@@ -202,7 +205,7 @@ export class Bots extends APIResource {
   }
 
   /**
-   * Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` (when not null) and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.
+   * Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.
    *
    * @param {BotDraftFromSessionParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -341,11 +344,6 @@ export namespace BotListResponse {
 
 export interface BotCreateParams {
   /**
-   * ID of an active project in this workspace (see the project list). The Bot works in its environment and repositories.
-   * @minLength 1
-   */
-  projectId: string;
-  /**
    * The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-5 when creating.
    */
   model?: string;
@@ -383,6 +381,11 @@ export interface BotCreateParams {
    * @maxLength 80
    */
   name?: string;
+  /**
+   * ID of an active project in this workspace (see the project list): the sessions the Bot starts use its environment and repositories. Omit or use null to create the Bot without a project; one can be added later.
+   * @minLength 1
+   */
+  projectId?: string | null;
   /**
    * Who besides you can see and message the Bot. Omit to keep it private.
    * @maxItems 50
@@ -647,10 +650,10 @@ export interface BotUpdateParams {
    */
   look?: BotUpdateParams.Look | null;
   /**
-   * ID of an active project in this workspace (see the project list). The Bot works in its environment and repositories.
+   * A new project for the Bot, from this workspace's active projects, or null to remove its project. Omit to keep it.
    * @minLength 1
    */
-  projectId?: string;
+  projectId?: string | null;
 }
 
 export namespace BotUpdateParams {

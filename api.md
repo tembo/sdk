@@ -3739,7 +3739,7 @@ const bot = await client.bots.list({
 
 ### Create a Bot
 
-Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
+Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
 
 | Direction | Type |
 | --- | --- |
@@ -3747,7 +3747,7 @@ Create a Bot: a long-lived agent with a name and standing instructions that work
 | Response | [`BotCreateResponse`](./src/resources/bots/bots.ts) |
 
 ```ts
-const bot = await client.bots.create({ projectId: 'project-id', name: 'My Bot' });
+const bot = await client.bots.create();
 ```
 
 ### Retrieve a Bot
@@ -3764,7 +3764,7 @@ const bot = await client.bots.retrieve('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 
 ### Change a Bot's instructions, name, avatar, model, effort or fast mode
 
-Change a Bot's instructions, name, project, look (its drawn avatar), model, effort or fast mode. Only the Bot's owner can change it. Omitted fields keep their values. An uploaded profile image shows instead of the look until deleteBotIcon removes it.
+Change a Bot's instructions, name, project, look (its drawn avatar), model, effort or fast mode. Only the Bot's owner can change it. Omitted fields keep their values; a null `projectId` removes the Bot's project. An uploaded profile image shows instead of the look until deleteBotIcon removes it.
 
 | Direction | Type |
 | --- | --- |
@@ -3797,7 +3797,7 @@ const bot = await client.bots.stop('7c9e6679-7425-40de-944b-e07fc1f90ae7');
 
 ### Draft a Bot from a session
 
-Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` (when not null) and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.
+Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.
 
 | Direction | Type |
 | --- | --- |
