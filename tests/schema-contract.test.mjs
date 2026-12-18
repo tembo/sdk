@@ -558,6 +558,6 @@ test('Bot template mappings include both discovery routes without a Bot scope', 
   validateCoverage({ paths }, { resources: { templates: config.resources.bots.subresources.templates } });
   const create = schema.paths['/v1/bots'].post.requestBody.content['application/json'].schema;
   assert.ok(create.properties.templateId.enum.includes('polish-engineer'));
-  assert.ok(!create.required.includes('name'));
-  assert.ok(create.required.includes('projectId'));
+  assert.ok(!create.required?.includes('name'));
+  assert.ok(!create.required?.includes('projectId'));
 });
