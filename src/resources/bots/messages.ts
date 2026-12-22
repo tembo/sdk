@@ -93,6 +93,10 @@ export namespace MessageListResponse {
     createdBy: string | null;
     data: Record<string, unknown>;
     source: Item.Source | null;
+    /**
+     * For an `error` message: what failed and what to do.
+     */
+    error: Item.Error | null;
     events: Array<Item.Event>;
     processed: boolean;
     waiting: boolean;
@@ -109,6 +113,35 @@ export namespace MessageListResponse {
       channel: string | null;
       isDm: boolean;
       url: string | null;
+    }
+
+    export interface Error {
+      kind:
+        | 'model_unavailable'
+        | 'auth'
+        | 'credits'
+        | 'rate_limited'
+        | 'context_limit'
+        | 'tool_failed'
+        | 'timeout'
+        | 'slack_failed'
+        | 'internal';
+      /**
+       * A plain-language title for what went wrong.
+       */
+      title: string;
+      /**
+       * What happened and what to do, in one sentence.
+       */
+      message: string;
+      /**
+       * The underlying error, secrets redacted; only the Bot's owner sees it.
+       */
+      detail: string | null;
+      /**
+       * Tembo's report of the error; only the Bot's owner sees it.
+       */
+      sentryEventId: string | null;
     }
 
     export interface Event {
@@ -289,6 +322,10 @@ export interface MessageCreateResponse {
   createdBy: string | null;
   data: Record<string, unknown>;
   source: MessageCreateResponse.Source | null;
+  /**
+   * For an `error` message: what failed and what to do.
+   */
+  error: MessageCreateResponse.Error | null;
   events: Array<MessageCreateResponse.Event>;
   processed: boolean;
   waiting: boolean;
@@ -305,6 +342,35 @@ export namespace MessageCreateResponse {
     channel: string | null;
     isDm: boolean;
     url: string | null;
+  }
+
+  export interface Error {
+    kind:
+      | 'model_unavailable'
+      | 'auth'
+      | 'credits'
+      | 'rate_limited'
+      | 'context_limit'
+      | 'tool_failed'
+      | 'timeout'
+      | 'slack_failed'
+      | 'internal';
+    /**
+     * A plain-language title for what went wrong.
+     */
+    title: string;
+    /**
+     * What happened and what to do, in one sentence.
+     */
+    message: string;
+    /**
+     * The underlying error, secrets redacted; only the Bot's owner sees it.
+     */
+    detail: string | null;
+    /**
+     * Tembo's report of the error; only the Bot's owner sees it.
+     */
+    sentryEventId: string | null;
   }
 
   export interface Event {

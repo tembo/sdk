@@ -321,7 +321,28 @@ export namespace PinListResponse {
         | 'megaphone'
         | 'growth'
         | 'rocket';
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'neutral'
+        | 'red'
+        | 'orange'
+        | 'yellow'
+        | 'green'
+        | 'teal'
+        | 'blue'
+        | 'purple'
+        | 'pink'
+        | 'bot-red'
+        | 'bot-orange'
+        | 'bot-yellow'
+        | 'bot-lime'
+        | 'bot-green'
+        | 'bot-teal'
+        | 'bot-sky'
+        | 'bot-blue'
+        | 'bot-violet'
+        | 'bot-pink'
+        | 'bot-brown'
+        | 'bot-graphite';
     }
   }
 
@@ -604,7 +625,28 @@ export namespace PinCreateResponse {
         | 'megaphone'
         | 'growth'
         | 'rocket';
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'neutral'
+        | 'red'
+        | 'orange'
+        | 'yellow'
+        | 'green'
+        | 'teal'
+        | 'blue'
+        | 'purple'
+        | 'pink'
+        | 'bot-red'
+        | 'bot-orange'
+        | 'bot-yellow'
+        | 'bot-lime'
+        | 'bot-green'
+        | 'bot-teal'
+        | 'bot-sky'
+        | 'bot-blue'
+        | 'bot-violet'
+        | 'bot-pink'
+        | 'bot-brown'
+        | 'bot-graphite';
     }
   }
 

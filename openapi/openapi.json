@@ -2255,6 +2255,131 @@
         },
         "additionalProperties": {}
       },
+      "GithubCheckSuiteCompletedFilters": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the check suite is in one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "apps": {
+            "description": "Only trigger for checks from these GitHub Apps, by name or slug. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "codacy-production",
+                "codacy*"
+              ]
+            }
+          },
+          "conclusions": {
+            "description": "Only trigger for these check suite results",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failure",
+                "neutral",
+                "cancelled",
+                "timed_out",
+                "action_required",
+                "stale",
+                "skipped",
+                "startup_failure"
+              ]
+            }
+          },
+          "draftPrs": {
+            "description": "Trigger even if the commit belongs to a draft pull request",
+            "type": "boolean"
+          },
+          "temboPrs": {
+            "description": "Trigger also for Tembo-created pull requests (disabled by default)",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "GithubStatusFilters": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the commit is in one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contexts": {
+            "description": "Only trigger for these status contexts, the names shown next to the status on GitHub. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "ci/build",
+                "deploy/*"
+              ]
+            }
+          },
+          "states": {
+            "description": "Only trigger when the status changes to one of these states",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "success",
+                "failure",
+                "error"
+              ]
+            }
+          },
+          "draftPrs": {
+            "description": "Trigger even if the commit belongs to a draft pull request",
+            "type": "boolean"
+          },
+          "temboPrs": {
+            "description": "Trigger also for Tembo-created pull requests (disabled by default)",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "GithubPushFilters": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the push is to one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "branches": {
+            "description": "Only trigger for pushes to these branches. Defaults to the repository's default branch. Case-insensitive; matches the whole name and * matches any characters.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "examples": [
+                "main",
+                "release/*"
+              ]
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
       "GitlabBotMergeRequestCommentFilters": {
         "type": "object",
         "properties": {
@@ -3120,6 +3245,15 @@
           },
           {
             "$ref": "#/components/schemas/GithubWorkflowRunCompletedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubCheckSuiteCompletedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubStatusFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubPushFilters"
           },
           {
             "$ref": "#/components/schemas/GitlabBotMergeRequestCommentFilters"
@@ -4005,6 +4139,15 @@
           },
           {
             "$ref": "#/components/schemas/GithubWorkflowRunCompletedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubCheckSuiteCompletedFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubStatusFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubPushFilters"
           },
           {
             "$ref": "#/components/schemas/GitlabBotMergeRequestCommentFilters"
@@ -20031,7 +20174,7 @@
                       "purple",
                       "pink"
                     ],
-                    "description": "Team icon color, from the project colors."
+                    "description": "Team icon color."
                   }
                 },
                 "required": [
@@ -20446,7 +20589,7 @@
                       "purple",
                       "pink"
                     ],
-                    "description": "Team icon color, from the project colors."
+                    "description": "Team icon color."
                   }
                 },
                 "additionalProperties": false
@@ -38384,7 +38527,19 @@
                                       "teal",
                                       "blue",
                                       "purple",
-                                      "pink"
+                                      "pink",
+                                      "bot-red",
+                                      "bot-orange",
+                                      "bot-yellow",
+                                      "bot-lime",
+                                      "bot-green",
+                                      "bot-teal",
+                                      "bot-sky",
+                                      "bot-blue",
+                                      "bot-violet",
+                                      "bot-pink",
+                                      "bot-brown",
+                                      "bot-graphite"
                                     ]
                                   }
                                 },
@@ -39585,7 +39740,19 @@
                                 "teal",
                                 "blue",
                                 "purple",
-                                "pink"
+                                "pink",
+                                "bot-red",
+                                "bot-orange",
+                                "bot-yellow",
+                                "bot-lime",
+                                "bot-green",
+                                "bot-teal",
+                                "bot-sky",
+                                "bot-blue",
+                                "bot-violet",
+                                "bot-pink",
+                                "bot-brown",
+                                "bot-graphite"
                               ]
                             }
                           },
@@ -40713,7 +40880,19 @@
                                 "teal",
                                 "blue",
                                 "purple",
-                                "pink"
+                                "pink",
+                                "bot-red",
+                                "bot-orange",
+                                "bot-yellow",
+                                "bot-lime",
+                                "bot-green",
+                                "bot-teal",
+                                "bot-sky",
+                                "bot-blue",
+                                "bot-violet",
+                                "bot-pink",
+                                "bot-brown",
+                                "bot-graphite"
                               ]
                             }
                           },
@@ -41635,7 +41814,19 @@
                                 "teal",
                                 "blue",
                                 "purple",
-                                "pink"
+                                "pink",
+                                "bot-red",
+                                "bot-orange",
+                                "bot-yellow",
+                                "bot-lime",
+                                "bot-green",
+                                "bot-teal",
+                                "bot-sky",
+                                "bot-blue",
+                                "bot-violet",
+                                "bot-pink",
+                                "bot-brown",
+                                "bot-graphite"
                               ]
                             }
                           },
@@ -42598,7 +42789,19 @@
                                 "teal",
                                 "blue",
                                 "purple",
-                                "pink"
+                                "pink",
+                                "bot-red",
+                                "bot-orange",
+                                "bot-yellow",
+                                "bot-lime",
+                                "bot-green",
+                                "bot-teal",
+                                "bot-sky",
+                                "bot-blue",
+                                "bot-violet",
+                                "bot-pink",
+                                "bot-brown",
+                                "bot-graphite"
                               ]
                             }
                           },
@@ -43489,7 +43692,19 @@
                                 "teal",
                                 "blue",
                                 "purple",
-                                "pink"
+                                "pink",
+                                "bot-red",
+                                "bot-orange",
+                                "bot-yellow",
+                                "bot-lime",
+                                "bot-green",
+                                "bot-teal",
+                                "bot-sky",
+                                "bot-blue",
+                                "bot-violet",
+                                "bot-pink",
+                                "bot-brown",
+                                "bot-graphite"
                               ]
                             }
                           },
@@ -47479,7 +47694,19 @@
                                       "teal",
                                       "blue",
                                       "purple",
-                                      "pink"
+                                      "pink",
+                                      "bot-red",
+                                      "bot-orange",
+                                      "bot-yellow",
+                                      "bot-lime",
+                                      "bot-green",
+                                      "bot-teal",
+                                      "bot-sky",
+                                      "bot-blue",
+                                      "bot-violet",
+                                      "bot-pink",
+                                      "bot-brown",
+                                      "bot-graphite"
                                     ]
                                   }
                                 },
@@ -48198,7 +48425,19 @@
                                 "teal",
                                 "blue",
                                 "purple",
-                                "pink"
+                                "pink",
+                                "bot-red",
+                                "bot-orange",
+                                "bot-yellow",
+                                "bot-lime",
+                                "bot-green",
+                                "bot-teal",
+                                "bot-sky",
+                                "bot-blue",
+                                "bot-violet",
+                                "bot-pink",
+                                "bot-brown",
+                                "bot-graphite"
                               ]
                             }
                           },
@@ -50830,6 +51069,18 @@
                               "additionalProperties": false
                             }
                           },
+                          "hostDeviceId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 255
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "resourceSettings": {
                             "anyOf": [
                               {
@@ -50980,7 +51231,19 @@
                               "teal",
                               "blue",
                               "purple",
-                              "pink"
+                              "pink",
+                              "bot-red",
+                              "bot-orange",
+                              "bot-yellow",
+                              "bot-lime",
+                              "bot-green",
+                              "bot-teal",
+                              "bot-sky",
+                              "bot-blue",
+                              "bot-violet",
+                              "bot-pink",
+                              "bot-brown",
+                              "bot-graphite"
                             ]
                           },
                           "defaultForSizes": {
@@ -51103,6 +51366,7 @@
                           "setupScript",
                           "updatedAt",
                           "activeSnapshots",
+                          "hostDeviceId",
                           "resourceSettings",
                           "agentInstructions",
                           "codeRepositoryIds",
@@ -51394,6 +51658,18 @@
                             "additionalProperties": false
                           }
                         },
+                        "hostDeviceId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "resourceSettings": {
                           "anyOf": [
                             {
@@ -51544,7 +51820,19 @@
                             "teal",
                             "blue",
                             "purple",
-                            "pink"
+                            "pink",
+                            "bot-red",
+                            "bot-orange",
+                            "bot-yellow",
+                            "bot-lime",
+                            "bot-green",
+                            "bot-teal",
+                            "bot-sky",
+                            "bot-blue",
+                            "bot-violet",
+                            "bot-pink",
+                            "bot-brown",
+                            "bot-graphite"
                           ]
                         },
                         "defaultForSizes": {
@@ -51667,6 +51955,7 @@
                         "setupScript",
                         "updatedAt",
                         "activeSnapshots",
+                        "hostDeviceId",
                         "resourceSettings",
                         "agentInstructions",
                         "codeRepositoryIds",
@@ -51851,6 +52140,19 @@
                       }
                     ]
                   },
+                  "hostDeviceId": {
+                    "description": "Run future sessions for this project on this device host instead of the Tembo VM fleet. Null uses Tembo VMs.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "color": {
                     "description": "Project display color.",
                     "type": "string",
@@ -51863,7 +52165,19 @@
                       "teal",
                       "blue",
                       "purple",
-                      "pink"
+                      "pink",
+                      "bot-red",
+                      "bot-orange",
+                      "bot-yellow",
+                      "bot-lime",
+                      "bot-green",
+                      "bot-teal",
+                      "bot-sky",
+                      "bot-blue",
+                      "bot-violet",
+                      "bot-pink",
+                      "bot-brown",
+                      "bot-graphite"
                     ]
                   },
                   "icon": {
@@ -52165,6 +52479,18 @@
                         "additionalProperties": false
                       }
                     },
+                    "hostDeviceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "resourceSettings": {
                       "anyOf": [
                         {
@@ -52315,7 +52641,19 @@
                         "teal",
                         "blue",
                         "purple",
-                        "pink"
+                        "pink",
+                        "bot-red",
+                        "bot-orange",
+                        "bot-yellow",
+                        "bot-lime",
+                        "bot-green",
+                        "bot-teal",
+                        "bot-sky",
+                        "bot-blue",
+                        "bot-violet",
+                        "bot-pink",
+                        "bot-brown",
+                        "bot-graphite"
                       ]
                     },
                     "defaultForSizes": {
@@ -52438,6 +52776,7 @@
                     "setupScript",
                     "updatedAt",
                     "activeSnapshots",
+                    "hostDeviceId",
                     "resourceSettings",
                     "agentInstructions",
                     "codeRepositoryIds",
@@ -52657,6 +52996,18 @@
                         "additionalProperties": false
                       }
                     },
+                    "hostDeviceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "resourceSettings": {
                       "anyOf": [
                         {
@@ -52807,7 +53158,19 @@
                         "teal",
                         "blue",
                         "purple",
-                        "pink"
+                        "pink",
+                        "bot-red",
+                        "bot-orange",
+                        "bot-yellow",
+                        "bot-lime",
+                        "bot-green",
+                        "bot-teal",
+                        "bot-sky",
+                        "bot-blue",
+                        "bot-violet",
+                        "bot-pink",
+                        "bot-brown",
+                        "bot-graphite"
                       ]
                     },
                     "defaultForSizes": {
@@ -52930,6 +53293,7 @@
                     "setupScript",
                     "updatedAt",
                     "activeSnapshots",
+                    "hostDeviceId",
                     "resourceSettings",
                     "agentInstructions",
                     "codeRepositoryIds",
@@ -53119,6 +53483,19 @@
                       }
                     ]
                   },
+                  "hostDeviceId": {
+                    "description": "Run future sessions for this project on this device host instead of the Tembo VM fleet. Null uses Tembo VMs.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "color": {
                     "description": "Project display color.",
                     "type": "string",
@@ -53131,7 +53508,19 @@
                       "teal",
                       "blue",
                       "purple",
-                      "pink"
+                      "pink",
+                      "bot-red",
+                      "bot-orange",
+                      "bot-yellow",
+                      "bot-lime",
+                      "bot-green",
+                      "bot-teal",
+                      "bot-sky",
+                      "bot-blue",
+                      "bot-violet",
+                      "bot-pink",
+                      "bot-brown",
+                      "bot-graphite"
                     ]
                   },
                   "icon": {
@@ -53665,6 +54054,18 @@
                             "additionalProperties": false
                           }
                         },
+                        "hostDeviceId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "resourceSettings": {
                           "anyOf": [
                             {
@@ -53815,7 +54216,19 @@
                             "teal",
                             "blue",
                             "purple",
-                            "pink"
+                            "pink",
+                            "bot-red",
+                            "bot-orange",
+                            "bot-yellow",
+                            "bot-lime",
+                            "bot-green",
+                            "bot-teal",
+                            "bot-sky",
+                            "bot-blue",
+                            "bot-violet",
+                            "bot-pink",
+                            "bot-brown",
+                            "bot-graphite"
                           ]
                         },
                         "defaultForSizes": {
@@ -53938,6 +54351,7 @@
                         "setupScript",
                         "updatedAt",
                         "activeSnapshots",
+                        "hostDeviceId",
                         "resourceSettings",
                         "agentInstructions",
                         "codeRepositoryIds",
@@ -70071,6 +70485,63 @@
                         }
                       ]
                     },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "model_unavailable",
+                                "auth",
+                                "credits",
+                                "rate_limited",
+                                "context_limit",
+                                "tool_failed",
+                                "timeout",
+                                "slack_failed",
+                                "internal"
+                              ]
+                            },
+                            "title": {
+                              "type": "string",
+                              "description": "A plain-language title for what went wrong."
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "What happened and what to do, in one sentence."
+                            },
+                            "detail": {
+                              "description": "The underlying error, secrets redacted; only the Bot's owner sees it.",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "sentryEventId": {
+                              "description": "Tembo's report of the error; only the Bot's owner sees it.",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "title",
+                            "message",
+                            "detail",
+                            "sentryEventId"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "For an `error` message: what failed and what to do."
+                    },
                     "events": {
                       "type": "array",
                       "items": {
@@ -70127,6 +70598,7 @@
                     "createdBy",
                     "data",
                     "source",
+                    "error",
                     "events",
                     "processed",
                     "waiting",
@@ -70464,6 +70936,63 @@
                               }
                             ]
                           },
+                          "error": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "model_unavailable",
+                                      "auth",
+                                      "credits",
+                                      "rate_limited",
+                                      "context_limit",
+                                      "tool_failed",
+                                      "timeout",
+                                      "slack_failed",
+                                      "internal"
+                                    ]
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "description": "A plain-language title for what went wrong."
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "description": "What happened and what to do, in one sentence."
+                                  },
+                                  "detail": {
+                                    "description": "The underlying error, secrets redacted; only the Bot's owner sees it.",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "sentryEventId": {
+                                    "description": "Tembo's report of the error; only the Bot's owner sees it.",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "title",
+                                  "message",
+                                  "detail",
+                                  "sentryEventId"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "For an `error` message: what failed and what to do."
+                          },
                           "events": {
                             "type": "array",
                             "items": {
@@ -70520,6 +71049,7 @@
                           "createdBy",
                           "data",
                           "source",
+                          "error",
                           "events",
                           "processed",
                           "waiting",
@@ -71396,6 +71926,44 @@
                     },
                     "createdAt": {
                       "type": "string"
+                    },
+                    "replyThread": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "slack"
+                            },
+                            "channel": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isDm": {
+                              "type": "boolean"
+                            },
+                            "url": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "channel",
+                            "isDm",
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -71408,7 +71976,8 @@
                     "lastSkippedAt",
                     "paused",
                     "createdBy",
-                    "createdAt"
+                    "createdAt",
+                    "replyThread"
                   ],
                   "additionalProperties": false
                 }
@@ -71721,6 +72290,44 @@
                     },
                     "createdAt": {
                       "type": "string"
+                    },
+                    "replyThread": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "slack"
+                            },
+                            "channel": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isDm": {
+                              "type": "boolean"
+                            },
+                            "url": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "channel",
+                            "isDm",
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -71733,7 +72340,8 @@
                     "lastSkippedAt",
                     "paused",
                     "createdBy",
-                    "createdAt"
+                    "createdAt",
+                    "replyThread"
                   ],
                   "additionalProperties": false
                 }
@@ -72135,6 +72743,44 @@
                           },
                           "createdAt": {
                             "type": "string"
+                          },
+                          "replyThread": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "slack"
+                                  },
+                                  "channel": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "isDm": {
+                                    "type": "boolean"
+                                  },
+                                  "url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "channel",
+                                  "isDm",
+                                  "url"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -72147,7 +72793,8 @@
                           "lastSkippedAt",
                           "paused",
                           "createdBy",
-                          "createdAt"
+                          "createdAt",
+                          "replyThread"
                         ],
                         "additionalProperties": false
                       }

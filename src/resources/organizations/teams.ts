@@ -277,7 +277,7 @@ export interface TeamCreateParams {
     | 'growth'
     | 'rocket';
   /**
-   * Team icon color, from the project colors.
+   * Team icon color.
    */
   color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
 }
@@ -372,7 +372,7 @@ export interface TeamUpdateParams {
     | 'growth'
     | 'rocket';
   /**
-   * Body param: Team icon color, from the project colors.
+   * Body param: Team icon color.
    */
   color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
 }
