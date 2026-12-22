@@ -76,6 +76,9 @@ export type TriggerFilters =
   | GithubTemboPullRequestOpenedFilters
   | GithubWorkflowRunFailedFilters
   | TriggerFilters.GithubWorkflowRunCompletedFilters
+  | GithubCheckSuiteCompletedFilters
+  | GithubStatusFilters
+  | GithubPushFilters
   | GitlabBotMergeRequestCommentFilters
   | GitlabIssueClosedFilters
   | GitlabIssueOpenedFilters
@@ -100,11 +103,11 @@ export type TriggerFilters =
   | TriggerFilters.SentryIssueChangedFilters
   | SlackMessageReactionAddedFilters
   | SlackMessageSentInChannelFilters
-  | TriggerFilters.UnionMember51
-  | TriggerFilters.UnionMember52
-  | TriggerFilters.UnionMember53
   | TriggerFilters.UnionMember54
   | TriggerFilters.UnionMember55
+  | TriggerFilters.UnionMember56
+  | TriggerFilters.UnionMember57
+  | TriggerFilters.UnionMember58
   | EmptyTriggerFilters;
 
 export namespace TriggerFilters {
@@ -646,7 +649,7 @@ export namespace TriggerFilters {
     [k: string]: unknown;
   }
 
-  export interface UnionMember51 {
+  export interface UnionMember54 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -658,7 +661,7 @@ export namespace TriggerFilters {
     [k: string]: unknown;
   }
 
-  export interface UnionMember52 {
+  export interface UnionMember55 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -674,7 +677,7 @@ export namespace TriggerFilters {
     [k: string]: unknown;
   }
 
-  export interface UnionMember53 {
+  export interface UnionMember56 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -690,7 +693,7 @@ export namespace TriggerFilters {
     [k: string]: unknown;
   }
 
-  export interface UnionMember54 {
+  export interface UnionMember57 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -710,7 +713,7 @@ export namespace TriggerFilters {
     [k: string]: unknown;
   }
 
-  export interface UnionMember55 {
+  export interface UnionMember58 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1479,6 +1482,79 @@ export interface SlackMessageSentInChannelFilters {
 
 export type EmptyTriggerFilters = Record<string, unknown>;
 
+export interface GithubCheckSuiteCompletedFilters {
+  /**
+   * Only trigger if the check suite is in one of the repositories
+   */
+  repositories?: Array<string>;
+  /**
+   * Only trigger for checks from these GitHub Apps, by name or slug. Case-insensitive; matches the whole name and * matches any characters.
+   * @maxItems 100
+   */
+  apps?: Array<string>;
+  /**
+   * Only trigger for these check suite results
+   */
+  conclusions?: Array<
+    | 'success'
+    | 'failure'
+    | 'neutral'
+    | 'cancelled'
+    | 'timed_out'
+    | 'action_required'
+    | 'stale'
+    | 'skipped'
+    | 'startup_failure'
+  >;
+  /**
+   * Trigger even if the commit belongs to a draft pull request
+   */
+  draftPrs?: boolean;
+  /**
+   * Trigger also for Tembo-created pull requests (disabled by default)
+   */
+  temboPrs?: boolean;
+  [k: string]: unknown;
+}
+
+export interface GithubStatusFilters {
+  /**
+   * Only trigger if the commit is in one of the repositories
+   */
+  repositories?: Array<string>;
+  /**
+   * Only trigger for these status contexts, the names shown next to the status on GitHub. Case-insensitive; matches the whole name and * matches any characters.
+   * @maxItems 100
+   */
+  contexts?: Array<string>;
+  /**
+   * Only trigger when the status changes to one of these states
+   */
+  states?: Array<'pending' | 'success' | 'failure' | 'error'>;
+  /**
+   * Trigger even if the commit belongs to a draft pull request
+   */
+  draftPrs?: boolean;
+  /**
+   * Trigger also for Tembo-created pull requests (disabled by default)
+   */
+  temboPrs?: boolean;
+  [k: string]: unknown;
+}
+
+export interface GithubPushFilters {
+  /**
+   * Only trigger if the push is to one of the repositories
+   */
+  repositories?: Array<string>;
+  /**
+   * Only trigger for pushes to these branches. Defaults to the repository's default branch. Case-insensitive; matches the whole name and * matches any characters.
+   * @maxItems 100
+   */
+  branches?: Array<string>;
+  [k: string]: unknown;
+}
+
 export interface TemplateListParams {
   /**
    * Continuation cursor from the previous response nextCursor. Omit for the first page; null nextCursor means there are no more pages.
@@ -1664,6 +1740,9 @@ export namespace TemplateListResponse {
         | GithubTemboPullRequestOpenedFilters
         | GithubWorkflowRunFailedFilters
         | Trigger.GithubWorkflowRunCompletedFilters
+        | GithubCheckSuiteCompletedFilters
+        | GithubStatusFilters
+        | GithubPushFilters
         | GitlabBotMergeRequestCommentFilters
         | GitlabIssueClosedFilters
         | GitlabIssueOpenedFilters
@@ -1688,11 +1767,11 @@ export namespace TemplateListResponse {
         | Trigger.SentryIssueChangedFilters
         | SlackMessageReactionAddedFilters
         | SlackMessageSentInChannelFilters
-        | Trigger.UnionMember51
-        | Trigger.UnionMember52
-        | Trigger.UnionMember53
         | Trigger.UnionMember54
         | Trigger.UnionMember55
+        | Trigger.UnionMember56
+        | Trigger.UnionMember57
+        | Trigger.UnionMember58
         | EmptyTriggerFilters;
     }
 
@@ -2233,7 +2312,7 @@ export namespace TemplateListResponse {
         [k: string]: unknown;
       }
 
-      export interface UnionMember51 {
+      export interface UnionMember54 {
         /**
          * Only trigger if the page is in a space with one of these names or IDs
          */
@@ -2245,7 +2324,7 @@ export namespace TemplateListResponse {
         [k: string]: unknown;
       }
 
-      export interface UnionMember52 {
+      export interface UnionMember55 {
         /**
          * Only trigger if the page is in a space with one of these names or IDs
          */
@@ -2261,7 +2340,7 @@ export namespace TemplateListResponse {
         [k: string]: unknown;
       }
 
-      export interface UnionMember53 {
+      export interface UnionMember56 {
         /**
          * Only trigger if the page is in a space with one of these names or IDs
          */
@@ -2277,7 +2356,7 @@ export namespace TemplateListResponse {
         [k: string]: unknown;
       }
 
-      export interface UnionMember54 {
+      export interface UnionMember57 {
         /**
          * Only trigger if the page is in a space with one of these names or IDs
          */
@@ -2297,7 +2376,7 @@ export namespace TemplateListResponse {
         [k: string]: unknown;
       }
 
-      export interface UnionMember55 {
+      export interface UnionMember58 {
         /**
          * Only trigger if the page is in a space with one of these names or IDs
          */
@@ -2410,6 +2489,9 @@ export namespace TemplateRetrieveResponse {
       | GithubTemboPullRequestOpenedFilters
       | GithubWorkflowRunFailedFilters
       | Trigger.GithubWorkflowRunCompletedFilters
+      | GithubCheckSuiteCompletedFilters
+      | GithubStatusFilters
+      | GithubPushFilters
       | GitlabBotMergeRequestCommentFilters
       | GitlabIssueClosedFilters
       | GitlabIssueOpenedFilters
@@ -2434,11 +2516,11 @@ export namespace TemplateRetrieveResponse {
       | Trigger.SentryIssueChangedFilters
       | SlackMessageReactionAddedFilters
       | SlackMessageSentInChannelFilters
-      | Trigger.UnionMember51
-      | Trigger.UnionMember52
-      | Trigger.UnionMember53
       | Trigger.UnionMember54
       | Trigger.UnionMember55
+      | Trigger.UnionMember56
+      | Trigger.UnionMember57
+      | Trigger.UnionMember58
       | EmptyTriggerFilters;
   }
 
@@ -2979,7 +3061,7 @@ export namespace TemplateRetrieveResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember51 {
+    export interface UnionMember54 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -2991,7 +3073,7 @@ export namespace TemplateRetrieveResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember52 {
+    export interface UnionMember55 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -3007,7 +3089,7 @@ export namespace TemplateRetrieveResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember53 {
+    export interface UnionMember56 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -3023,7 +3105,7 @@ export namespace TemplateRetrieveResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember54 {
+    export interface UnionMember57 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -3043,7 +3125,7 @@ export namespace TemplateRetrieveResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember55 {
+    export interface UnionMember58 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -3103,6 +3185,9 @@ export declare namespace Templates {
     type SlackMessageReactionAddedFilters as SlackMessageReactionAddedFilters,
     type SlackMessageSentInChannelFilters as SlackMessageSentInChannelFilters,
     type EmptyTriggerFilters as EmptyTriggerFilters,
+    type GithubCheckSuiteCompletedFilters as GithubCheckSuiteCompletedFilters,
+    type GithubStatusFilters as GithubStatusFilters,
+    type GithubPushFilters as GithubPushFilters,
     type TemplateListResponse as TemplateListResponse,
     type TemplateRetrieveResponse as TemplateRetrieveResponse,
     type TemplateListParams as TemplateListParams,

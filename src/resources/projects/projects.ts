@@ -319,13 +319,39 @@ export namespace ProjectListResponse {
      */
     updatedAt: string;
     activeSnapshots: Array<Item.ActiveSnapshot>;
+    /**
+     * @minLength 1
+     * @maxLength 255
+     */
+    hostDeviceId: string | null;
     resourceSettings: Item.UnionMember0 | Item.UnionMember1 | null;
     /**
      * @maxLength 20000
      */
     agentInstructions: string | null;
     codeRepositoryIds: Array<string> | null;
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
     defaultForSizes: Array<'nano' | 'micro' | 'small' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra'>;
     icon:
       | 'folder'
@@ -501,9 +527,36 @@ export interface ProjectCreateParams {
    */
   agentInstructions?: string | null;
   /**
+   * Run future sessions for this project on this device host instead of the Tembo VM fleet. Null uses Tembo VMs.
+   * @minLength 1
+   * @maxLength 255
+   */
+  hostDeviceId?: string | null;
+  /**
    * Project display color.
    */
-  color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+  color?:
+    | 'neutral'
+    | 'red'
+    | 'orange'
+    | 'yellow'
+    | 'green'
+    | 'teal'
+    | 'blue'
+    | 'purple'
+    | 'pink'
+    | 'bot-red'
+    | 'bot-orange'
+    | 'bot-yellow'
+    | 'bot-lime'
+    | 'bot-green'
+    | 'bot-teal'
+    | 'bot-sky'
+    | 'bot-blue'
+    | 'bot-violet'
+    | 'bot-pink'
+    | 'bot-brown'
+    | 'bot-graphite';
   /**
    * Project display icon.
    */
@@ -685,13 +738,39 @@ export namespace ProjectCreateResponse {
      */
     updatedAt: string;
     activeSnapshots: Array<Project.ActiveSnapshot>;
+    /**
+     * @minLength 1
+     * @maxLength 255
+     */
+    hostDeviceId: string | null;
     resourceSettings: Project.UnionMember0 | Project.UnionMember1 | null;
     /**
      * @maxLength 20000
      */
     agentInstructions: string | null;
     codeRepositoryIds: Array<string> | null;
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
     defaultForSizes: Array<'nano' | 'micro' | 'small' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra'>;
     icon:
       | 'folder'
@@ -864,13 +943,39 @@ export interface ProjectRetrieveResponse {
    */
   updatedAt: string;
   activeSnapshots: Array<ProjectRetrieveResponse.ActiveSnapshot>;
+  /**
+   * @minLength 1
+   * @maxLength 255
+   */
+  hostDeviceId: string | null;
   resourceSettings: ProjectRetrieveResponse.UnionMember0 | ProjectRetrieveResponse.UnionMember1 | null;
   /**
    * @maxLength 20000
    */
   agentInstructions: string | null;
   codeRepositoryIds: Array<string> | null;
-  color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+  color:
+    | 'neutral'
+    | 'red'
+    | 'orange'
+    | 'yellow'
+    | 'green'
+    | 'teal'
+    | 'blue'
+    | 'purple'
+    | 'pink'
+    | 'bot-red'
+    | 'bot-orange'
+    | 'bot-yellow'
+    | 'bot-lime'
+    | 'bot-green'
+    | 'bot-teal'
+    | 'bot-sky'
+    | 'bot-blue'
+    | 'bot-violet'
+    | 'bot-pink'
+    | 'bot-brown'
+    | 'bot-graphite';
   defaultForSizes: Array<'nano' | 'micro' | 'small' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra'>;
   icon:
     | 'folder'
@@ -1045,9 +1150,36 @@ export interface ProjectUpdateParams {
    */
   agentInstructions?: string | null;
   /**
+   * Run future sessions for this project on this device host instead of the Tembo VM fleet. Null uses Tembo VMs.
+   * @minLength 1
+   * @maxLength 255
+   */
+  hostDeviceId?: string | null;
+  /**
    * Project display color.
    */
-  color?: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+  color?:
+    | 'neutral'
+    | 'red'
+    | 'orange'
+    | 'yellow'
+    | 'green'
+    | 'teal'
+    | 'blue'
+    | 'purple'
+    | 'pink'
+    | 'bot-red'
+    | 'bot-orange'
+    | 'bot-yellow'
+    | 'bot-lime'
+    | 'bot-green'
+    | 'bot-teal'
+    | 'bot-sky'
+    | 'bot-blue'
+    | 'bot-violet'
+    | 'bot-pink'
+    | 'bot-brown'
+    | 'bot-graphite';
   /**
    * Project display icon.
    */
@@ -1254,13 +1386,39 @@ export interface ProjectUpdateResponse {
    */
   updatedAt: string;
   activeSnapshots: Array<ProjectUpdateResponse.ActiveSnapshot>;
+  /**
+   * @minLength 1
+   * @maxLength 255
+   */
+  hostDeviceId: string | null;
   resourceSettings: ProjectUpdateResponse.UnionMember0 | ProjectUpdateResponse.UnionMember1 | null;
   /**
    * @maxLength 20000
    */
   agentInstructions: string | null;
   codeRepositoryIds: Array<string> | null;
-  color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+  color:
+    | 'neutral'
+    | 'red'
+    | 'orange'
+    | 'yellow'
+    | 'green'
+    | 'teal'
+    | 'blue'
+    | 'purple'
+    | 'pink'
+    | 'bot-red'
+    | 'bot-orange'
+    | 'bot-yellow'
+    | 'bot-lime'
+    | 'bot-green'
+    | 'bot-teal'
+    | 'bot-sky'
+    | 'bot-blue'
+    | 'bot-violet'
+    | 'bot-pink'
+    | 'bot-brown'
+    | 'bot-graphite';
   defaultForSizes: Array<'nano' | 'micro' | 'small' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra'>;
   icon:
     | 'folder'
@@ -1447,13 +1605,39 @@ export namespace ProjectDuplicateResponse {
      */
     updatedAt: string;
     activeSnapshots: Array<Project.ActiveSnapshot>;
+    /**
+     * @minLength 1
+     * @maxLength 255
+     */
+    hostDeviceId: string | null;
     resourceSettings: Project.UnionMember0 | Project.UnionMember1 | null;
     /**
      * @maxLength 20000
      */
     agentInstructions: string | null;
     codeRepositoryIds: Array<string> | null;
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
     defaultForSizes: Array<'nano' | 'micro' | 'small' | 'medium' | 'large' | 'xl' | 'xxl' | 'ultra'>;
     icon:
       | 'folder'
