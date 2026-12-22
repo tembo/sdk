@@ -156,6 +156,7 @@ export namespace RoutineListResponse {
     paused: boolean;
     createdBy: string | null;
     createdAt: string;
+    replyThread: Item.ReplyThread | null;
   }
 
   export namespace Item {
@@ -176,6 +177,13 @@ export namespace RoutineListResponse {
       integrationType: string | null;
       filters: Record<string, unknown> | null;
       eventFilter: string | null;
+    }
+
+    export interface ReplyThread {
+      type: 'slack';
+      channel: string | null;
+      isDm: boolean;
+      url: string | null;
     }
   }
 }
@@ -274,6 +282,7 @@ export interface RoutineCreateResponse {
   paused: boolean;
   createdBy: string | null;
   createdAt: string;
+  replyThread: RoutineCreateResponse.ReplyThread | null;
 }
 
 export namespace RoutineCreateResponse {
@@ -294,6 +303,13 @@ export namespace RoutineCreateResponse {
     integrationType: string | null;
     filters: Record<string, unknown> | null;
     eventFilter: string | null;
+  }
+
+  export interface ReplyThread {
+    type: 'slack';
+    channel: string | null;
+    isDm: boolean;
+    url: string | null;
   }
 }
 
@@ -336,6 +352,7 @@ export interface RoutineUpdateResponse {
   paused: boolean;
   createdBy: string | null;
   createdAt: string;
+  replyThread: RoutineUpdateResponse.ReplyThread | null;
 }
 
 export namespace RoutineUpdateResponse {
@@ -356,6 +373,13 @@ export namespace RoutineUpdateResponse {
     integrationType: string | null;
     filters: Record<string, unknown> | null;
     eventFilter: string | null;
+  }
+
+  export interface ReplyThread {
+    type: 'slack';
+    channel: string | null;
+    isDm: boolean;
+    url: string | null;
   }
 }
 

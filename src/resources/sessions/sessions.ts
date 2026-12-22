@@ -703,7 +703,28 @@ export namespace SessionListResponse {
         | 'megaphone'
         | 'growth'
         | 'rocket';
-      color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+      color:
+        | 'neutral'
+        | 'red'
+        | 'orange'
+        | 'yellow'
+        | 'green'
+        | 'teal'
+        | 'blue'
+        | 'purple'
+        | 'pink'
+        | 'bot-red'
+        | 'bot-orange'
+        | 'bot-yellow'
+        | 'bot-lime'
+        | 'bot-green'
+        | 'bot-teal'
+        | 'bot-sky'
+        | 'bot-blue'
+        | 'bot-violet'
+        | 'bot-pink'
+        | 'bot-brown'
+        | 'bot-graphite';
     }
 
     export interface SessionSource {
@@ -1156,7 +1177,28 @@ export namespace SessionCreateResponse {
       | 'megaphone'
       | 'growth'
       | 'rocket';
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
   }
 
   export interface SessionSource {
@@ -1441,7 +1483,28 @@ export namespace SessionRetrieveResponse {
       | 'megaphone'
       | 'growth'
       | 'rocket';
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
   }
 
   export interface SessionSource {
@@ -1841,7 +1904,28 @@ export namespace SessionUpdateResponse {
       | 'megaphone'
       | 'growth'
       | 'rocket';
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
   }
 
   export interface SessionSource {
@@ -2155,7 +2239,28 @@ export namespace SessionForkResponse {
       | 'megaphone'
       | 'growth'
       | 'rocket';
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
   }
 
   export interface SessionSource {
@@ -2488,7 +2593,28 @@ export namespace SessionImportResponse {
       | 'megaphone'
       | 'growth'
       | 'rocket';
-    color: 'neutral' | 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
+    color:
+      | 'neutral'
+      | 'red'
+      | 'orange'
+      | 'yellow'
+      | 'green'
+      | 'teal'
+      | 'blue'
+      | 'purple'
+      | 'pink'
+      | 'bot-red'
+      | 'bot-orange'
+      | 'bot-yellow'
+      | 'bot-lime'
+      | 'bot-green'
+      | 'bot-teal'
+      | 'bot-sky'
+      | 'bot-blue'
+      | 'bot-violet'
+      | 'bot-pink'
+      | 'bot-brown'
+      | 'bot-graphite';
   }
 
   export interface SessionSource {
