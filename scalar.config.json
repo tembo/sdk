@@ -765,7 +765,10 @@
             "sentry_issue_created_filters": "#/components/schemas/SentryIssueCreatedFilters",
             "slack_message_reaction_added_filters": "#/components/schemas/SlackMessageReactionAddedFilters",
             "slack_message_sent_in_channel_filters": "#/components/schemas/SlackMessageSentInChannelFilters",
-            "empty_trigger_filters": "#/components/schemas/EmptyTriggerFilters"
+            "empty_trigger_filters": "#/components/schemas/EmptyTriggerFilters",
+            "github_check_suite_completed_filters": "#/components/schemas/GithubCheckSuiteCompletedFilters",
+            "github_status_filters": "#/components/schemas/GithubStatusFilters",
+            "github_push_filters": "#/components/schemas/GithubPushFilters"
           },
           "methods": {
             "list": "get /v1/automations/templates",
