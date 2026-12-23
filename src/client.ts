@@ -167,6 +167,7 @@ import {
   type SessionImportResponse,
   type SessionStopResponse,
   type SessionListEventsResponse,
+  type SessionWaitResponse,
   type SessionListParams,
   type SessionCreateParams,
   type SessionUpdateParams,
@@ -174,6 +175,7 @@ import {
   type SessionImportParams,
   type SessionStopParams,
   type SessionListEventsParams,
+  type SessionWaitParams,
 } from './resources/sessions/sessions';
 import {
   Projects,
@@ -288,6 +290,7 @@ import {
   type BotDeleteResponse,
   type BotStopResponse,
   type BotDraftFromSessionResponse,
+  type BotResumeResponse,
   type BotListParams,
   type BotCreateParams,
   type BotUpdateParams,
@@ -1550,6 +1553,7 @@ export declare namespace Tembo {
     type SessionImportResponse as SessionImportResponse,
     type SessionStopResponse as SessionStopResponse,
     type SessionListEventsResponse as SessionListEventsResponse,
+    type SessionWaitResponse as SessionWaitResponse,
     type SessionListParams as SessionListParams,
     type SessionCreateParams as SessionCreateParams,
     type SessionUpdateParams as SessionUpdateParams,
@@ -1557,6 +1561,7 @@ export declare namespace Tembo {
     type SessionImportParams as SessionImportParams,
     type SessionStopParams as SessionStopParams,
     type SessionListEventsParams as SessionListEventsParams,
+    type SessionWaitParams as SessionWaitParams,
   };
 
   export {
@@ -1686,6 +1691,7 @@ export declare namespace Tembo {
     type BotDeleteResponse as BotDeleteResponse,
     type BotStopResponse as BotStopResponse,
     type BotDraftFromSessionResponse as BotDraftFromSessionResponse,
+    type BotResumeResponse as BotResumeResponse,
     type BotListParams as BotListParams,
     type BotCreateParams as BotCreateParams,
     type BotUpdateParams as BotUpdateParams,

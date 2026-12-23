@@ -142,6 +142,8 @@ export type {
   SessionStopResponse,
   SessionListEventsParams,
   SessionListEventsResponse,
+  SessionWaitParams,
+  SessionWaitResponse,
 } from './sessions/sessions';
 export { Projects } from './projects/projects';
 export type {
@@ -257,4 +259,5 @@ export type {
   BotStopResponse,
   BotDraftFromSessionParams,
   BotDraftFromSessionResponse,
+  BotResumeResponse,
 } from './bots/bots';

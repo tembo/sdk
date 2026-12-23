@@ -106,7 +106,7 @@ export class Members extends APIResource {
   }
 
   /**
-   * Remove an active member or revoke a pending invitation.
+   * Remove an active member or revoke a pending invitation. Pass `me` as the member ID to leave the organization.
    *
    * @param {string} memberID
    * @param {MemberDeleteParams} params - The parameters to send with the request.

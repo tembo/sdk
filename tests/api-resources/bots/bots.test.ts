@@ -95,4 +95,12 @@ describe.concurrent('resource bots', () => {
       });
     },
   );
+  smokeCase(
+    'bots.resume:single',
+    { operation: 'resume', path: '/v1/bots/{botId}/resume' },
+    'resume',
+    async () => {
+      const bot = await client.bots.resume('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+    },
+  );
 });

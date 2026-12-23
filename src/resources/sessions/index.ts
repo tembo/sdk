@@ -20,6 +20,8 @@ export type {
   SessionStopResponse,
   SessionListEventsParams,
   SessionListEventsResponse,
+  SessionWaitParams,
+  SessionWaitResponse,
 } from './sessions';
 export { Sources } from './sources';
 export type { SourceListParams, SourceListResponse, SourceRetrieveResponse } from './sources';
