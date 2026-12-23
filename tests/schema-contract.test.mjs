@@ -569,10 +569,12 @@ test('session waiting and Bot resumption mappings retain their full deployed con
   const resumePath = '/v1/bots/{botId}/resume';
   validateCoverage(
     { paths: { [waitPath]: schema.paths[waitPath], [resumePath]: schema.paths[resumePath] } },
-    { resources: {
-      sessions: { methods: { wait: sdkConfig.resources.sessions.methods.wait } },
-      bots: { methods: { resume: sdkConfig.resources.bots.methods.resume } },
-    } },
+    {
+      resources: {
+        sessions: { methods: { wait: sdkConfig.resources.sessions.methods.wait } },
+        bots: { methods: { resume: sdkConfig.resources.bots.methods.resume } },
+      },
+    },
   );
   const wait = schema.paths[waitPath].get;
   const timeout = wait.parameters.find((parameter) => parameter.name === 'timeoutSeconds');
