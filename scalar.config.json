@@ -511,7 +511,8 @@
           "bodyParamName": "body"
         },
         "stop": "post /v1/sessions/{sessionId}/stop",
-        "list_events": "get /v1/sessions/{sessionId}/events"
+        "list_events": "get /v1/sessions/{sessionId}/events",
+        "wait": "get /v1/sessions/{sessionId}/wait"
       },
       "subresources": {
         "sources": {
@@ -1029,7 +1030,8 @@
           "verb": "post",
           "path": "/v1/bots/draft-from-session",
           "bodyParamName": "body"
-        }
+        },
+        "resume": "post /v1/bots/{botId}/resume"
       },
       "subresources": {
         "models": {

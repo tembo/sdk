@@ -561,3 +561,25 @@ test('Bot template mappings include both discovery routes without a Bot scope', 
   assert.ok(!create.required?.includes('name'));
   assert.ok(!create.required?.includes('projectId'));
 });
+
+test('session waiting and Bot resumption mappings retain their full deployed contracts', () => {
+  const sdkConfig = JSON.parse(readFileSync(new URL('../scalar.config.json', import.meta.url)));
+  const schema = JSON.parse(readFileSync(new URL('../openapi/openapi.json', import.meta.url)));
+  const waitPath = '/v1/sessions/{sessionId}/wait';
+  const resumePath = '/v1/bots/{botId}/resume';
+  validateCoverage(
+    { paths: { [waitPath]: schema.paths[waitPath], [resumePath]: schema.paths[resumePath] } },
+    { resources: {
+      sessions: { methods: { wait: sdkConfig.resources.sessions.methods.wait } },
+      bots: { methods: { resume: sdkConfig.resources.bots.methods.resume } },
+    } },
+  );
+  const wait = schema.paths[waitPath].get;
+  const timeout = wait.parameters.find((parameter) => parameter.name === 'timeoutSeconds');
+  assert.deepEqual([timeout.schema.minimum, timeout.schema.default, timeout.schema.maximum], [1, 50, 240]);
+  const result = wait.responses['200'].content['application/json'].schema;
+  assert.deepEqual(result.properties.outcome.enum, ['finished', 'needsInput', 'timedOut']);
+  assert.ok(result.required.includes('reply'));
+  assert.ok(schema.paths[resumePath].post.responses['201']);
+  assert.ok(schema.paths[resumePath].post.responses['409']);
+});
