@@ -73,7 +73,7 @@ export class Sessions extends APIResource {
   }
 
   /**
-   * Create a session for a task. Provide the initial prompt in description and optionally configure its repositories, agent, and Build (normal) or Plan (planning) mode. New sessions are private to their creator until shared through grants.
+   * Create a session for a task. Provide the initial prompt in description and optionally configure its repositories, agent, and Build (normal) or Plan (planning) mode. New sessions are private to their creator until shared through grants. The agent works in the background: call waitForSession to be notified when it finishes.
    *
    * @param {SessionCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -245,6 +245,29 @@ export class Sessions extends APIResource {
     options?: RequestOptions,
   ): APIPromise<SessionListEventsResponse> {
     return this._client.get(__scalarPath`/v1/sessions/${sessionID}/events`, { query, ...options });
+  }
+
+  /**
+   * Be notified when a session's work is done, instead of polling it: the request stays open and returns as soon as the session finishes or needs input, with the agent's final reply. If it returns timedOut, the session is still working; call it again. Follow-ups already queued count as work to wait for. Bots don't need it: sessions they start report back to them.
+   *
+   * @param {string} sessionID
+   * @param {SessionWaitParams} [query] - The parameters to send with the request.
+   * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
+   * @returns {APIPromise<SessionWaitResponse>} Wait for a session
+   *
+   * @example
+   * ```ts
+   * const session = await client.sessions.wait('7c9e6679-7425-40de-944b-e07fc1f90ae7', {
+   *   timeoutSeconds: 50,
+   * });
+   * ```
+   */
+  wait(
+    sessionID: string,
+    query: SessionWaitParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<SessionWaitResponse> {
+    return this._client.get(__scalarPath`/v1/sessions/${sessionID}/wait`, { query, ...options });
   }
 }
 
@@ -2775,6 +2798,45 @@ export namespace SessionListEventsResponse {
     eventData: SessionEventData;
   }
 }
+
+export interface SessionWaitParams {
+  /**
+   * How long to wait before returning timedOut, in seconds. Raise it only if your client allows requests that long; many stop at 60 seconds.
+   * @default 50
+   * @minimum 1
+   * @maximum 240
+   */
+  timeoutSeconds?: number;
+}
+
+export interface SessionWaitResponse {
+  /**
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  id: string;
+  /**
+   * finished: no work is running or queued, and state.current says how it ended. needsInput: the agent is blocked on a question; read it with listSessionInputs and answer with updateSessionInput. timedOut: it is still working, so wait again.
+   */
+  outcome: 'finished' | 'needsInput' | 'timedOut';
+  state: SessionWaitResponse.State;
+  /**
+   * The agent's final reply, when the session finished and its latest turn completed.
+   */
+  reply: string | null;
+}
+
+export namespace SessionWaitResponse {
+  export interface State {
+    isQueued: boolean;
+    isCancelled: boolean;
+    isCompleted: boolean;
+    isFailed: boolean;
+    inProgress: boolean;
+    needsInput: boolean;
+    current?: 'inProgress' | 'queued' | 'completed' | 'failed' | 'cancelled';
+  }
+}
 Sessions.Sources = Sources;
 Sessions.Diffs = Diffs;
 Sessions.Inputs = Inputs;
@@ -2795,6 +2857,7 @@ export declare namespace Sessions {
     type SessionImportResponse as SessionImportResponse,
     type SessionStopResponse as SessionStopResponse,
     type SessionListEventsResponse as SessionListEventsResponse,
+    type SessionWaitResponse as SessionWaitResponse,
     type SessionListParams as SessionListParams,
     type SessionCreateParams as SessionCreateParams,
     type SessionUpdateParams as SessionUpdateParams,
@@ -2802,6 +2865,7 @@ export declare namespace Sessions {
     type SessionImportParams as SessionImportParams,
     type SessionStopParams as SessionStopParams,
     type SessionListEventsParams as SessionListEventsParams,
+    type SessionWaitParams as SessionWaitParams,
   };
 
   export {
