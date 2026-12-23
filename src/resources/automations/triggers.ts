@@ -208,6 +208,8 @@ export namespace TriggerListResponse {
       | TemplatesAPI.BitbucketPullRequestOpenedFilters
       | TemplatesAPI.GithubCreateFilters
       | Item.GithubDependabotAlertAssignedFilters
+      | Item.GithubCodeScanningAlertFilters
+      | Item.GithubSecretScanningAlertFilters
       | Item.GithubIssueAssignedFilters
       | TemplatesAPI.GithubIssueClosedFilters
       | TemplatesAPI.GithubIssueCommentCreatedFilters
@@ -252,11 +254,11 @@ export namespace TriggerListResponse {
       | Item.SentryIssueChangedFilters
       | TemplatesAPI.SlackMessageReactionAddedFilters
       | TemplatesAPI.SlackMessageSentInChannelFilters
-      | Item.UnionMember54
-      | Item.UnionMember55
       | Item.UnionMember56
       | Item.UnionMember57
       | Item.UnionMember58
+      | Item.UnionMember59
+      | Item.UnionMember60
       | TemplatesAPI.EmptyTriggerFilters;
   }
 
@@ -290,6 +292,36 @@ export namespace TriggerListResponse {
        * Only trigger when the alert is assigned to one of the specified users
        */
       assignees?: Array<string>;
+      [k: string]: unknown;
+    }
+
+    export interface GithubCodeScanningAlertFilters {
+      /**
+       * Only trigger if the alert is in one of the repositories
+       */
+      repositories?: Array<string>;
+      /**
+       * Only trigger when one of these things happens to the alert
+       */
+      actions?: Array<
+        'created' | 'reopened' | 'reopened_by_user' | 'appeared_in_branch' | 'fixed' | 'closed_by_user'
+      >;
+      /**
+       * Only trigger for alerts on the repository's default branch, not on pull requests or other branches. GitHub doesn't send a branch when a user closes or reopens an alert, so those are skipped too.
+       */
+      defaultBranchOnly?: boolean;
+      [k: string]: unknown;
+    }
+
+    export interface GithubSecretScanningAlertFilters {
+      /**
+       * Only trigger if the alert is in one of the repositories
+       */
+      repositories?: Array<string>;
+      /**
+       * Only trigger when one of these things happens to the alert
+       */
+      actions?: Array<'created' | 'reopened' | 'resolved'>;
       [k: string]: unknown;
     }
 
@@ -797,7 +829,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember54 {
+    export interface UnionMember56 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -809,7 +841,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember55 {
+    export interface UnionMember57 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -825,7 +857,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember56 {
+    export interface UnionMember58 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -841,7 +873,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember57 {
+    export interface UnionMember59 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -861,7 +893,7 @@ export namespace TriggerListResponse {
       [k: string]: unknown;
     }
 
-    export interface UnionMember58 {
+    export interface UnionMember60 {
       /**
        * Only trigger if the page is in a space with one of these names or IDs
        */
@@ -960,6 +992,8 @@ export interface TriggerCreateResponse {
     | TemplatesAPI.BitbucketPullRequestOpenedFilters
     | TemplatesAPI.GithubCreateFilters
     | TriggerCreateResponse.GithubDependabotAlertAssignedFilters
+    | TriggerCreateResponse.GithubCodeScanningAlertFilters
+    | TriggerCreateResponse.GithubSecretScanningAlertFilters
     | TriggerCreateResponse.GithubIssueAssignedFilters
     | TemplatesAPI.GithubIssueClosedFilters
     | TemplatesAPI.GithubIssueCommentCreatedFilters
@@ -1004,11 +1038,11 @@ export interface TriggerCreateResponse {
     | TriggerCreateResponse.SentryIssueChangedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerCreateResponse.UnionMember54
-    | TriggerCreateResponse.UnionMember55
     | TriggerCreateResponse.UnionMember56
     | TriggerCreateResponse.UnionMember57
     | TriggerCreateResponse.UnionMember58
+    | TriggerCreateResponse.UnionMember59
+    | TriggerCreateResponse.UnionMember60
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1042,6 +1076,36 @@ export namespace TriggerCreateResponse {
      * Only trigger when the alert is assigned to one of the specified users
      */
     assignees?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface GithubCodeScanningAlertFilters {
+    /**
+     * Only trigger if the alert is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when one of these things happens to the alert
+     */
+    actions?: Array<
+      'created' | 'reopened' | 'reopened_by_user' | 'appeared_in_branch' | 'fixed' | 'closed_by_user'
+    >;
+    /**
+     * Only trigger for alerts on the repository's default branch, not on pull requests or other branches. GitHub doesn't send a branch when a user closes or reopens an alert, so those are skipped too.
+     */
+    defaultBranchOnly?: boolean;
+    [k: string]: unknown;
+  }
+
+  export interface GithubSecretScanningAlertFilters {
+    /**
+     * Only trigger if the alert is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when one of these things happens to the alert
+     */
+    actions?: Array<'created' | 'reopened' | 'resolved'>;
     [k: string]: unknown;
   }
 
@@ -1542,7 +1606,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember54 {
+  export interface UnionMember56 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1554,7 +1618,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember55 {
+  export interface UnionMember57 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1570,7 +1634,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember56 {
+  export interface UnionMember58 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1586,7 +1650,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember57 {
+  export interface UnionMember59 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1606,7 +1670,7 @@ export namespace TriggerCreateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember58 {
+  export interface UnionMember60 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -1687,6 +1751,8 @@ export interface TriggerRetrieveResponse {
     | TemplatesAPI.BitbucketPullRequestOpenedFilters
     | TemplatesAPI.GithubCreateFilters
     | TriggerRetrieveResponse.GithubDependabotAlertAssignedFilters
+    | TriggerRetrieveResponse.GithubCodeScanningAlertFilters
+    | TriggerRetrieveResponse.GithubSecretScanningAlertFilters
     | TriggerRetrieveResponse.GithubIssueAssignedFilters
     | TemplatesAPI.GithubIssueClosedFilters
     | TemplatesAPI.GithubIssueCommentCreatedFilters
@@ -1731,11 +1797,11 @@ export interface TriggerRetrieveResponse {
     | TriggerRetrieveResponse.SentryIssueChangedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerRetrieveResponse.UnionMember54
-    | TriggerRetrieveResponse.UnionMember55
     | TriggerRetrieveResponse.UnionMember56
     | TriggerRetrieveResponse.UnionMember57
     | TriggerRetrieveResponse.UnionMember58
+    | TriggerRetrieveResponse.UnionMember59
+    | TriggerRetrieveResponse.UnionMember60
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -1769,6 +1835,36 @@ export namespace TriggerRetrieveResponse {
      * Only trigger when the alert is assigned to one of the specified users
      */
     assignees?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface GithubCodeScanningAlertFilters {
+    /**
+     * Only trigger if the alert is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when one of these things happens to the alert
+     */
+    actions?: Array<
+      'created' | 'reopened' | 'reopened_by_user' | 'appeared_in_branch' | 'fixed' | 'closed_by_user'
+    >;
+    /**
+     * Only trigger for alerts on the repository's default branch, not on pull requests or other branches. GitHub doesn't send a branch when a user closes or reopens an alert, so those are skipped too.
+     */
+    defaultBranchOnly?: boolean;
+    [k: string]: unknown;
+  }
+
+  export interface GithubSecretScanningAlertFilters {
+    /**
+     * Only trigger if the alert is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when one of these things happens to the alert
+     */
+    actions?: Array<'created' | 'reopened' | 'resolved'>;
     [k: string]: unknown;
   }
 
@@ -2269,7 +2365,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember54 {
+  export interface UnionMember56 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2281,7 +2377,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember55 {
+  export interface UnionMember57 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2297,7 +2393,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember56 {
+  export interface UnionMember58 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2313,7 +2409,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember57 {
+  export interface UnionMember59 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2333,7 +2429,7 @@ export namespace TriggerRetrieveResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember58 {
+  export interface UnionMember60 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -2431,6 +2527,8 @@ export interface TriggerUpdateResponse {
     | TemplatesAPI.BitbucketPullRequestOpenedFilters
     | TemplatesAPI.GithubCreateFilters
     | TriggerUpdateResponse.GithubDependabotAlertAssignedFilters
+    | TriggerUpdateResponse.GithubCodeScanningAlertFilters
+    | TriggerUpdateResponse.GithubSecretScanningAlertFilters
     | TriggerUpdateResponse.GithubIssueAssignedFilters
     | TemplatesAPI.GithubIssueClosedFilters
     | TemplatesAPI.GithubIssueCommentCreatedFilters
@@ -2475,11 +2573,11 @@ export interface TriggerUpdateResponse {
     | TriggerUpdateResponse.SentryIssueChangedFilters
     | TemplatesAPI.SlackMessageReactionAddedFilters
     | TemplatesAPI.SlackMessageSentInChannelFilters
-    | TriggerUpdateResponse.UnionMember54
-    | TriggerUpdateResponse.UnionMember55
     | TriggerUpdateResponse.UnionMember56
     | TriggerUpdateResponse.UnionMember57
     | TriggerUpdateResponse.UnionMember58
+    | TriggerUpdateResponse.UnionMember59
+    | TriggerUpdateResponse.UnionMember60
     | TemplatesAPI.EmptyTriggerFilters;
 }
 
@@ -2513,6 +2611,36 @@ export namespace TriggerUpdateResponse {
      * Only trigger when the alert is assigned to one of the specified users
      */
     assignees?: Array<string>;
+    [k: string]: unknown;
+  }
+
+  export interface GithubCodeScanningAlertFilters {
+    /**
+     * Only trigger if the alert is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when one of these things happens to the alert
+     */
+    actions?: Array<
+      'created' | 'reopened' | 'reopened_by_user' | 'appeared_in_branch' | 'fixed' | 'closed_by_user'
+    >;
+    /**
+     * Only trigger for alerts on the repository's default branch, not on pull requests or other branches. GitHub doesn't send a branch when a user closes or reopens an alert, so those are skipped too.
+     */
+    defaultBranchOnly?: boolean;
+    [k: string]: unknown;
+  }
+
+  export interface GithubSecretScanningAlertFilters {
+    /**
+     * Only trigger if the alert is in one of the repositories
+     */
+    repositories?: Array<string>;
+    /**
+     * Only trigger when one of these things happens to the alert
+     */
+    actions?: Array<'created' | 'reopened' | 'resolved'>;
     [k: string]: unknown;
   }
 
@@ -3013,7 +3141,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember54 {
+  export interface UnionMember56 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -3025,7 +3153,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember55 {
+  export interface UnionMember57 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -3041,7 +3169,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember56 {
+  export interface UnionMember58 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -3057,7 +3185,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember57 {
+  export interface UnionMember59 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */
@@ -3077,7 +3205,7 @@ export namespace TriggerUpdateResponse {
     [k: string]: unknown;
   }
 
-  export interface UnionMember58 {
+  export interface UnionMember60 {
     /**
      * Only trigger if the page is in a space with one of these names or IDs
      */

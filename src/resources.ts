@@ -141,6 +141,8 @@ export type {
   SessionStopResponse,
   SessionListEventsParams,
   SessionListEventsResponse,
+  SessionWaitParams,
+  SessionWaitResponse,
   ProjectUpdateDefaultsParams,
   ProjectUpdateDefaultsResponse,
   ProjectRetrieveDefaultsResponse,
@@ -230,4 +232,5 @@ export type {
   BotStopResponse,
   BotDraftFromSessionParams,
   BotDraftFromSessionResponse,
+  BotResumeResponse,
 } from './resources/index';

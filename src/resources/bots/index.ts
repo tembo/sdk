@@ -13,6 +13,7 @@ export type {
   BotStopResponse,
   BotDraftFromSessionParams,
   BotDraftFromSessionResponse,
+  BotResumeResponse,
 } from './bots';
 export { Models } from './models';
 export type { ModelListParams, ModelListResponse } from './models';

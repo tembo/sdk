@@ -29,7 +29,7 @@ export class Messages extends APIResource {
   }
 
   /**
-   * Send a task or follow-up message to an existing session, resume work, or steer an active agent turn using deliveryMode.
+   * Send a task or follow-up message to an existing session, resume work, or steer an active agent turn using deliveryMode. The agent works in the background: call waitForSession to be notified when it finishes.
    *
    * @param {MessageCreateParams} body - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.

@@ -117,7 +117,7 @@ export class Bots extends APIResource {
   }
 
   /**
-   * Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
+   * Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-6 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
    *
    * @param {BotCreateParams} [body] - The request body to send.
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
@@ -223,6 +223,22 @@ export class Bots extends APIResource {
     options?: RequestOptions,
   ): APIPromise<BotDraftFromSessionResponse> {
     return this._client.post('/v1/bots/draft-from-session', { body, ...options });
+  }
+
+  /**
+   * Run a Bot's latest stopped turn again. Adds a message from the caller that quotes the stopped messages and asks the Bot to finish where it left off, then wakes it. Fails while the Bot is working, while messages wait to run, or when its latest turn wasn't stopped.
+   *
+   * @param {string} botID - The Bot ID.
+   * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
+   * @returns {APIPromise<BotResumeResponse>} Resume a Bot's stopped turn
+   *
+   * @example
+   * ```ts
+   * const bot = await client.bots.resume('7c9e6679-7425-40de-944b-e07fc1f90ae7');
+   * ```
+   */
+  resume(botID: string, options?: RequestOptions): APIPromise<BotResumeResponse> {
+    return this._client.post(__scalarPath`/v1/bots/${botID}/resume`, options);
   }
 }
 
@@ -344,7 +360,7 @@ export namespace BotListResponse {
 
 export interface BotCreateParams {
   /**
-   * The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-5 when creating.
+   * The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-6 when creating.
    */
   model?: string;
   /**
@@ -623,7 +639,7 @@ export namespace BotRetrieveResponse {
 
 export interface BotUpdateParams {
   /**
-   * The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-5 when creating.
+   * The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-6 when creating.
    */
   model?: string;
   /**
@@ -813,6 +829,81 @@ export interface BotDraftFromSessionResponse {
    */
   instructions: string;
 }
+
+export interface BotResumeResponse {
+  /**
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+   */
+  id: string;
+  role: string;
+  content: string;
+  createdBy: string | null;
+  data: Record<string, unknown>;
+  source: BotResumeResponse.Source | null;
+  /**
+   * For an `error` message: what failed and what to do.
+   */
+  error: BotResumeResponse.Error | null;
+  events: Array<BotResumeResponse.Event>;
+  processed: boolean;
+  waiting: boolean;
+  /**
+   * @format date-time
+   * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+   */
+  createdAt: string;
+}
+
+export namespace BotResumeResponse {
+  export interface Source {
+    type: 'slack';
+    channel: string | null;
+    isDm: boolean;
+    url: string | null;
+  }
+
+  export interface Error {
+    kind:
+      | 'model_unavailable'
+      | 'auth'
+      | 'credits'
+      | 'rate_limited'
+      | 'context_limit'
+      | 'tool_failed'
+      | 'timeout'
+      | 'slack_failed'
+      | 'internal';
+    /**
+     * A plain-language title for what went wrong.
+     */
+    title: string;
+    /**
+     * What happened and what to do, in one sentence.
+     */
+    message: string;
+    /**
+     * The underlying error, secrets redacted; only the Bot's owner sees it.
+     */
+    detail: string | null;
+    /**
+     * Tembo's report of the error; only the Bot's owner sees it.
+     */
+    sentryEventId: string | null;
+  }
+
+  export interface Event {
+    id: number;
+    eventType: string;
+    eventData: Record<string, unknown>;
+    provider: string;
+    /**
+     * @format date-time
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+    createdAt: string;
+  }
+}
 Bots.Models = Models;
 Bots.Messages = Messages;
 Bots.Exchanges = Exchanges;
@@ -833,6 +924,7 @@ export declare namespace Bots {
     type BotDeleteResponse as BotDeleteResponse,
     type BotStopResponse as BotStopResponse,
     type BotDraftFromSessionResponse as BotDraftFromSessionResponse,
+    type BotResumeResponse as BotResumeResponse,
     type BotListParams as BotListParams,
     type BotCreateParams as BotCreateParams,
     type BotUpdateParams as BotUpdateParams,
