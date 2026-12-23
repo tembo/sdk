@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.44.0](https://github.com/tembo/sdk/compare/v0.43.0...v0.44.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 193 breaking changes to the SDK surface.
+    - response-shape `GET /v1/automations/templates→.items[].triggers[].filters` — union variant only in after (breaking: new union arm; breaks exhaustive switches and matches over the union)
+    - response-shape `GET /v1/automations/templates→.items[].triggers[].filters` — union variant only in after (breaking: new union arm; breaks exhaustive switches and matches over the union)
+    - response-shape `GET /v1/automations/templates/{p}→.triggers[].filters` — union variant only in after (breaking: new union arm; breaks exhaustive switches and matches over the union)
+    - …and 190 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (512 changes) ([22241c5](https://github.com/tembo/sdk/commit/22241c5ae0ed7bdedaf02c87a6237b1890083a01))
+* **sdk:** prepare v0.2.935 waiting and Bot resume contracts ([3ad8eb1](https://github.com/tembo/sdk/commit/3ad8eb1214b7490ab301467f035a83b45a15fc74))
+
+
+### Chores
+
+* **api:** update SDK repository content ([40b4a92](https://github.com/tembo/sdk/commit/40b4a922b42d6fc7caa21b81bb8db88c2aed6029))
+
 ## [0.43.0](https://github.com/tembo/sdk/compare/v0.42.0...v0.43.0) (2026-12-22)
 
 
