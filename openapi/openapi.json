@@ -1487,6 +1487,26 @@
         },
         "additionalProperties": {}
       },
+      "GithubScanningAlertAssignedFilters": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "description": "Only trigger if the alert is in one of the repositories",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignees": {
+            "description": "Only trigger when the alert is assigned to one of the specified users",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
       "GithubIssueAssignedFilters": {
         "type": "object",
         "properties": {
@@ -3259,6 +3279,9 @@
             "$ref": "#/components/schemas/GithubSecretScanningAlertFilters"
           },
           {
+            "$ref": "#/components/schemas/GithubScanningAlertAssignedFilters"
+          },
+          {
             "$ref": "#/components/schemas/GithubIssueAssignedFilters"
           },
           {
@@ -4157,6 +4180,9 @@
           },
           {
             "$ref": "#/components/schemas/GithubSecretScanningAlertFilters"
+          },
+          {
+            "$ref": "#/components/schemas/GithubScanningAlertAssignedFilters"
           },
           {
             "$ref": "#/components/schemas/GithubIssueAssignedFilters"

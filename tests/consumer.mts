@@ -1,5 +1,6 @@
 import Tembo from '@tembo-io/sdk';
 import type { TipTapNode, TipTapContentNode } from '@tembo-io/sdk/resources/messages';
+import type { GithubScanningAlertAssignedFilters } from '@tembo-io/sdk/resources/automations/templates';
 
 type AssertFalse<Value extends false> = Value;
 type IsAny<Value> = 0 extends (1 & Value) ? true : false;
@@ -26,3 +27,11 @@ void client.automations.create({ instructions: nestedDocument });
 void client.bots.create({ name: 'Projectless Bot' });
 void client.bots.create({ templateId: 'polish-engineer', projectId: null });
 void client.bots.update('typecheck-only', { projectId: null });
+
+const scanningFilters: GithubScanningAlertAssignedFilters = {
+  repositories: ['tembo/monorepo'],
+  assignees: ['maintainer'],
+};
+const scanningAssignees: string[] | undefined = scanningFilters.assignees;
+// @ts-expect-error Assignees are GitHub login strings.
+const invalidScanningFilters: GithubScanningAlertAssignedFilters = { assignees: [123] };
