@@ -1211,5 +1211,8 @@
       }
     }
   },
-  "name": "Tembo API"
+  "name": "Tembo API",
+  "settings": {
+    "description": "Manage agents, sessions, repositories, and organization resources with the Tembo API."
+  }
 }
