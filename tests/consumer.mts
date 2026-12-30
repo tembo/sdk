@@ -27,6 +27,16 @@ void client.automations.create({ instructions: nestedDocument });
 void client.bots.create({ name: 'Projectless Bot' });
 void client.bots.create({ templateId: 'polish-engineer', projectId: null });
 void client.bots.update('typecheck-only', { projectId: null });
+void client.bots.create({ name: 'Bounded history', compactAtTokens: 100_000 });
+void client.bots.update('typecheck-only', { compactAtTokens: null });
+void client.skills.create({
+  name: 'Review', description: 'Review code', files: [{ filename: 'SKILL.md', content: 'Review code.' }],
+  share: [{ type: 'user', id: 'member-one' }, { type: 'team', id: 'team-one' }, { type: 'organization' }],
+});
+// @ts-expect-error Compaction limits are numbers or null.
+void client.bots.update('typecheck-only', { compactAtTokens: '100000' });
+// @ts-expect-error A user audience requires its member ID.
+void client.skills.create({ name: 'Review', description: 'Review', files: [], share: [{ type: 'user' }] });
 
 const scanningFilters: GithubScanningAlertAssignedFilters = {
   repositories: ['tembo/monorepo'],

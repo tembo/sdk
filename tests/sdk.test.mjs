@@ -35,6 +35,24 @@ function mockClient(response = { data: [], nextCursor: null }, status = 200, opt
   return { client, requests };
 }
 
+test('skill audiences and Bot compaction serialize through the generated methods', async () => {
+  const { client, requests } = mockClient();
+  const skill = { name: 'Review', description: 'Review code', files: [{ filename: 'SKILL.md', content: 'Review code.' }],
+    share: [{ type: 'user', id: 'member-one' }, { type: 'team', id: 'team-one' }, { type: 'organization' }] };
+  await client.skills.create(skill);
+  await client.bots.create({ name: 'Review', compactAtTokens: 100_000 });
+  await client.bots.update('bot-one', { compactAtTokens: null });
+  await client.bots.update('bot-one', {});
+  assert.equal(requests[0].method, 'POST');
+  assert.equal(new URL(requests[0].url).pathname, '/v1/skills');
+  assert.deepEqual(JSON.parse(requests[0].body), skill);
+  assert.deepEqual(JSON.parse(requests[1].body), { name: 'Review', compactAtTokens: 100_000 });
+  assert.equal(requests[2].method, 'PATCH');
+  assert.equal(new URL(requests[2].url).pathname, '/v1/bots/bot-one');
+  assert.deepEqual(JSON.parse(requests[2].body), { compactAtTokens: null });
+  assert.deepEqual(JSON.parse(requests[3].body), {});
+});
+
 test('every public operation is mapped to a generated client method', {
   skip: allowPendingScalarMappings,
 }, () => {

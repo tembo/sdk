@@ -6277,6 +6277,15 @@
                           "name": {
                             "type": "string"
                           },
+                          "access": {
+                            "type": "string",
+                            "enum": [
+                              "personal",
+                              "shared",
+                              "organization"
+                            ],
+                            "description": "personal skills reach only their creator; shared ones also reach some people or teams; organization ones reach everyone."
+                          },
                           "keywords": {
                             "type": "array",
                             "items": {
@@ -6295,6 +6304,7 @@
                           "description",
                           "id",
                           "name",
+                          "access",
                           "keywords",
                           "source"
                         ],
@@ -6486,7 +6496,7 @@
       "post": {
         "operationId": "createSkill",
         "summary": "Create a skill",
-        "description": "Create an organization skill with its files.",
+        "description": "Create a skill with its files. Only you can use it unless you share it with people, teams or the organization.",
         "tags": [
           "Skills"
         ],
@@ -6684,6 +6694,70 @@
                       "additionalProperties": false
                     },
                     "description": "Complete file set, including a required SKILL.md. On update, replaces all existing files rather than merging them."
+                  },
+                  "share": {
+                    "description": "Who besides you can use the skill; sharing it needs permission to manage skills. Omit or leave empty to keep it personal to you.",
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "user",
+                              "description": "One active member."
+                            },
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "User ID of an active member."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "team",
+                              "description": "Every member of a team."
+                            },
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Team ID in this organization."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "organization",
+                              "description": "Everyone in the organization."
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "Who to share with. Each member then acts only as far as their role allows."
+                    }
                   }
                 },
                 "required": [
@@ -9553,6 +9627,8 @@
                                       "device:write",
                                       "skill:read",
                                       "skill:write",
+                                      "skill:personal:read",
+                                      "skill:personal:write",
                                       "skill:marketplace:read",
                                       "skill:marketplace:write",
                                       "insight:read",
@@ -9931,6 +10007,8 @@
                                       "device:write",
                                       "skill:read",
                                       "skill:write",
+                                      "skill:personal:read",
+                                      "skill:personal:write",
                                       "skill:marketplace:read",
                                       "skill:marketplace:write",
                                       "insight:read",
@@ -17905,7 +17983,7 @@
                         "type": "boolean"
                       },
                       "permissions": {
-                        "maxItems": 260,
+                        "maxItems": 262,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -18136,6 +18214,8 @@
                             "device:write",
                             "skill:read",
                             "skill:write",
+                            "skill:personal:read",
+                            "skill:personal:write",
                             "skill:marketplace:read",
                             "skill:marketplace:write",
                             "insight:read",
@@ -18481,7 +18561,7 @@
                     ]
                   },
                   "permissions": {
-                    "maxItems": 260,
+                    "maxItems": 262,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -18712,6 +18792,8 @@
                         "device:write",
                         "skill:read",
                         "skill:write",
+                        "skill:personal:read",
+                        "skill:personal:write",
                         "skill:marketplace:read",
                         "skill:marketplace:write",
                         "insight:read",
@@ -18813,7 +18895,7 @@
                       "type": "boolean"
                     },
                     "permissions": {
-                      "maxItems": 260,
+                      "maxItems": 262,
                       "type": "array",
                       "items": {
                         "type": "string",
@@ -19044,6 +19126,8 @@
                           "device:write",
                           "skill:read",
                           "skill:write",
+                          "skill:personal:read",
+                          "skill:personal:write",
                           "skill:marketplace:read",
                           "skill:marketplace:write",
                           "insight:read",
@@ -19394,7 +19478,7 @@
                     ]
                   },
                   "permissions": {
-                    "maxItems": 260,
+                    "maxItems": 262,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -19625,6 +19709,8 @@
                         "device:write",
                         "skill:read",
                         "skill:write",
+                        "skill:personal:read",
+                        "skill:personal:write",
                         "skill:marketplace:read",
                         "skill:marketplace:write",
                         "insight:read",
@@ -68882,6 +68968,18 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "compactAtTokens": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "inferenceFallback": {
                       "anyOf": [
                         {
@@ -68939,6 +69037,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "compactAtTokens",
                     "inferenceFallback",
                     "createdBy",
                     "createdAt",
@@ -69057,6 +69156,19 @@
                   "fastMode": {
                     "description": "Run in fast mode, if the model offers it. Defaults to off.",
                     "type": "boolean"
+                  },
+                  "compactAtTokens": {
+                    "description": "Compact the Bot's conversation once it reaches this many tokens. Lower costs less but makes the Bot summarize its history more often. Null, the default, waits until the conversation nearly fills the model's context window, as does a limit above that window.",
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 100000,
+                        "maximum": 2000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "templateId": {
                     "description": "Start from a Bot template: the Bot takes its name, instructions, look and model settings unless they're given here.",
@@ -69370,6 +69482,18 @@
                           "fastMode": {
                             "type": "boolean"
                           },
+                          "compactAtTokens": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "inferenceFallback": {
                             "anyOf": [
                               {
@@ -69480,6 +69604,7 @@
                           "projectId",
                           "effort",
                           "fastMode",
+                          "compactAtTokens",
                           "inferenceFallback",
                           "createdBy",
                           "createdAt",
@@ -69896,6 +70021,18 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "compactAtTokens": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "inferenceFallback": {
                       "anyOf": [
                         {
@@ -69953,6 +70090,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "compactAtTokens",
                     "inferenceFallback",
                     "createdBy",
                     "createdAt",
@@ -70103,6 +70241,19 @@
                   "fastMode": {
                     "description": "Run in fast mode, if the model offers it. Defaults to off.",
                     "type": "boolean"
+                  },
+                  "compactAtTokens": {
+                    "description": "Compact the Bot's conversation once it reaches this many tokens. Lower costs less but makes the Bot summarize its history more often. Null, the default, waits until the conversation nearly fills the model's context window, as does a limit above that window.",
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 100000,
+                        "maximum": 2000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "instructions": {
                     "description": "Updated standing instructions. Use an empty string to clear them.",
@@ -70332,6 +70483,18 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "compactAtTokens": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "inferenceFallback": {
                       "anyOf": [
                         {
@@ -70389,6 +70552,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "compactAtTokens",
                     "inferenceFallback",
                     "createdBy",
                     "createdAt",
@@ -71881,6 +72045,18 @@
                         "fastMode": {
                           "type": "boolean"
                         },
+                        "compactAtTokens": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "inferenceFallback": {
                           "anyOf": [
                             {
@@ -71938,6 +72114,7 @@
                         "projectId",
                         "effort",
                         "fastMode",
+                        "compactAtTokens",
                         "inferenceFallback",
                         "createdBy",
                         "createdAt",
@@ -73736,6 +73913,18 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "compactAtTokens": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "inferenceFallback": {
                       "anyOf": [
                         {
@@ -73793,6 +73982,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "compactAtTokens",
                     "inferenceFallback",
                     "createdBy",
                     "createdAt",
@@ -74027,6 +74217,18 @@
                     "fastMode": {
                       "type": "boolean"
                     },
+                    "compactAtTokens": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "inferenceFallback": {
                       "anyOf": [
                         {
@@ -74084,6 +74286,7 @@
                     "projectId",
                     "effort",
                     "fastMode",
+                    "compactAtTokens",
                     "inferenceFallback",
                     "createdBy",
                     "createdAt",
