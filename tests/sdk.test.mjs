@@ -37,8 +37,12 @@ function mockClient(response = { data: [], nextCursor: null }, status = 200, opt
 
 test('skill audiences and Bot compaction serialize through the generated methods', async () => {
   const { client, requests } = mockClient();
-  const skill = { name: 'Review', description: 'Review code', files: [{ filename: 'SKILL.md', content: 'Review code.' }],
-    share: [{ type: 'user', id: 'member-one' }, { type: 'team', id: 'team-one' }, { type: 'organization' }] };
+  const skill = {
+    name: 'Review',
+    description: 'Review code',
+    files: [{ filename: 'SKILL.md', content: 'Review code.' }],
+    share: [{ type: 'user', id: 'member-one' }, { type: 'team', id: 'team-one' }, { type: 'organization' }],
+  };
   await client.skills.create(skill);
   await client.bots.create({ name: 'Review', compactAtTokens: 100_000 });
   await client.bots.update('bot-one', { compactAtTokens: null });
