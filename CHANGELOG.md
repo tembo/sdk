@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.46.0](https://github.com/tembo/sdk/compare/v0.45.0...v0.46.0) (2026-12-30)
+
+
+### Features
+
+* **api:** prepare v938 skill sharing and Bot compaction contracts ([7f3c228](https://github.com/tembo/sdk/commit/7f3c22820150844e4e419ecb19483c4e80932dc9))
+
+
+### Bug Fixes
+
+* **scalar:** stabilize package metadata for immutable API drafts ([4ac03f8](https://github.com/tembo/sdk/commit/4ac03f8d08c9b93339388603a738aaa8a752e3bf))
+
 ## [0.45.0](https://github.com/tembo/sdk/compare/v0.44.0...v0.45.0) (2026-12-29)
 
 
